@@ -1,6 +1,5 @@
-# Hertz(Hz)
+## Hertz(Hz)
 
-## On The Top
 [On The Top](https://github.com/100-hours-a-week/2-hertz-wiki/wiki)
 
 ## 💚 Wikis
