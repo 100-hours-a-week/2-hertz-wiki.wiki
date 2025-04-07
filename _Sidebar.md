@@ -13,7 +13,7 @@
 
 [데일리 스크럼 & 회의록](https://github.com/100-hours-a-week/2-hertz-wiki/wiki)
 
-## Links
+## 🔗 Links
 
 [API Specification](https://docs.google.com/spreadsheets/d/19OiUmoIrlbFr20BKg5lpO1wkBBeqZ8rd7ZEcPmRCkho/edit?gid=0#gid=0)<br>
 [ERD](https://docs.google.com/spreadsheets/d/11IFaTNubfwjo72fMq3yao9UtBNbverxxUWLLjTR0gcY/edit?usp=sharing)<br>
