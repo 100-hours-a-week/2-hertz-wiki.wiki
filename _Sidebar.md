@@ -5,9 +5,9 @@
 
 ## 💚 Wikis
 
-[프론트엔드 위키 ](https://github.com/100-hours-a-week/2-hertz-fe/wiki)
-[백엔드 위키](https://github.com/100-hours-a-week/2-hertz-be/wiki)
-[인공지능 위키](https://github.com/100-hours-a-week/2-hertz-ai/wiki)
+[프론트엔드 위키 ](https://github.com/100-hours-a-week/2-hertz-fe/wiki)<br>
+[백엔드 위키](https://github.com/100-hours-a-week/2-hertz-be/wiki)<br>
+[인공지능 위키](https://github.com/100-hours-a-week/2-hertz-ai/wiki)<br>
 [클라우드 위키](https://github.com/100-hours-a-week/2-hertz-cloud/wiki)
 
 ## 🧡 캘린더(임시링크)
