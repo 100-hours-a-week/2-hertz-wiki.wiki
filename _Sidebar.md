@@ -1,14 +1,14 @@
 # Hertz(Hz)
 
-## ❤️ On The Top
-[🖥️ On The Top](https://github.com/100-hours-a-week/2-hertz-wiki/wiki)
+## On The Top
+[On The Top](https://github.com/100-hours-a-week/2-hertz-wiki/wiki)
 
-## 💚 위키(임시링크)
+## 💚 Wikis
 
-[💻 프론트엔드 위키](https://github.com/100-hours-a-week/2-hertz-wiki/wiki)  
-[🛠️ 백엔드 위키](https://github.com/100-hours-a-week/2-hertz-wiki/wiki)  
-[🤖 인공지능 위키](https://github.com/100-hours-a-week/2-hertz-wiki/wiki)  
-[🌩️ 클라우드 위키](https://github.com/100-hours-a-week/2-hertz-wiki/wiki)  
+[프론트엔드 위키 ](https://github.com/100-hours-a-week/2-hertz-fe/wiki)
+[백엔드 위키](https://github.com/100-hours-a-week/2-hertz-be/wiki)
+[인공지능 위키](https://github.com/100-hours-a-week/2-hertz-ai/wiki)
+[클라우드 위키](https://github.com/100-hours-a-week/2-hertz-cloud/wiki)
 
 ## 🧡 캘린더(임시링크)
 
@@ -16,8 +16,9 @@
 
 ## Links
 
-API Specification
-ERD
-Figma
-Figjam
+[API Specification](https://docs.google.com/spreadsheets/d/19OiUmoIrlbFr20BKg5lpO1wkBBeqZ8rd7ZEcPmRCkho/edit?gid=0#gid=0)
+[ERD](https://docs.google.com/spreadsheets/d/11IFaTNubfwjo72fMq3yao9UtBNbverxxUWLLjTR0gcY/edit?usp=sharing)
+[TC & TS](https://docs.google.com/spreadsheets/d/1Ska4hvJIZPGat-CgJeDJp-eYfDXIBsrGoNfzm0DxTwE/edit?gid=0#gid=0)
+[Figma](https://www.figma.com/design/j9UsLZoo4QUlvKeQjzfPao/copy?node-id=7922-52557&t=57p91vrBjtyJosHE-1)
+[Figjam](https://www.figma.com/board/bqUauOXUCbvt2kXVxtgIJx/%EC%B9%B4%ED%85%8C%EB%B6%80-2%ED%8C%80-(%ED%94%BC%EA%B7%B8%EC%9E%BC)?node-id=0-1&t=MbUoPw5JPn2TN9L0-1)
 
