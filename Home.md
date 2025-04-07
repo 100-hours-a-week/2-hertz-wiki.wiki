@@ -1,4 +1,4 @@
-# 🎵 TUNING (튜닝)
+# TUNING (튜닝)
 
 #### 프로젝트 기간: 2025.03.31 ~ <br>
 #### [서비스 바로가기](your-link)
@@ -51,7 +51,10 @@
 |------|------|
 | Frontend | Ex) React, TypeScript |
 | Backend | Ex) Spring Boot |
+| AI/ML | Ex) Python, Pandas, scikit-learn |
+| Database | Ex) MongoDB, SQLite|
 | DevOps | Ex) GitHub Actions, Docker, Nginx, AWS |
+| 기타 | Ex) Notion, Google Docs|
 
 <br>
 
