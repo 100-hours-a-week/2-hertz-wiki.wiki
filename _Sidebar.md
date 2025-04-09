@@ -20,7 +20,7 @@
 [인공지능 위키](https://github.com/100-hours-a-week/2-hertz-ai/wiki)<br>
 [클라우드 위키](https://github.com/100-hours-a-week/2-hertz-cloud/wiki)
 
-## 📆 캘린더 (임시링크)
+## 📆 캘린더
 
 [데일리 스크럼 & 회의록](https://github.com/100-hours-a-week/2-hertz-wiki/wiki)
 
