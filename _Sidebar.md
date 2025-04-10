@@ -22,7 +22,7 @@
 
 ## 📆 캘린더
 
-[데일리 스크럼 & 회의록](https://github.com/100-hours-a-week/2-hertz-wiki/wiki)
+[데일리 스크럼 & 회의록](https://github.com/orgs/100-hours-a-week/projects/166)
 
 ## 🔗 Links
 
