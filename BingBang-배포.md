@@ -12,7 +12,7 @@
 - **배포 빈도**: 주 1회 정기 배포
 - **개발팀 규모**: FE 1명, BE 2명, AI/ML 2명, 클라우드 엔지니어 2명
 
-### 1.1.1 배포 구성도
+### 1.1.1 아키텍처 다이어그램
 ![카카오테크 - Tuning 아키텍처-빅뱅배포 - 아키텍처 drawio](https://github.com/user-attachments/assets/5560102c-d26e-4e5a-a3cd-822d9a35ab24)
 
 
