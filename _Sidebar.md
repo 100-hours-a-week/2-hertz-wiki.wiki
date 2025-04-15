@@ -15,10 +15,10 @@
 
 ## 📝 Wikis
 
-[프론트엔드 위키](https://github.com/100-hours-a-week/2-hertz-fe/wiki)<br>
-[백엔드 위키](https://github.com/100-hours-a-week/2-hertz-be/wiki)<br>
-[인공지능 위키](https://github.com/100-hours-a-week/2-hertz-ai/wiki)<br>
-[클라우드 위키](https://github.com/100-hours-a-week/2-hertz-cloud/wiki)
+[프론트엔드 위키](https://github.com/100-hours-a-week/2-hertz-wiki/wiki/FE-wiki)<br>
+[백엔드 위키](https://github.com/100-hours-a-week/2-hertz-wiki/wiki/BE-wiki)<br>
+[인공지능 위키](https://github.com/100-hours-a-week/2-hertz-wiki/wiki/AI-wiki)<br>
+[클라우드 위키](https://github.com/100-hours-a-week/2-hertz-wiki/wiki/CLOUD-wiki)<br>
 
 ## 📆 캘린더
 
