@@ -108,3 +108,149 @@ Big Bang 방식의 수작업 배포는 초기 리소스 제약 속에서 빠른 
 궁극적으로, **배포 자동화와 인프라 고도화는 서비스 신뢰성과 민첩성을 높이는 핵심 요소**이며,
 
 이를 통해 더 빠르고 안정적인 기능 출시가 가능해질 것입니다.
+
+---
+
+
+<h1>📄 수작업 배포 절차 설명서 (우리 서비스 아키텍처 기반)</h1>
+<h2>📌 서비스 개요</h2>
+
+항목 | 내용
+-- | --
+배포 대상 | 전체 서비스 (프론트엔드 + 백엔드 + AI 서버)
+아키텍처 구성 | EC2 3대 운영: 프론트엔드(Next.js+Nginx), 백엔드(Spring Boot+MongoDB), AI 서버(FastAPI+ChromaDB)
+배포 방식 | 개발자가 EC2에 수동 SSH 접속 → git pull → 서비스별 deploy.sh 실행
+담당자 | 클라우드 팀 (2명)
+평균 소요 시간 | 전체 약 15~20분
+예상 다운타임 | AI 서버와 Spring 서버 재시작 구간에서만 잠깐 (~3분 이내)
+
+
+<hr>
+<h2>📜 4. 배포 스크립트 예시</h2>
+<p>✅ 1. 프론트엔드(Next.js + Nginx)</p>
+<pre><code class="language-bash">#!/bin/bash
+echo &quot;🚀 [프론트엔드 배포 시작] $(date)&quot;
+
+# 롤백 분기
+if [ &quot;$1&quot; == &quot;--rollback&quot; ]; then
+  if [ -f prev-deploy.txt ]; then
+    echo &quot;🔙 롤백 실행&quot;
+    git checkout $(cat prev-deploy.txt) || exit 1
+  else
+    echo &quot;❌ 롤백 실패: prev-deploy.txt 없음&quot;
+    exit 1
+  fi
+else
+  echo &quot;📦 최신 코드 pull&quot;
+  git pull origin main || exit 1
+fi
+
+# ⬇️ 공통 작업: install → build → restart
+echo &quot;🔧 의존성 설치 및 빌드&quot;
+npm install || exit 1
+npm run build || exit 1
+
+echo &quot;🔁 서비스 재시작&quot;
+pm2 restart next || sudo systemctl restart nginx
+
+# ⬇️ 커밋 정보 저장 (배포 성공 시)
+if [ &quot;$1&quot; != &quot;--rollback&quot; ]; then
+  if [ -f last-deploy.txt ]; then
+    cp last-deploy.txt prev-deploy.txt
+  fi
+  git rev-parse HEAD &gt; last-deploy.txt
+  echo &quot;📝 커밋 정보 저장 완료&quot;
+fi
+
+echo &quot;✅ 프론트엔드 배포 완료&quot;
+</code></pre>
+<p>✅ 2. 백엔드(Spring Boot + MongoDB)</p>
+<pre><code class="language-bash">#!/bin/bash
+echo &quot;🚀 [백엔드(Spring Boot) 배포 시작] $(date)&quot;
+
+# 롤백 분기
+if [ &quot;$1&quot; == &quot;--rollback&quot; ]; then
+  if [ -f prev-deploy.txt ]; then
+    echo &quot;🔙 롤백 실행 중... 이전 커밋으로 되돌립니다.&quot;
+    git checkout $(cat prev-deploy.txt) || exit 1
+  else
+    echo &quot;❌ 롤백 실패: prev-deploy.txt 파일이 없습니다.&quot;
+    exit 1
+  fi
+else
+  echo &quot;📦 최신 코드 Pull&quot;
+  git pull origin main || exit 1
+
+  # 이전 커밋 백업
+  if [ -f last-deploy.txt ]; then
+    cp last-deploy.txt prev-deploy.txt
+  fi
+fi
+
+# ⬇️ 공통 작업: 빌드 → 실행
+echo &quot;🔧 빌드 시작&quot;
+./gradlew build || exit 1
+
+echo &quot;🛑 기존 프로세스 종료&quot;
+pkill -f 'java'
+
+echo &quot;🚀 애플리케이션 실행&quot;
+nohup java -jar build/libs/app.jar &gt; log.txt 2&gt;&amp;1 &amp;
+
+# 🎯 커밋 저장 (배포 성공 시만)
+if [ &quot;$1&quot; != &quot;--rollback&quot; ]; then
+  git rev-parse HEAD &gt; last-deploy.txt
+  echo &quot;📝 커밋 정보 저장 완료&quot;
+fi
+
+echo &quot;✅ 백엔드 배포 완료&quot;
+</code></pre>
+<p>✅ 3. AI 서버(FastAPI + Uvicorn + PM2)</p>
+<pre><code class="language-bash">#!/bin/bash
+echo &quot;🚀 [AI 서버(FastAPI + ChromaDB) 배포 시작] $(date)&quot;
+
+# 롤백 분기
+if [ &quot;$1&quot; == &quot;--rollback&quot; ]; then
+  if [ -f prev-deploy.txt ]; then
+    echo &quot;🔙 롤백 실행 중... 이전 커밋으로 되돌립니다.&quot;
+    git checkout $(cat prev-deploy.txt) || exit 1
+  else
+    echo &quot;❌ 롤백 실패: prev-deploy.txt 파일이 없습니다.&quot;
+    exit 1
+  fi
+else
+  echo &quot;📦 최신 코드 Pull&quot;
+  git pull origin main || exit 1
+
+  # 이전 커밋 백업
+  if [ -f last-deploy.txt ]; then
+    cp last-deploy.txt prev-deploy.txt
+  fi
+fi
+
+# ⬇️ 공통 작업: 가상환경 → 재시작
+echo &quot;🐍 가상환경 활성화&quot;
+source venv/bin/activate || exit 1
+
+echo &quot;🛑 기존 서버 종료&quot;
+pkill -f &quot;uvicorn&quot;
+
+echo &quot;🚀 서버 실행&quot;
+nohup uvicorn main:app --host 0.0.0.0 --port 8000 &gt; log.txt 2&gt;&amp;1 &amp;
+
+# 🎯 커밋 저장 (배포 성공 시만)
+if [ &quot;$1&quot; != &quot;--rollback&quot; ]; then
+  git rev-parse HEAD &gt; last-deploy.txt
+  echo &quot;📝 커밋 정보 저장 완료&quot;
+fi
+
+echo &quot;✅ AI 서버 배포 완료&quot;
+</code></pre>
+<h2>🧯 롤백 전략(배포 스크립트에 포함)</h2>
+<pre><code class="language-bash"># 기본 배포 명령어
+./deploy.sh
+
+# 롤백 명령어
+./deploy.sh --rollback
+</code></pre>
+<!-- notionvc: 690da122-0f4e-4bcd-b144-751cc586aa92 -->
