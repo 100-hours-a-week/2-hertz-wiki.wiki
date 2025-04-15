@@ -1,5 +1,9 @@
 <html><head></head><body><h1>프로젝트 이름 - 클라우드 인프라 및 IaC 위키</h1>
 
+
+
+
+[빅벵배포](https://github.com/100-hours-a-week/2-hertz-wiki/wiki/BingBang-%EB%B0%B0%ED%8F%AC)
 ## 목차
 > - [인프라 개요](#인프라-개요)  
 > - [아키텍처 다이어그램](#아키텍처-다이어그램)  
