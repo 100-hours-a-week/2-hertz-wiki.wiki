@@ -14,7 +14,7 @@
 - **개발팀 규모**: FE 1명, BE 2명, AI/ML 2명, 클라우드 엔지니어 2명
 
 ### 1.1.1 아키텍처 다이어그램
-![image](https://github.com/user-attachments/assets/ba3cbc67-689b-4d6e-b765-ce5199e567c7)
+![카카오테크 - Tuning 아키텍처-빅뱅배포 - 아키텍처 drawio](https://github.com/user-attachments/assets/f125751c-f11f-4fae-81e5-20ee4d234425)
 
 
 ### 1.2 Big Bang 방식 선택 이유
