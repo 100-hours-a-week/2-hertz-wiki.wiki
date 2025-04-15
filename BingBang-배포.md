@@ -111,74 +111,184 @@ Big Bang 방식의 수작업 배포는 초기 리소스 제약 속에서 빠른 
 
 ---
 
+# 📄 수작업 배포 절차 설명서 (우리 서비스 아키텍처 기반)
 
-<h1>📄 수작업 배포 절차 설명서 (우리 서비스 아키텍처 기반)</h1>
-<h2>📌 서비스 개요</h2>
+## 📌 서비스 개요
 
-항목 | 내용
--- | --
-배포 대상 | 전체 서비스 (프론트엔드 + 백엔드 + AI 서버)
-아키텍처 구성 | EC2 3대 운영: 프론트엔드(Next.js+Nginx), 백엔드(Spring Boot+MongoDB), AI 서버(FastAPI+ChromaDB)
-배포 방식 | 개발자가 EC2에 수동 SSH 접속 → git pull → 서비스별 deploy.sh 실행
-담당자 | 클라우드 팀 (2명)
-평균 소요 시간 | 전체 약 15~20분
-예상 다운타임 | AI 서버와 Spring 서버 재시작 구간에서만 잠깐 (~3분 이내)
+|항목|내용|
+|---|---|
+|배포 대상|전체 서비스 (프론트엔드 + 백엔드 + AI 서버)|
+|아키텍처 구성|EC2 3대 운영: 프론트엔드(Next.js+Nginx), 백엔드(Spring Boot+MongoDB), AI 서버(FastAPI+ChromaDB)|
+|배포 방식|개발자가 EC2에 수동 SSH 접속 → `git pull` → 서비스별 `deploy.sh` 실행|
+|담당자|클라우드 팀 (2명)|
+|평균 소요 시간|전체 약 15~20분|
+|예상 다운타임|AI 서버와 Spring 서버 재시작 구간에서만 잠깐 (~3분 이내)|
 
+---
 
-<hr>
-<h2>📜 4. 배포 스크립트 예시</h2>
-<p>✅ 1. 프론트엔드(Next.js + Nginx)</p>
-<pre><code class="language-bash">#!/bin/bash
-echo &quot;🚀 [프론트엔드 배포 시작] $(date)&quot;
+## 🛠 사용 도구 및 환경
+
+|도구/기술|용도|
+|---|---|
+|Git / GitHub|버전 관리 및 코드 동기화|
+|SSH|EC2 원격 접속|
+|Shell Script (`deploy.sh`)|배포 자동화|
+|PM2 / Uvicorn|FastAPI 서버 실행|
+
+## 🕒 배포 시점
+
+|항목|내용|
+|---|---|
+|**배포 주기**|주 1회 정기 배포 (월요일 오전)|
+|**긴급 배포**|기능 장애, 보안 패치 발생 시 수시 진행|
+|**배포 시간대**|주간 23:30 ~ 00:00|
+|**배포 소요 시간**|약 15~30분|
+|**사전 공지**|Discord에 최소 6시간 전 공지|
+
+## 👤 담당 역할
+
+|역할|담당자|주요 업무|
+|---|---|---|
+|**배포 관리자**|클라우드 엔지니어 (toby/zero)|배포 실행 및 총괄|
+|**서비스 오너**|백엔드 or AI|배포 승인 및 공지|
+|**검증 담당자**|프론트|기능 확인 및 검증|
+
+---
+
+## 🚀 배포 절차 (서버별)
+
+### ✅ 배포 사전 준비 체크리스트
+
+- [ ] 코드 머지 완료 및 브랜치 최신 상태 확인
+- [ ] 환경 변수 설정 확인 (`.env`)
+- [ ] 배포 대상 서버 SSH 접근 확인
+- [ ] SSH Key 확인
+- [ ] 배포 일정 Discord 공지
+
+### 1️⃣ 프론트엔드 EC2 (Next.js + Nginx)
+
+|단계|설명|명령어|
+|---|---|---|
+|1|SSH 접속|`ssh -i key.pem ubuntu@<FRONT_IP>`|
+|2|프로젝트 이동|`cd ~/frontend-repo`|
+|3|`deploy.sh` 실행|`./deploy.sh`|
+
+⏱ 소요: 약 3~5분 / 다운타임: 없음
+
+---
+
+### 2️⃣ 백엔드 EC2 (Spring Boot)
+
+|단계|설명|명령어|
+|---|---|---|
+|1|SSH 접속|`ssh -i key.pem ubuntu@<BACKEND_IP>`|
+|2|프로젝트 이동|`cd ~/backend-repo`|
+|3|`deploy.sh` 실행|`./deploy.sh`|
+
+⏱ 소요: 약 5~7분 / 다운타임: 약 1분
+
+---
+
+### 3️⃣ AI 서버 EC2 (FastAPI + ChromaDB)
+
+|단계|설명|명령어|
+|---|---|---|
+|1|SSH 접속|`ssh -i key.pem ubuntu@<AI_IP>`|
+|2|프로젝트 이동|`cd ~/ai-server`|
+|3|`deploy.sh` 실행|`./deploy.sh`|
+
+⏱ 소요: 약 5분 / 다운타임: 약 1분
+
+---
+
+## ✅ 전체 배포 체크리스트
+
+|항목|완료 여부|비고|
+|---|---|---|
+|[ ] 프론트엔드 코드 Pull 완료||`git pull origin main` 수행 여부|
+|[ ] 프론트엔드 빌드 성공||`npm run build` 오류 없는지|
+|[ ] 프론트엔드 서비스 재시작 완료||`pm2 restart next` 또는 `systemctl restart nginx`|
+|[ ] 백엔드 코드 Pull 완료||`git pull origin main` 수행 여부|
+|[ ] 백엔드 빌드 성공||`./gradlew build` 오류 없는지|
+|[ ] 백엔드 서버 재시작 완료||기존 프로세스 종료 후 재시작 확인|
+|[ ] AI 서버 코드 Pull 완료||`git pull origin main` 수행 여부|
+|[ ] 가상환경 활성화 완료||`source venv/bin/activate` 정상 동작 여부|
+|[ ] AI 서버 재시작 완료||`uvicorn` 실행 확인|
+|[ ] 에러 로그 확인||`tail -n 100 log.txt`로 에러 여부 확인|
+|[ ] 배포 완료 보고||Discord 공유 (커밋 해시 포함)|
+
+---
+
+## ⏱ 예상 시간 및 다운타임 요약
+
+|구간|평균 시간|다운타임|
+|---|---|---|
+|프론트엔드|3~5분|없음|
+|백엔드|5~7분|3분 이내|
+|AI 서버|4~5분|약 2분|
+|**전체 합계**|약 15~20분|전체 중단은 없음 (단일 컴포넌트 수준만 일시 정지)|
+
+---
+
+## 📜 4. 배포 스크립트 예시
+
+✅ 1. 프론트엔드(Next.js + Nginx)
+
+```bash
+#!/bin/bash
+echo "🚀 [프론트엔드 배포 시작] $(date)"
 
 # 롤백 분기
-if [ &quot;$1&quot; == &quot;--rollback&quot; ]; then
+if [ "$1" == "--rollback" ]; then
   if [ -f prev-deploy.txt ]; then
-    echo &quot;🔙 롤백 실행&quot;
+    echo "🔙 롤백 실행"
     git checkout $(cat prev-deploy.txt) || exit 1
   else
-    echo &quot;❌ 롤백 실패: prev-deploy.txt 없음&quot;
+    echo "❌ 롤백 실패: prev-deploy.txt 없음"
     exit 1
   fi
 else
-  echo &quot;📦 최신 코드 pull&quot;
+  echo "📦 최신 코드 pull"
   git pull origin main || exit 1
 fi
 
 # ⬇️ 공통 작업: install → build → restart
-echo &quot;🔧 의존성 설치 및 빌드&quot;
+echo "🔧 의존성 설치 및 빌드"
 npm install || exit 1
 npm run build || exit 1
 
-echo &quot;🔁 서비스 재시작&quot;
+echo "🔁 서비스 재시작"
 pm2 restart next || sudo systemctl restart nginx
 
 # ⬇️ 커밋 정보 저장 (배포 성공 시)
-if [ &quot;$1&quot; != &quot;--rollback&quot; ]; then
+if [ "$1" != "--rollback" ]; then
   if [ -f last-deploy.txt ]; then
     cp last-deploy.txt prev-deploy.txt
   fi
-  git rev-parse HEAD &gt; last-deploy.txt
-  echo &quot;📝 커밋 정보 저장 완료&quot;
+  git rev-parse HEAD > last-deploy.txt
+  echo "📝 커밋 정보 저장 완료"
 fi
 
-echo &quot;✅ 프론트엔드 배포 완료&quot;
-</code></pre>
-<p>✅ 2. 백엔드(Spring Boot + MongoDB)</p>
-<pre><code class="language-bash">#!/bin/bash
-echo &quot;🚀 [백엔드(Spring Boot) 배포 시작] $(date)&quot;
+echo "✅ 프론트엔드 배포 완료"
+```
+
+✅ 2. 백엔드(Spring Boot + MongoDB)
+
+```bash
+#!/bin/bash
+echo "🚀 [백엔드(Spring Boot) 배포 시작] $(date)"
 
 # 롤백 분기
-if [ &quot;$1&quot; == &quot;--rollback&quot; ]; then
+if [ "$1" == "--rollback" ]; then
   if [ -f prev-deploy.txt ]; then
-    echo &quot;🔙 롤백 실행 중... 이전 커밋으로 되돌립니다.&quot;
+    echo "🔙 롤백 실행 중... 이전 커밋으로 되돌립니다."
     git checkout $(cat prev-deploy.txt) || exit 1
   else
-    echo &quot;❌ 롤백 실패: prev-deploy.txt 파일이 없습니다.&quot;
+    echo "❌ 롤백 실패: prev-deploy.txt 파일이 없습니다."
     exit 1
   fi
 else
-  echo &quot;📦 최신 코드 Pull&quot;
+  echo "📦 최신 코드 Pull"
   git pull origin main || exit 1
 
   # 이전 커밋 백업
@@ -188,38 +298,41 @@ else
 fi
 
 # ⬇️ 공통 작업: 빌드 → 실행
-echo &quot;🔧 빌드 시작&quot;
+echo "🔧 빌드 시작"
 ./gradlew build || exit 1
 
-echo &quot;🛑 기존 프로세스 종료&quot;
+echo "🛑 기존 프로세스 종료"
 pkill -f 'java'
 
-echo &quot;🚀 애플리케이션 실행&quot;
-nohup java -jar build/libs/app.jar &gt; log.txt 2&gt;&amp;1 &amp;
+echo "🚀 애플리케이션 실행"
+nohup java -jar build/libs/app.jar > log.txt 2>&1 &
 
 # 🎯 커밋 저장 (배포 성공 시만)
-if [ &quot;$1&quot; != &quot;--rollback&quot; ]; then
-  git rev-parse HEAD &gt; last-deploy.txt
-  echo &quot;📝 커밋 정보 저장 완료&quot;
+if [ "$1" != "--rollback" ]; then
+  git rev-parse HEAD > last-deploy.txt
+  echo "📝 커밋 정보 저장 완료"
 fi
 
-echo &quot;✅ 백엔드 배포 완료&quot;
-</code></pre>
-<p>✅ 3. AI 서버(FastAPI + Uvicorn + PM2)</p>
-<pre><code class="language-bash">#!/bin/bash
-echo &quot;🚀 [AI 서버(FastAPI + ChromaDB) 배포 시작] $(date)&quot;
+echo "✅ 백엔드 배포 완료"
+```
+
+✅ 3. AI 서버(FastAPI + Uvicorn + PM2)
+
+```bash
+#!/bin/bash
+echo "🚀 [AI 서버(FastAPI + ChromaDB) 배포 시작] $(date)"
 
 # 롤백 분기
-if [ &quot;$1&quot; == &quot;--rollback&quot; ]; then
+if [ "$1" == "--rollback" ]; then
   if [ -f prev-deploy.txt ]; then
-    echo &quot;🔙 롤백 실행 중... 이전 커밋으로 되돌립니다.&quot;
+    echo "🔙 롤백 실행 중... 이전 커밋으로 되돌립니다."
     git checkout $(cat prev-deploy.txt) || exit 1
   else
-    echo &quot;❌ 롤백 실패: prev-deploy.txt 파일이 없습니다.&quot;
+    echo "❌ 롤백 실패: prev-deploy.txt 파일이 없습니다."
     exit 1
   fi
 else
-  echo &quot;📦 최신 코드 Pull&quot;
+  echo "📦 최신 코드 Pull"
   git pull origin main || exit 1
 
   # 이전 커밋 백업
@@ -229,28 +342,30 @@ else
 fi
 
 # ⬇️ 공통 작업: 가상환경 → 재시작
-echo &quot;🐍 가상환경 활성화&quot;
+echo "🐍 가상환경 활성화"
 source venv/bin/activate || exit 1
 
-echo &quot;🛑 기존 서버 종료&quot;
-pkill -f &quot;uvicorn&quot;
+echo "🛑 기존 서버 종료"
+pkill -f "uvicorn"
 
-echo &quot;🚀 서버 실행&quot;
-nohup uvicorn main:app --host 0.0.0.0 --port 8000 &gt; log.txt 2&gt;&amp;1 &amp;
+echo "🚀 서버 실행"
+nohup uvicorn main:app --host 0.0.0.0 --port 8000 > log.txt 2>&1 &
 
 # 🎯 커밋 저장 (배포 성공 시만)
-if [ &quot;$1&quot; != &quot;--rollback&quot; ]; then
-  git rev-parse HEAD &gt; last-deploy.txt
-  echo &quot;📝 커밋 정보 저장 완료&quot;
+if [ "$1" != "--rollback" ]; then
+  git rev-parse HEAD > last-deploy.txt
+  echo "📝 커밋 정보 저장 완료"
 fi
 
-echo &quot;✅ AI 서버 배포 완료&quot;
-</code></pre>
-<h2>🧯 롤백 전략(배포 스크립트에 포함)</h2>
-<pre><code class="language-bash"># 기본 배포 명령어
+echo "✅ AI 서버 배포 완료"
+```
+
+## 🧯 롤백 전략(배포 스크립트에 포함)
+
+```bash
+# 기본 배포 명령어
 ./deploy.sh
 
 # 롤백 명령어
 ./deploy.sh --rollback
-</code></pre>
-<!-- notionvc: 690da122-0f4e-4bcd-b144-751cc586aa92 -->
+```
