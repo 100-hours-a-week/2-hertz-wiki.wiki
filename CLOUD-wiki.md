@@ -9,7 +9,7 @@
 - 배포 프로세스 설계
 - 구성도 및 명세 작성
 
-### [2단계 CI] (https://github.com/100-hours-a-week/2-hertz-wiki/wiki/2%EB%8B%A8%EA%B3%84-CI)
+### [2단계 CI](https://github.com/100-hours-a-week/2-hertz-wiki/wiki/2%EB%8B%A8%EA%B3%84-CI)
 
 
 ### [3단계 CD]
