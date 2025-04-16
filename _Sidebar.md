@@ -1,10 +1,10 @@
-## 👥 Team Hertz (헤르츠)
+### 👥 Team Hertz (㎐)
 
 [Home](https://github.com/100-hours-a-week/2-hertz-wiki/wiki)
 
 <br>
 
-## 🌀 애자일
+### 🌀 애자일
 
 [비전](https://github.com/100-hours-a-week/2-hertz-wiki/wiki/Vision)<br>
 [로드맵](https://github.com/100-hours-a-week/2-hertz-wiki/wiki/Roadmap)<br>
@@ -18,7 +18,7 @@
 <br>
 
 
-## 📝 개발 위키
+### 📝 개발 위키
 
 [프론트엔드 위키](https://github.com/100-hours-a-week/2-hertz-wiki/wiki/FE-wiki)<br>
 [백엔드 위키](https://github.com/100-hours-a-week/2-hertz-wiki/wiki/BE-wiki)<br>
@@ -27,13 +27,13 @@
 
 <br>
 
-## 📆 캘린더
+### 📆 캘린더
 
 [데일리 스크럼 / 회의록](https://github.com/orgs/100-hours-a-week/projects/166)
 
 <br>
 
-## 🔗 링크
+### 🔗 링크
 
 [API Specification](https://docs.google.com/spreadsheets/d/19OiUmoIrlbFr20BKg5lpO1wkBBeqZ8rd7ZEcPmRCkho/edit?gid=0#gid=0)<br>
 [ERD](https://docs.google.com/spreadsheets/d/11IFaTNubfwjo72fMq3yao9UtBNbverxxUWLLjTR0gcY/edit?usp=sharing)<br>
