@@ -9,7 +9,7 @@
 - 배포 프로세스 설계
 - 구성도 및 명세 작성
 
-### [2단계: CI(지속적 통합) 파이프라인 구축 설계](https://github.com/100-hours-a-week/2-hertz-wiki/wiki/2%EB%8B%A8%EA%B3%84-CI)
+### [2단계: CI(지속적 통합) 파이프라인 구축 설계](https://github.com/100-hours-a-week/2-hertz-wiki/wiki/2%EB%8B%A8%EA%B3%84:-CI(%EC%A7%80%EC%86%8D%EC%A0%81-%ED%86%B5%ED%95%A9)-%ED%8C%8C%EC%9D%B4%ED%94%84%EB%9D%BC%EC%9D%B8-%EA%B5%AC%EC%B6%95-%EC%84%A4%EA%B3%84)
 - CI 파이프라인 다이어그램
 - CI 설계 문서
 - CI 설정 및 스크립트 명세
