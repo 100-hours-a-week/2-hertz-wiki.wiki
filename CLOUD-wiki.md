@@ -12,4 +12,4 @@
 ### [2단계 CI](https://github.com/100-hours-a-week/2-hertz-wiki/wiki/2%EB%8B%A8%EA%B3%84-CI)
 
 
-### [3단계 CD]
+### [3단계 CD](https://github.com/100-hours-a-week/2-hertz-wiki/wiki/3%EB%8B%A8%EA%B3%84-CD)
