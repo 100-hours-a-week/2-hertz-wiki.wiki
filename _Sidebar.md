@@ -1,8 +1,10 @@
-## 👥 Team Hertz (㎐)
+## 👥 Team Hertz (헤르츠)
 
 [Home](https://github.com/100-hours-a-week/2-hertz-wiki/wiki)
 
-## 🌀 Agile
+<br>
+
+## 🌀 애자일
 
 [비전](https://github.com/100-hours-a-week/2-hertz-wiki/wiki/Vision)<br>
 [로드맵](https://github.com/100-hours-a-week/2-hertz-wiki/wiki/Roadmap)<br>
@@ -13,18 +15,25 @@
 [리뷰](https://github.com/100-hours-a-week/2-hertz-wiki/wiki/Review)<br>
 [회고](https://github.com/100-hours-a-week/2-hertz-wiki/wiki/Retrospective)
 
-## 📝 Wikis
+<br>
+
+
+## 📝 개발 위키
 
 [프론트엔드 위키](https://github.com/100-hours-a-week/2-hertz-wiki/wiki/FE-wiki)<br>
 [백엔드 위키](https://github.com/100-hours-a-week/2-hertz-wiki/wiki/BE-wiki)<br>
 [인공지능 위키](https://github.com/100-hours-a-week/2-hertz-wiki/wiki/AI-wiki)<br>
 [클라우드 위키](https://github.com/100-hours-a-week/2-hertz-wiki/wiki/CLOUD-wiki)<br>
 
+<br>
+
 ## 📆 캘린더
 
-[데일리 스크럼 & 회의록](https://github.com/orgs/100-hours-a-week/projects/166)
+[데일리 스크럼 / 회의록](https://github.com/orgs/100-hours-a-week/projects/166)
 
-## 🔗 Links
+<br>
+
+## 🔗 링크
 
 [API Specification](https://docs.google.com/spreadsheets/d/19OiUmoIrlbFr20BKg5lpO1wkBBeqZ8rd7ZEcPmRCkho/edit?gid=0#gid=0)<br>
 [ERD](https://docs.google.com/spreadsheets/d/11IFaTNubfwjo72fMq3yao9UtBNbverxxUWLLjTR0gcY/edit?usp=sharing)<br>
