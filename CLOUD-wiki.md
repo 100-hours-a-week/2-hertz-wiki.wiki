@@ -9,7 +9,7 @@
 - 배포 프로세스 설계
 - 구성도 및 명세 작성
 
-### [2단계 CI](https://github.com/100-hours-a-week/2-hertz-wiki/wiki/2%EB%8B%A8%EA%B3%84-CI)
+### [2단계: CI(지속적 통합) 파이프라인 구축 설계](https://github.com/100-hours-a-week/2-hertz-wiki/wiki/2%EB%8B%A8%EA%B3%84-CI)
 
 
-### [3단계 CD](https://github.com/100-hours-a-week/2-hertz-wiki/wiki/3%EB%8B%A8%EA%B3%84-CD)
+### [3단계: CD(지속적 배포) 파이프라인 구축](https://github.com/100-hours-a-week/2-hertz-wiki/wiki/3%EB%8B%A8%EA%B3%84-CD)
