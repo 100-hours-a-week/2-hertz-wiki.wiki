@@ -10,6 +10,11 @@
 - 구성도 및 명세 작성
 
 ### [2단계: CI(지속적 통합) 파이프라인 구축 설계](https://github.com/100-hours-a-week/2-hertz-wiki/wiki/2%EB%8B%A8%EA%B3%84-CI)
-
+- CI 파이프라인 다이어그램
+- CI 설계 문서
+- CI 설정 및 스크립트 명세
 
 ### [3단계: CD(지속적 배포) 파이프라인 구축](https://github.com/100-hours-a-week/2-hertz-wiki/wiki/3%EB%8B%A8%EA%B3%84-CD)
+- CD 파이프라인 흐름도
+- CD 설계 설명서
+- CD 설정 및 스크립트 명세
