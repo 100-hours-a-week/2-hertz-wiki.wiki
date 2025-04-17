@@ -142,5 +142,5 @@ CI 도입을 통해 기존 Big Bang 배포 방식에서 발생하던 문제를 �
 
 ---
 ### 5. 파이프라인 다이어그램
-![image](https://github.com/user-attachments/assets/a0f4da76-88a1-4218-8785-57267a468191)
+![카카오테크 - Tuning 아키텍처-빅뱅배포 - CI 파이프라인 설계 drawio](https://github.com/user-attachments/assets/82c0457c-f690-4feb-bd89-d89df25d1262)
 
