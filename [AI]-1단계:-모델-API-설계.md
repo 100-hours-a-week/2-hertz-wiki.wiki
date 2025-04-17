@@ -1,8 +1,8 @@
-[API 설계서 Google Docs](https://docs.google.com/spreadsheets/d/1bCaIb_QRHuS8CImXIkQiq05IkFpvobnwKbt4H5vilZE/edit?usp=sharing)
+[API 설계서](https://docs.google.com/spreadsheets/d/1bCaIb_QRHuS8CImXIkQiq05IkFpvobnwKbt4H5vilZE/edit?usp=sharing)
 
 ## 목차
 * [1. API 엔드포인트 목록 및 기능](#api-엔드포인트-목록-및-기능)
-* [2. API 입/출력 명세](#api-입출력-명세)
+* [2. API 입/출력 명세](#api-입/출력-명세)
 * [3. API 역할 및 연동 관계](#api-역할-및-연동-관계)
 * [4. API 호출 및 응답 예시](#api-호출-및-응답-예시)
 
@@ -42,6 +42,135 @@ graph TD
 
 
 ## API 입/출력 명세
+
+### 공통입력스키마
+```python
+from typing import List, Optional, Dict
+from pydantic import BaseModel, Field, EmailStr
+
+# 신규 유저 등록
+class EmbeddingRegister(BaseModel):
+    userId: int
+    emailDomain: EmailStr
+    gender: str
+    ageGroup: str
+    MBTI: str
+    religion: str
+    smoking: str
+    drinking: str
+    preferredPeople: List[str]
+    currentInterests: List[str]
+    favoriteFoods: List[str]
+    likedSports: List[str]
+    pets: List[str]
+    selfDevelopment: List[str]
+    hobbies: List[str]
+
+# 유저 정보 수정
+class EmbeddingModify(BaseModel):
+    userId: int
+    emailDomain: EmailStr
+    gender: str
+    ageGroup: str
+    MBTI: str
+    religion: str
+    smoking: str
+    drinking: str
+    preferredPeople: List[str]
+    currentInterests: List[str]
+    favoriteFoods: List[str]
+    likedSports: List[str]
+    pets: List[str]
+    selfDevelopment: List[str]
+    hobbies: List[str]
+
+# 회원 탈퇴
+class EmbeddingDelete(BaseModel):
+    userId: int = Field(..., description="삭제할 사용자의 ID")
+
+# 튜닝 추천
+class TuningMatching(BaseModel):
+    userId: int = Field(..., description="매칭할 사용자의 ID")
+
+# 튜닝 리포트 생성 - 유저프로필
+class UserProfile(BaseModel):
+    MBTI: str
+    religion: str
+    smoking: str
+    drinking: str
+    preferredPeople: List[str]
+    currentInterests: List[str]
+    favoriteFoods: List[str]
+    likedSports: List[str]
+    pets: List[str]
+    selfDevelopment: List[str]
+    hobbies: List[str]
+
+# 튜닝 리포트 생성
+class TuningReport(BaseModel):
+    userA: UserProfile
+    userB: UserProfile
+
+# 채팅 클린봇
+class CensoringChat(BaseModel):
+    text: str
+```
+
+### 공통출력스키마
+```python
+# 임베딩
+class BaseResponse(BaseModel):
+    code: str
+    data: Optional[None] = None
+
+# 튜닝 추천
+class TuningResponse(BaseModel):
+    code: str
+    data: Dict[Dict[int]]
+
+# 채팅 클린봇
+class CensoringChatResponse(BaseModel):
+    code: str
+    data: Dict[bool]
+
+# 튜닝 리포트
+class TuningReportResponse(BaseModel):
+    code: str
+    data: Dict[str, str]
+```
+
+### 예외응답스키마
+```python
+# 400, 500
+class ErrorResponse(BaseModel):
+    code: str
+    data: Optional[None] = None
+
+# 409
+class ErrorResponse(BaseModel):
+    code: str
+    data: Dict[int]
+```
+
+<br>
+
+
+
+
+
+
+## API 역할 및 연동 관계
+
+상단 다이어그램 참고
+
+<br>
+
+
+
+
+
+
+## API 호출 및 응답 예시
 
 ### `/api/v1/embedding` - POST
 > 유저의 개인정보, 키워드, 관심사를 임베딩 벡터화하기 위한 회원 정보 수집
@@ -90,8 +219,6 @@ graph TD
 }
 ```
 
-<br>
-
 ### `/api/v1/embedding` - PUT
 > 유저의 개인정보, 키워드, 관심사에 변경사항이 있을시 임베딩 벡터 재계산을 위한 회원 정보 수집
 #### Request
@@ -123,8 +250,6 @@ graph TD
 }
 ```
 
-<br>
-
 ### `/api/v1/embedding/{userId}` - DELETE
 > 유저가 회원탈퇴시 임베딩 벡터를 삭제
 #### Response
@@ -134,8 +259,6 @@ graph TD
     "data" : null
 }
 ```
-
-<br>
 
 ### `/api/v1/tuning/{user_id}` - GET
 > 유저가 매칭 추천을 원할시 같은 조직 내 유저 중 매칭점수가 높은 순으로 정렬하여 결과 반환
@@ -149,8 +272,6 @@ graph TD
 }
 ```
 * `userIdList` : 매칭점수가 높은 순으로 최대 100명까지의 리스트
-
-<br>
 
 ### `/api/v2/report` - POST
 > 매칭된 두 유저의 정보로부터 튜닝 리포트를 생성
@@ -185,7 +306,7 @@ graph TD
    }
 }
 ```
-* `userA` & `userB` : 매칭된 두 사람(두 유저를 구분하기 위함. 특정 유저를 가리키는 키 아님)
+* `userA` & `userB` : 매칭된 두 사람(두 유저를 구분하기 위함. 특정 유저를 가르키는 키 아님)
 
 
 #### Response
@@ -201,7 +322,14 @@ graph TD
 * `title` : 생성된 튜닝 리포트의 제목
 * `content`: 생성된 튜닝 리포트의 내용(마크다운 형식)
 
-<br>
+응답코드
+
+| 상태 코드 | 메세지 | 설명 |
+|----------|----------|------|
+| 201 | TUNING_REPORT_SUCCESS | 튜닝 리포트 생성 성공 |
+| 400 | TUNING_REPORT_BAD_REQUEST | 잘못된 요청 형식 또는 필수 파라미터 누락 |
+| 500 | TUNING_REPORT_INTERNAL_SERVER_ERROR | 서버 처리 중 예기치 않은 오류 발생 |
+
 
 ### `/api/v3/censoringchat` - POST
 > 대화 내용 입력시 부적절한 내용 감지
@@ -224,70 +352,3 @@ graph TD
 ```
 * `result` : 대화 내용 중 부적절한 내용 포함 여부(True/False)
 
-<br>
-
-응답코드
-
-| 상태 코드 | 메세지 | 설명 |
-|----------|----------|------|
-| 200 | {FUNCTION_NAME}_SUCCESS | 요청 실행 성공 |
-| 201 | {FUNCTION_NAME}_CREATED | 생성 성공 |
-| 400 | {FUNCTION_NAME}_BAD_REQUEST | 잘못된 요청 형식 또는 필수 파라미터 누락 |
-| 500 | {FUNCTION_NAME}_INTERNAL_SERVER_ERROR | 서버 처리 중 예기치 않은 오류 발생 |
-
-<br>
-
-## API 역할 및 연동 관계
-
-상단 다이어그램 참고
-
-<br>
-
-## API 호출 및 응답 예시
-
-
-호출 예시
-```
-curl -X POST http://localhost:8000/api/v3/censoringchat \
-  -H "Content-Type: application/json" \
-  -d '{
-    "text": "이런 XX, 당장 내 눈 앞에서 꺼져!",
-  }'
-```
-
-응답 예시
-```
-HTTP/1.1 200 OK
-Content-Type: application/json
-
-{
-  "code" : "CENSORED_SUCCESS",
-  "data" : {
-       "result": true
-   }
-}
-```
-
-> 에러 응답 예시(400)
-
-```
-HTTP/1.1 400 Bad Request
-Content-Type: application/json
-
-{
-  "code" : "CENSORED_BAD_REQUEST",
-  "data" : null
-}
-```
-
-> 에러 응답 예시(500)
-
-```
-HTTP/1.1 500 Internal Server Error
-Content-Type: application/json
-
-{
-  "code" : "CENSORED_INTERAL_SERVER_ERROR",
-  "data" : null
-}
-```
