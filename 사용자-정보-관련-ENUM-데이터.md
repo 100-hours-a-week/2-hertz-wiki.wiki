@@ -100,8 +100,8 @@ ESTJ, ESFJ, ENFJ, ENTJ,
 | SELF_MANAGING    | 자기관리 잘하는     |
 | RESPONSIVE       | 연락 잘하는         |
 | WORKAHOLIC       | 워커홀릭            |
-| SOCIABLE         | 인싸                |
-| LONER            | 아싸                |
+| SOCIABLE         | 사교적인                |
+| LONER            | 내향적인                |
 | COMPETITIVE      | 승부욕 있는         |
 | EMPATHETIC       | 정이 많은           |
 
@@ -223,8 +223,8 @@ ESTJ, ESFJ, ENFJ, ENTJ,
 | MIRACLE_MORNING      | 미라클 모닝      |
 | CAREER_DEVELOPMENT   | 커리어 개발      |
 | DIET                 | 다이어트         |
-| MINDFULNESS          | 마음챙김         |
-| LIFE_OPTIMIZATION    | 갓생추구         |
+| MINDFULNESS          | 명상         |
+| LIFE_OPTIMIZATION    | 목표지향적인         |
 | WRITING              | 글쓰기           |
 
 ### hobbies (취미)
