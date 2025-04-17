@@ -205,7 +205,7 @@ graph TD
 - **설명**: 매칭된 두 사용자의 정보(MBTI, 종교, 스포츠, 취미 등)를 기반으로 뉴스 제목, 뉴스 내용 형식의 튜닝 리포트를 생성
 
 #### 요청 형식(예시)
-```json
+```
 {
    "userA" : {  
        "MBTI" : "ISTJ",
@@ -235,16 +235,21 @@ graph TD
    }
 }
 ```
-* `MBTI` :
-* `religion` : 
-* `` : 
-* `` : 
-* `` : 
-* `` : 
-* `` : 
+* `userA` & `userB` : 매칭된 두 사람(두 유저를 구분하기 위함. 특정 유저를 가르키는 키가 아님)
+* `MBTI` : MBTI 분류
+* `religion` : 종교
+* `smoking` : 흡연 정도
+* `drinking` : 음주 정도
+* `preferredPeople` : 선호하는 상대 성향
+* `currentInterests` : 요즘 관심사
+* `favoriteFoods` : 좋아하는 음식
+* `likedSports` : 좋아하는 운동
+* `pets` : 반려동물
+* `selfDevelopment` : 자기계발
+* `hobbies` : 취미
 
 #### 응답 형식(예시)
-```json
+```
 {
   "code" : "TUNING_REPORT_SUCCESS",
   "data" : {
@@ -253,14 +258,16 @@ graph TD
    }
 }
 ```
+* `title` : 생성된 튜닝 리포트의 제목
+* `content`: 생성된 튜닝 리포트의 내용(마크다운 형식)
 
 응답코드
 
 | 상태 코드 | 메세지 | 설명 |
 |----------|----------|------|
 | 201 | TUNING_REPORT_SUCCESS | 튜닝 리포트 생성 성공 |
-| 400 | TUNING_REPORT_BAD_REQUEST | 클라이언트 오류 |
-| 500 | TUNING_REPORT_INTERNAL_SERVER_ERROR | 내부 서버 오류 |
+| 400 | TUNING_REPORT_BAD_REQUEST | 잘못된 요청 형식 또는 필수 파라미터 누락 |
+| 500 | TUNING_REPORT_INTERNAL_SERVER_ERROR | 서버 처리 중 예기치 않은 오류 발생 |
 
 <br>
 
@@ -272,24 +279,51 @@ graph TD
 
 ### 4. API 호출 및 응답 예시
 
-> 호출 예시
-```python
-{
-  "user_id" : [1, 2],
-  "MBTI" : ["ISTJ", "ENFP"],
-  "common_interests" : ["그림그리기", "드라마"]
-}
+호출 예시
+```
+curl -X POST http://localhost:8000/generate-comic \
+  -H "Content-Type: application/json" \
+  -d '{
+    "user_id" : [1, 2],
+    "MBTI" : ["ISTJ", "ENFP"],
+    "common_interests" : ["그림그리기", "드라마"]
+  }'
 ```
 
-> 응답 예시
-```python
+응답 예시
+```
+HTTP/1.1 200 OK
+Content-Type: application/json
+
 {
   "message" : "news_success",
   "data" : {
     "title": "📢 [속보] 누가 누구랑? 이번 주 새롭게 연결된 인연 공개!",
     "content": "이번 주, 새로운 연결이 성사되었습니다!\n\n하지만… 누군지 바로 알려드릴 순 없죠😉\n\n지금부터 공개되는 힌트 3가지, 눈 크게 뜨고 확인하세요!\n\n## 🧩 힌트 #1 – MBTI 궁합이 심상치 않다?!\n**이번 커플의 MBTI 조합은 바로…INTJ와 ENFP!**\n과묵한 전략가와 자유로운 영혼의 만남이라니…완벽한 상극 속 케미, 기대해도 좋겠죠?\n\n## 🎯 힌트 #2 – 공통 interests 발견!\n두 사람 모두 \"디지털 드로잉\"과 \"넷플릭스 심야 감상\"을 즐긴다고 해요.\n새벽에 그림 그리며 나누는 대화…혹시 예술혼이 불타오르는 중?\n\n## 💬 힌트 #3 – 대화가 끊이질 않았다\n* 서로 나눈 대화만 **17회**!\n* 이쯤 되면 '그냥 친구'는 아닌 듯?\n* 매일매일, 새로운 이야기를 쌓아가는 중이라는 소문입니다.\n\n> 📡 **Stay Tuned!** \"다음 소식을 기대해 주세요!\"",
-    
+    }
 }
 ```
 
+> 에러 응답 예시(400)
 
+```
+HTTP/1.1 400 Bad Request
+Content-Type: application/json
+
+{
+  "code" : "TUNING_REPORT_BAD_REQUEST",
+  "data" : null
+}
+```
+
+> 에러 응답 예시(500)
+
+```
+HTTP/1.1 500 Internal Server Error
+Content-Type: application/json
+
+{
+  "code" : "TUNING_REPORT_INTERNAL_SERVER_ERROR",
+  "data" : null
+}
+```
