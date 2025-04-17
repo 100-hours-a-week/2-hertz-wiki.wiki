@@ -157,7 +157,7 @@ CI 도입을 통해 기존 Big Bang 배포 방식에서 발생하던 문제를 �
 ![카카오테크 - Tuning 아키텍처-빅뱅배포 - CI 파이프라인 설계 drawio](https://github.com/user-attachments/assets/82c0457c-f690-4feb-bd89-d89df25d1262)
 
 
-### 5.2 CI 브렌치 전략
+### 5.2 브랜치 전략
 ![image](https://github.com/user-attachments/assets/81ddeca7-94a1-48d1-acb4-fb1d3d418cfd)
 
 ---
