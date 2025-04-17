@@ -144,3 +144,198 @@ CI 도입을 통해 기존 Big Bang 배포 방식에서 발생하던 문제를 �
 ### 5. 파이프라인 다이어그램
 ![카카오테크 - Tuning 아키텍처-빅뱅배포 - CI 파이프라인 설계 drawio](https://github.com/user-attachments/assets/82c0457c-f690-4feb-bd89-d89df25d1262)
 
+### 6. 설정 및 스크립트
+#### 백엔드
+
+```bash
+# .github/workflows/backend-ci.yml
+
+name: Backend CI
+
+on:
+  pull_request:
+    branches: [ main, develop ]  # PR이 main 또는 develop 브랜치로 열릴 때 트리거
+
+jobs:
+  backend-ci:
+    runs-on: ubuntu-latest  # GitHub Actions의 실행 환경(OS)
+
+    steps:
+    # 1. 소스 코드 체크아웃
+    - name: Checkout repository
+      uses: actions/checkout@v3
+
+    # 2. Java 17 설치 (Spring Boot 3.x 기준)
+    - name: Set up JDK
+      uses: actions/setup-java@v3
+      with:
+        java-version: '17'
+        distribution: 'temurin'
+
+    # 3. Gradle 캐시 적용 (빌드 시간 단축)
+    - name: Cache Gradle
+      uses: actions/cache@v3
+      with:
+        path: |
+          ~/.gradle/caches
+          ~/.gradle/wrapper
+        key: gradle-${{ runner.os }}-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
+        restore-keys: gradle-${{ runner.os }}-
+
+    # 4. 단위 테스트 실행 (JUnit 기반)
+    - name: Run Unit Tests
+      run: ./gradlew test
+
+    # 5. 애플리케이션 빌드 (JAR 생성)
+    - name: Build Spring Boot Application
+      run: ./gradlew build
+
+    # 6. 통합 테스트 실행 (존재하는 경우)
+    - name: Run Integration Tests
+      run: ./gradlew integrationTest
+      continue-on-error: false  # integrationTest task가 없으면 실패하지 않게 설정 가능
+
+    # 7. 빌드 결과(.jar) 아티팩트로 저장
+    - name: Upload JAR Artifact
+      uses: actions/upload-artifact@v3
+      with:
+        name: springboot-jar
+        path: build/libs/*.jar
+
+    # 8. Discord로 CI 결과 전송 (성공/실패 상관없이 항상 실행)
+    - name: Notify Discord
+      if: always()
+      run: |
+        STATUS="${{ job.status }}"  # success / failure
+        curl -H "Content-Type: application/json" \
+             -X POST \
+             -d "{\"username\": \"Backend CI\", \"content\": \"📦 Backend CI 결과: **${STATUS}**\n🔗 [${{ github.repository }}@${{ github.ref_name }}](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})\"}" \
+             ${{ secrets.DISCORD_WEBHOOK_URL }}
+
+```
+
+#### 프론트엔드
+
+```bash
+# .github/workflows/frontend-ci.yml
+
+name: Frontend CI
+
+on:
+  pull_request:
+    branches: [ main, develop ]  # PR 발생 시 CI 트리거
+
+jobs:
+  frontend-ci:
+    runs-on: ubuntu-latest  # Node.js 환경 제공
+
+    steps:
+    # 1. 코드 체크아웃
+    - name: Checkout repository
+      uses: actions/checkout@v3
+
+    # 2. Node.js 설치 (Next.js 13/14 권장 버전)
+    - name: Setup Node.js
+      uses: actions/setup-node@v3
+      with:
+        node-version: '18'
+
+    # 3. 의존성 설치 (CI 캐시 최적화된 npm ci 사용)
+    - name: Install dependencies
+      run: npm ci
+
+    # 4. 유닛 테스트 실행 (Jest 기반)
+    - name: Run Unit Tests (Jest)
+      run: npm run test
+
+    # 5. 앱 빌드 (.next 디렉토리 생성)
+    - name: Build Next.js App
+      run: npm run build
+
+    # 6. 빌드 결과 아티팩트 업로드 (.next 폴더)
+    - name: Upload .next Build Artifact
+      uses: actions/upload-artifact@v3
+      with:
+        name: nextjs-app
+        path: .next
+
+    # 7. Discord 알림 전송 (성공/실패 관계없이 항상 실행됨)
+    - name: Notify Discord
+      if: always()
+      run: |
+        STATUS="${{ job.status }}"  # success / failure
+        curl -H "Content-Type: application/json" \
+             -X POST \
+             -d "{\"username\": \"Frontend CI\", \"content\": \"🖥️ Frontend CI 결과: **${STATUS}**\n🔗 [${{ github.repository }}@${{ github.ref_name }}](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})\"}" \
+             ${{ secrets.DISCORD_WEBHOOK_URL }}
+
+```
+
+#### AI (fastAPI +AI model)
+
+```bash
+# .github/workflows/fastapi-ai-ci.yml
+
+name: FastAPI + AI Model CI
+
+on:
+  pull_request:
+    branches: [ main, develop ]  # main, develop 브랜치로 PR 발생 시 CI 실행
+
+jobs:
+  fastapi-ai-ci:
+    name: FastAPI Server Test and Model Validation
+    runs-on: ubuntu-latest  # GitHub Actions에서 사용하는 가상 환경 (우분투)
+
+    steps:
+    # 1. GitHub 리포지토리 코드 체크아웃
+    - name: Checkout Repository
+      uses: actions/checkout@v3
+
+    # 2. Python 3.10 설치
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.10'
+
+    # 3. 의존성 설치
+    - name: Install Dependencies
+      run: |
+        python -m pip install --upgrade pip               # pip 최신화
+        pip install -r requirements.txt                   # 프로젝트 기본 의존성 설치
+        pip install pytest                                # 테스트 프레임워크 설치
+
+    # 4. 유닛 테스트 실행
+    - name: Run Unit Tests (pytest)
+      run: |
+        pytest tests/                                     # tests 디렉토리 내 테스트 실행
+
+    # 5. AI 모델 파일 존재 여부 확인
+    - name: Validate AI Model File (optional)
+      run: |
+        if [ -f "./models/my_model.pt" ]; then
+          echo "✅ 모델 파일 존재 확인 완료"
+        else
+          echo "❌ 모델 파일 누락" && exit 1              # 없으면 CI 실패 처리
+        fi
+
+    # 6. 모델 파일을 GitHub Actions 아티팩트로 저장 (다음 워크플로에서 활용 가능)
+    - name: Save Artifacts (AI Model)
+      if: success()
+      uses: actions/upload-artifact@v4
+      with:
+        name: ai-model
+        path: ./models/my_model.pt
+
+    # 7. Discord Webhook으로 CI 결과 알림 전송 (성공/실패 여부 상관없이 항상 실행됨)
+    - name: Notify Discord (always)
+      if: always()
+      run: |
+        STATUS="${{ job.status }}"  # CI 성공/실패 상태
+        curl -H "Content-Type: application/json" \
+             -X POST \
+             -d "{\"username\": \"CI Bot\", \"content\": \"📢 FastAPI + AI Model CI 실행 결과: **${STATUS}**\n🔗 [${{ github.repository }}@${{ github.ref_name }}](${{
+             github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})\"}" \
+             ${{ secrets.DISCORD_WEBHOOK_URL }}
+
+```
