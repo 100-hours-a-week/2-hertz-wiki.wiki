@@ -114,6 +114,7 @@ ChromaDB 저장/조회 지연 | 10ms 미만
 ### 1. 기존 모델 추론의 성능 지표 
 
 > 1차 모델 테스트
+
 모델 | 한국어지원 여부 | 프롬프트 수행 능력 | 사용 가능 여부
 -- | -- | -- | --
 yanolja/EEVE-Korean-Instruct-2.8B-v1.0 | O | X | O
@@ -135,6 +136,7 @@ LGAI-EXAONE/EXAONE-Deep-7.8B | O | O | O
 * 위 3가지 사항을 모두 만족하는 KULLM, Qwen, EXAONE에 대해 세부 테스트 진행
 
 > 2차 모델 테스트
+
 모델 | 모델 크기(B) | VRAM 사용량(GB) | 불러오기(sec) | 추론시간(sec)
 -- | -- | -- | -- | --
 nlpai-lab/KULLM3 | 10.7 | 22.1 | 89.01 | 140.31
