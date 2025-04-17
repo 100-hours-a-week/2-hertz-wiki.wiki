@@ -1,8 +1,7 @@
 ## 목차
-* [1. 튜닝 추천 시스템](https://github.com/100-hours-a-week/2-hertz-wiki/wiki/%5BAI%5D-2%EB%8B%A8%EA%B3%84%3A-%EB%AA%A8%EB%8D%B8-%EC%B6%94%EB%A1%A0-%EC%84%B1%EB%8A%A5-%EC%B5%9C%EC%A0%81%ED%99%94/_edit#1-%ED%8A%9C%EB%8B%9D-%EC%B6%94%EC%B2%9C-%EC%8B%9C%EC%8A%A4%ED%85%9C)
-* [2. 채팅 클린봇](https://github.com/100-hours-a-week/2-hertz-wiki/wiki/%5BAI%5D-2%EB%8B%A8%EA%B3%84%3A-%EB%AA%A8%EB%8D%B8-%EC%B6%94%EB%A1%A0-%EC%84%B1%EB%8A%A5-%EC%B5%9C%EC%A0%81%ED%99%94/_edit#1-%ED%8A%9C%EB%8B%9D-%EC%B6%94%EC%B2%9C-%EC%8B%9C%EC%8A%A4%ED%85%9C)
-* [3. 튜닝 리포트 생성](https://github.com/100-hours-a-week/2-hertz-wiki/wiki/%5BAI%5D-2%EB%8B%A8%EA%B3%84%3A-%EB%AA%A8%EB%8D%B8-%EC%B6%94%EB%A1%A0-%EC%84%B1%EB%8A%A5-%EC%B5%9C%EC%A0%81%ED%99%94/_edit#1-%ED%8A%9C%EB%8B%9D-%EC%B6%94%EC%B2%9C-%EC%8B%9C%EC%8A%A4%ED%85%9C)
-
+* [1. 튜닝 추천 시스템](#1.-튜닝-추천-시스템)
+* [2. 채팅 클린봇](#2.-채팅-클린봇)
+* [3. 튜닝 리포트 생성](#3.-튜닝-리포트-생성)
 
 ## 1. 튜닝 추천 시스템
 
