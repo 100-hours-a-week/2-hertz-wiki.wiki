@@ -1,6 +1,6 @@
 <h1>CI 설계 문서</h1>
 <h2>1. 도입 배경</h2>
-<p>현재 프로젝트는 <strong>프론트엔드(Next.js)</strong>, <strong>백엔드(Spring Boot)</strong>, **AI 서버(FastAPI)**로 구성되어 있습니다. 각 파트는 <strong>개별적으로 개발·운영되며</strong>, 팀원이 나뉘어 동시에 작업 중입니다.</p>
+<p>현재 프로젝트는 <strong>프론트엔드(Next.js)</strong>, <strong>백엔드(Spring Boot)</strong>, <strong>AI 서버(FastAPI)</strong>로 구성되어 있습니다. 각 파트는 <strong>개별적으로 개발·운영되며</strong>, 팀원이 나뉘어 동시에 작업 중입니다.</p>
 <p>이러한 구조에서 다음과 같은 문제가 반복적으로 발생하고 있습니다:</p>
 <ul>
 <li>코드 통합 시 <strong>의존성 충돌</strong></li>
