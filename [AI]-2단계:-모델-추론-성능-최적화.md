@@ -112,14 +112,39 @@ ChromaDB 저장/조회 지연 | 10ms 미만
 ## 튜닝 리포트 생성
 
 ### 1. 기존 모델 추론의 성능 지표 
+
+> 1차 모델 테스트
+모델 | 한국어지원 여부 | 프롬프트 수행 능력 | 사용 가능 여부
+-- | -- | -- | --
+yanolja/EEVE-Korean-Instruct-2.8B-v1.0 | O | X | O
+google/gemma-2-2b | O | X | O
+psymon/KoLlama2-7b | O | X | O
+KRAFTON/KORani-v3-13B | O | X | O
+beomi/KoAlpaca-13B-LoRA | O | X | O
+kakaobrain/kogpt | O | - | X
+EleutherAI/polyglot-ko-5.8b | O | X | O
+junelee/ko_vicuna_7b | O | O | X
+nlpai-lab/KULLM3 | O | O | O
+Qwen/Qwen2.5-14B-Instruct-1M | O | O | O
+LGAI-EXAONE/EXAONE-Deep-7.8B | O | O | O
+
+* 다양한 AI 모델을 제공하는 플랫폼인 Huggingface 활용
+* 한국어 지원 모델들로 테스트 진행
+* Colab에서 간단한 프롬프트 수행능력 테스트(뉴스와 같이 제목, 내용 형태로 나누어서 결과 출력 가능한지)
+* 실제로 모델 사용에 문제가 없는지 확인
+* 위 3가지 사항을 모두 만족하는 KULLM, Qwen, EXAONE에 대해 세부 테스트 진행
+
+> 2차 모델 테스트
 모델 | 모델 크기(B) | VRAM 사용량(GB) | 불러오기(sec) | 추론시간(sec)
 -- | -- | -- | -- | --
-KULLM(고려대) | 10.7 | 22.1 | 89.01 | 140.31
-Qwen(알리바바) | 14 | 28.3 | 110.88 | 31.57
-Qwen(알리바바) | 7 | 14.8 | 61.50 | 18.33
-Exaone(lg) | 7.8 | 15.4 | 235.97 | 45.92
+nlpai-lab/KULLM3 | 10.7 | 22.1 | 89.01 | 140.31
+Qwen/Qwen2.5-14B-Instruct-1M | 14 | 28.3 | 110.88 | 31.57
+Qwen/Qwen2.5-7B-Instruct-1M | 7 | 14.8 | 61.50 | 18.33
+LGAI-EXAONE/EXAONE-Deep-7.8B | 7.8 | 15.4 | 235.97 | 45.92
 
-> 코랩 환경에서 기본 동작 테스트 수행 결과로 추후 GCP VM 설정 후 재측정 예정
+* GCP(Google Cloud Platform) 비용 고려 하루 2~3시간 GPU 서버 이용 고려
+* 서버 환경 : NVIDIA L4 36GB / CUDA 12.1 / Python 3.10 
+* VRAM 사용량이 적으며 추론 시간이 짧은 Qwen-7B 로 베이스 모델 선정
 
 | 측정 항목 | 예상 값 | 비고 |
 | --- | --- | --- |
