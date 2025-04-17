@@ -93,11 +93,10 @@
 |------|----------------|-------------|-----------|
 | 1. 코드 체크아웃 | O | O | actions/checkout |
 | 2. 의존성 설치 | O | O | npm, yarn |
-| 3. 코드 린트/포맷 | O  | O | ESLintr|
-| 4. 유닛 테스트 | O | O | Jest|
-| 5. 빌드 | O | O | npm run build |
-| 6. 아티팩트 저장 | X | O (.next, 정적 파일 등) | GitHub artifact |
-| 7. 배포 (CD) | X | (향후 추가 예정) | 실행: `pm2 start npm -- start` |
+| 3. 유닛 테스트 | O | O | Jest|
+| 4. 빌드 | O | O | npm run build |
+| 5. 아티팩트 저장 | X | O (.next, 정적 파일 등) | GitHub artifact |
+| 6. 배포 (CD) | X | (향후 추가 예정) | 실행: `pm2 start npm -- start` |
 
 
 
@@ -107,12 +106,11 @@
 |------|----------------|-------------|-----------|
 | 1. 코드 체크아웃 | O | O | actions/checkout |
 | 2. 의존성 설치 | O | O | Gradle, Java 17 |
-| 3. 코드 린트/포맷 | O | O | checkstyle, linter |
-| 4. 유닛 테스트 | O | O | JUnit |
-| 5. 통합 테스트 | O | O | SpringBootTest |
-| 6. 빌드 | O | O | ./gradlew build |
-| 7. 아티팩트 저장 | X | O (.jar) | GitHub artifact|
-| 8. 배포 (CD) | X | (향후 추가 예정) | 실행: `java -jar`|
+| 3. 유닛 테스트 | O | O | JUnit |
+| 4. 통합 테스트 | O | O | SpringBootTest |
+| 5. 빌드 | O | O | ./gradlew build |
+| 6. 아티팩트 저장 | X | O (.jar) | GitHub artifact|
+| 7. 배포 (CD) | X | (향후 추가 예정) | 실행: `java -jar`|
 
 
 
@@ -122,11 +120,10 @@
 |------|----------------|-------------|-----------|
 | 1. 코드 체크아웃 | O | O | actions/checkout |
 | 2. 의존성 설치 | O | O | pip, requirements.txt |
-| 3. 코드 린트/포맷 | O | O | flake8 |
-| 4. 유닛 테스트 | O | O | pytest |
-| 5. 빌드 | O | O | (optional: Python 패키징) |
-| 6. 아티팩트 저장 | X | O (모델 파일, 설정 등) | GitHub artifact |
-| 7. 배포 (CD) | X | (향후 추가 예정) | 실행: `uvicorn`, `pm2` 등 |
+| 3. 유닛 테스트 | O | O | pytest |
+| 4. 빌드 | O | O | (optional: Python 패키징) |
+| 5. 아티팩트 저장 | X | O (모델 파일, 설정 등) | GitHub artifact |
+| 6. 배포 (CD) | X | (향후 추가 예정) | 실행: `uvicorn`, `pm2` 등 |
 
 ---
 
