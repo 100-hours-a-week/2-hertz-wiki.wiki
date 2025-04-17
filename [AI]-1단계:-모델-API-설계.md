@@ -58,6 +58,7 @@ class EmbeddingRegister(BaseModel):
     religion: str
     smoking: str
     drinking: str
+    personality: List[str]
     preferredPeople: List[str]
     currentInterests: List[str]
     favoriteFoods: List[str]
@@ -76,6 +77,7 @@ class EmbeddingModify(BaseModel):
     religion: str
     smoking: str
     drinking: str
+    personality: List[str]
     preferredPeople: List[str]
     currentInterests: List[str]
     favoriteFoods: List[str]
@@ -98,6 +100,7 @@ class UserProfile(BaseModel):
     religion: str
     smoking: str
     drinking: str
+    personality: List[str]
     preferredPeople: List[str]
     currentInterests: List[str]
     favoriteFoods: List[str]
@@ -185,6 +188,7 @@ class ErrorResponse(BaseModel):
     "religion": "NON_RELIGIOUS",
     "smoking": "NO_SMOKING",
     "drinking": "SOMETIMES",
+    "personality": [ "KIND", "INTROVERTED" ],
     "preferredPeople": [ "NICE_VOICE", "DOESNT_SWEAR", "PASSIONATE" ],
     "currentInterests": [ "BAKING", "DRAWING", "PLANT_PARENTING"],
     "favoriteFoods": [ "FRUIT", "WESTERN", "STREET_FOOD" ],
@@ -202,6 +206,7 @@ class ErrorResponse(BaseModel):
 * `religion` : 종교
 * `smoking` : 흡연 정도
 * `drinking` : 음주 정도
+* `personality` : 본인의 성향
 * `preferredPeople` : 선호하는 상대 성향
 * `currentInterests` : 요즘 관심사
 * `favoriteFoods` : 좋아하는 음식
@@ -232,6 +237,7 @@ class ErrorResponse(BaseModel):
     "religion": "NON_RELIGIOUS",
     "smoking": "NO_SMOKING",
     "drinking": "SOMETIMES",
+    "personality": [ "KIND", "INTROVERTED" ],
     "preferredPeople": [ "NICE_VOICE", "DOESNT_SWEAR", "PASSIONATE" ],
     "currentInterests": [ "BAKING", "DRAWING", "PLANT_PARENTING"],
     "favoriteFoods": [ "FRUIT", "WESTERN", "STREET_FOOD" ],
@@ -283,6 +289,7 @@ class ErrorResponse(BaseModel):
        "religion": "NON_RELIGIOUS",
        "smoking": "NO_SMOKING",
        "drinking": "SOMETIMES",
+       "personality": [ "KIND", "INTROVERTED" ],
        "preferredPeople": [ "NICE_VOICE", "DOESNT_SWEAR", "PASSIONATE" ],
        "currentInterests": [ "BAKING", "DRAWING", "PLANT_PARENTING"],
        "favoriteFoods": [ "FRUIT", "WESTERN", "STREET_FOOD" ],
@@ -296,6 +303,7 @@ class ErrorResponse(BaseModel):
        "religion": "CHRISTIANITY",
        "smoking": "SOMETIMES",
        "drinking": "SOMETIMES",
+       "personality": [ "NICE", "CALM" ],
        "preferredPeople": [ "CUTE", "PASSIONATE" ],
        "currentInterests": [ "NETFLIX", "DRAWING" ],
        "favoriteFoods": [ "TTEOKBOKKI", "WESTERN", "BAKERY" ],
