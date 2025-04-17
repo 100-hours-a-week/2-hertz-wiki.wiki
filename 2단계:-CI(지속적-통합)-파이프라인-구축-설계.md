@@ -141,4 +141,6 @@ CI 도입을 통해 기존 Big Bang 배포 방식에서 발생하던 문제를 �
 | 6. 배포 (CD) | X | (향후 추가 예정) | 실행: `uvicorn`, `pm2` 등 |
 
 ---
+### 5. 파이프라인 다이어그램
+![image](https://github.com/user-attachments/assets/a0f4da76-88a1-4218-8785-57267a468191)
 
