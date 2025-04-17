@@ -2,9 +2,10 @@
 현재 진행중
 
 ## 목차
-* [1. 튜닝 추천 시스템](#튜닝-추천-시스템)
-* [2. 채팅 클린봇](#채팅-클린봇)
-* [3. 튜닝 리포트 생성](#튜닝-리포트-생성)
+* [1. API 엔드포인트 목록 및 기능](#api-엔드포인트-목록-및-기능)
+* [2. API 입/출력 명세](#api-입출력-명세)
+* [3. API 역할 및 연동 관계](#api-역할-및-연동-관계)
+* [4. API 호출 및 응답 예시](#api-호출-및-응답-예시)
 
 <br><br>
 
@@ -26,185 +27,135 @@ graph TD
 ```
 
 
-## 튜닝 추천 시스템
+## API 엔드포인트 목록 및 기능
 
-### 1. API 엔드포인트 목록 및 기능
-
-엔드포인트 목록 | 기능 설명
--- | --
-/embedding/register | 회원가입시 벡터 DB 추가
-/embedding/modify | 회원정보수정시 벡터 DB 수정
-/embedding/delete | 회원탈퇴시 벡터 DB 삭제
-/tuning/{user_id} | 튜닝 추천
+엔드포인트 목록 | Method |기능 설명
+-- | -- | --
+/api/v1/embedding | POST | 회원가입시 벡터 DB 추가
+/api/v1/embedding | PUT | 회원정보수정시 벡터 DB 수정
+/api/v1/embedding/{userId} | DELETE | 회원탈퇴시 벡터 DB 삭제
+/api/v1/tuning/{user_id} | GET | 튜닝 추천
+/api/v2/report | POST | 매칭된 두 사용자의 정보를 기반으로 튜닝 리포트를 생성
+/api/v3/censoringchat | POST | 대화 내용 입력시 부적절한 내용 감지
 
 <br>
 
-### 2. API 입/출력 명세서
 
-엔드포인트 #1
-- **URL**: `/embedding/register`
-- **Method**: POST
-- **설명**: 이 엔드포인트의 기능 설명
 
-#### 요청 형식
-```json
+## API 입/출력 명세
+
+### `/api/v1/embedding` - POST
+> 유저의 개인정보, 키워드, 관심사를 임베딩 벡터화하기 위한 회원 정보 수집
+#### Request
+```
 {
-  "user_id": "Long[]",
-  "MBTI": "String[]",
-  "common_interests": "String[]"
+    "userId": 1,
+    "emailDomain":"kakaotech.com"
+    "gender":"남성",
+    "ageGroup":"AGE_20S",
+    "MBTI": "ESTP",
+    "religion": "NON_RELIGIOUS",
+    "smoking": "NO_SMOKING",
+    "drinking": "SOMETIMES",
+    "preferredPeople": [ "NICE_VOICE", "DOESNT_SWEAR", "PASSIONATE" ],
+    "currentInterests": [ "BAKING", "DRAWING", "PLANT_PARENTING"],
+    "favoriteFoods": [ "FRUIT", "WESTERN", "STREET_FOOD" ],
+    "likedSports": [ "BOWLING", "BILLIARDS", "YOGA" ],
+    "pets": [ "FISH", "HAMSTER", "RABBIT" ],
+    "selfDevelopment": [ "READING", "STUDYING", "CAFE_STUDY" ],
+    "hobbies": [ "GAMING", "MUSIC" ]
 }
 ```
-엔드포인트 #2
-- **URL**: `/embedding/modify`
-- **Method**: PUT
-- **설명**: 이 엔드포인트의 기능 설명
+* `userId` : 유저 식별용 ID
+* `emailDomain` : 유저간 조직 구분용 이메일 도메인
+* `gender` : 성별
+* `ageGroup` : 연령대
+* `MBTI` : MBTI 분류
+* `religion` : 종교
+* `smoking` : 흡연 정도
+* `drinking` : 음주 정도
+* `preferredPeople` : 선호하는 상대 성향
+* `currentInterests` : 요즘 관심사
+* `favoriteFoods` : 좋아하는 음식
+* `likedSports` : 좋아하는 운동
+* `pets` : 반려동물
+* `selfDevelopment` : 자기계발
+* `hobbies` : 취미
 
-#### 요청 형식
-```json
-{
-  "user_id": "Long[]",
-  "MBTI": "String[]",
-  "common_interests": "String[]"
-}
+
+#### Response
 ```
-
-엔드포인트 #3
-- **URL**: `/embedding/delete`
-- **Method**: DELETE
-- **설명**: 이 엔드포인트의 기능 설명
-
-#### 요청 형식
-```json
 {
-  "user_id": "Long[]",
-  "MBTI": "String[]",
-  "common_interests": "String[]"
-}
-```
-
-엔드포인트 #4
-- **URL**: `/tuning/{user_id}`
-- **Method**: GET
-- **설명**: 이 엔드포인트의 기능 설명
-
-#### 요청 형식
-```json
-{
-  "user_id": "Long[]",
-  "MBTI": "String[]",
-  "common_interests": "String[]"
+    "code" : "EMBEDDING_REGISTER_SUCCESS",
+    "data" : null
 }
 ```
 
-> 응답코드
-
-| 상태 코드 | 메세지 | 설명 |
-|----------|----------|------|
-| 201 | tuning_success | 성공 |
-| 400 | tuning_bad_request | 클라이언트 오류 |
-| 500 | tuning_internal_server_error | 내부 서버 오류 |
-
 <br>
 
-### 3. API 역할 및 연동 관계
-
-상단 다이어그램 참고
-
-<br>
-
-### 4. API 호출 및 응답 예시
-
-> 호출 예시
-```python
-
+### `/api/v1/embedding` - PUT
+> 유저의 개인정보, 키워드, 관심사에 변경사항이 있을시 임베딩 벡터 재계산을 위한 회원 정보 수집
+#### Request
 ```
-
-> 응답 예시
-```python
-
-```
-
-
-
-
-<br><br>
-
-## 채팅 클린봇
-
-### 1. API 엔드포인트 목록 및 기능
-
-엔드포인트 목록 | 기능 설명
--- | --
-/chat/check | 대화 내용 입력시 부적절한 내용 감지
-
-<br>
-
-### 2. API 입/출력 명세서
-
-엔드포인트
-- **URL**: `/chat/check`
-- **Method**: POST
-- **설명**: 이 엔드포인트의 기능 설명
-
-#### 요청 형식
-```json
 {
-  "user_id": "Long[]",
-  "MBTI": "String[]",
-  "common_interests": "String[]"
+    "userId": 1,
+    "emailDomain":"kakaotech.com"
+    "gender":"남성",
+    "ageGroup":"AGE_20S",
+    "MBTI": "ESTP",
+    "religion": "NON_RELIGIOUS",
+    "smoking": "NO_SMOKING",
+    "drinking": "SOMETIMES",
+    "preferredPeople": [ "NICE_VOICE", "DOESNT_SWEAR", "PASSIONATE" ],
+    "currentInterests": [ "BAKING", "DRAWING", "PLANT_PARENTING"],
+    "favoriteFoods": [ "FRUIT", "WESTERN", "STREET_FOOD" ],
+    "likedSports": [ "BOWLING", "BILLIARDS", "YOGA" ],
+    "pets": [ "FISH", "HAMSTER", "RABBIT" ],
+    "selfDevelopment": [ "READING", "STUDYING", "CAFE_STUDY" ],
+    "hobbies": [ "GAMING", "MUSIC" ]
 }
 ```
 
-> 응답코드
-
-| 상태 코드 | 메세지 | 설명 |
-|----------|----------|------|
-| 201 | tuning_success | 성공 |
-| 400 | tuning_bad_request | 클라이언트 오류 |
-| 500 | tuning_internal_server_error | 내부 서버 오류 |
-
-<br>
-
-### 3. API 역할 및 연동 관계
-
-상단 다이어그램 참고
-
-<br>
-
-### 4. API 호출 및 응답 예시
-
-> 호출 예시
-```python
-
+#### Response
+```
+{
+    "code" : "EMBEDDING_MODIFY_SUCCESS",
+    "data" : null
+}
 ```
 
-> 응답 예시
-```python
+<br>
 
+### `/api/v1/embedding/{userId}` - DELETE
+> 유저가 회원탈퇴시 임베딩 벡터를 삭제
+#### Response
 ```
-
-
-<br><br>
-
-## 튜닝 리포트 생성
-
-
-### 1. API 엔드포인트 목록 및 기능
-
-엔드포인트 목록 | 기능 설명
--- | --
-/report | 매칭된 두 사용자의 정보를 기반으로 튜닝 리포트를 생성
+{
+    "code" : "EMBEDDING_DELETE_SUCCESS",
+    "data" : null
+}
+```
 
 <br>
 
-### 2. API 입/출력 명세서
+### `/api/v1/tuning/{user_id}` - GET
+> 유저가 매칭 추천을 원할시 같은 조직 내 유저 중 매칭점수가 높은 순으로 정렬하여 결과 반환
+#### Response
+```
+{
+  "code": "TUNING_SUCCESS",
+  "data": {
+     "userIdList": [30, 1, 5, 6, 99, 56]    
+    }
+}
+```
+* `userIdList` : 매칭점수가 높은 순으로 최대 100명까지의 리스트
 
-엔드포인트
-- **URL**: `/report`
-- **Method**: POST
-- **설명**: 매칭된 두 사용자의 정보(MBTI, 종교, 스포츠, 취미 등)를 기반으로 뉴스 제목, 뉴스 내용 형식의 튜닝 리포트를 생성
+<br>
 
-#### 요청 형식(예시)
+### `/api/v2/report` - POST
+> 매칭된 두 유저의 정보로부터 튜닝 리포트를 생성
+#### Request
 ```
 {
    "userA" : {  
@@ -235,20 +186,10 @@ graph TD
    }
 }
 ```
-* `userA` & `userB` : 매칭된 두 사람(두 유저를 구분하기 위함. 특정 유저를 가르키는 키가 아님)
-* `MBTI` : MBTI 분류
-* `religion` : 종교
-* `smoking` : 흡연 정도
-* `drinking` : 음주 정도
-* `preferredPeople` : 선호하는 상대 성향
-* `currentInterests` : 요즘 관심사
-* `favoriteFoods` : 좋아하는 음식
-* `likedSports` : 좋아하는 운동
-* `pets` : 반려동물
-* `selfDevelopment` : 자기계발
-* `hobbies` : 취미
+* `userA` & `userB` : 매칭된 두 사람(두 유저를 구분하기 위함. 특정 유저를 가르키는 키 아님)
 
-#### 응답 형식(예시)
+
+#### Response
 ```
 {
   "code" : "TUNING_REPORT_SUCCESS",
@@ -261,32 +202,57 @@ graph TD
 * `title` : 생성된 튜닝 리포트의 제목
 * `content`: 생성된 튜닝 리포트의 내용(마크다운 형식)
 
+<br>
+
+### `/api/v3/censoringchat` - POST
+> 대화 내용 입력시 부적절한 내용 감지
+#### Request
+```
+{
+  "text": "이런 XX, 당장 내 눈 앞에서 꺼져!",
+}
+```
+* `text` : 필터링할 텍스트 내용
+
+#### Response
+```
+{
+  "code" : "CENSORED_SUCCESS",
+  "data" : {
+       "result": true
+   }
+}
+```
+* `result` : 대화 내용 중 부적절한 내용 포함 여부(True/False)
+
+<br>
+
 응답코드
 
 | 상태 코드 | 메세지 | 설명 |
 |----------|----------|------|
-| 201 | TUNING_REPORT_SUCCESS | 튜닝 리포트 생성 성공 |
-| 400 | TUNING_REPORT_BAD_REQUEST | 잘못된 요청 형식 또는 필수 파라미터 누락 |
-| 500 | TUNING_REPORT_INTERNAL_SERVER_ERROR | 서버 처리 중 예기치 않은 오류 발생 |
+| 200 | {FUNCTION_NAME}_SUCCESS | 요청 실행 성공 |
+| 201 | {FUNCTION_NAME}_CREATED | 생성 성공 |
+| 400 | {FUNCTION_NAME}_BAD_REQUEST | 잘못된 요청 형식 또는 필수 파라미터 누락 |
+| 500 | {FUNCTION_NAME}_INTERNAL_SERVER_ERROR | 서버 처리 중 예기치 않은 오류 발생 |
 
 <br>
 
-### 3. API 역할 및 연동 관계
+## API 역할 및 연동 관계
 
 상단 다이어그램 참고
 
 <br>
 
-### 4. API 호출 및 응답 예시
+## API 호출 및 응답 예시
+
 
 호출 예시
 ```
-curl -X POST http://localhost:8000/generate-comic \
+curl -X POST http://localhost:8000/api/v3/censoringchat \
   -H "Content-Type: application/json" \
   -d '{
-    "user_id" : [1, 2],
-    "MBTI" : ["ISTJ", "ENFP"],
-    "common_interests" : ["그림그리기", "드라마"]
+    "text": "이런 XX, 당장 내 눈 앞에서 꺼져!",
   }'
 ```
 
@@ -296,11 +262,10 @@ HTTP/1.1 200 OK
 Content-Type: application/json
 
 {
-  "message" : "news_success",
+  "code" : "CENSORED_SUCCESS",
   "data" : {
-    "title": "📢 [속보] 누가 누구랑? 이번 주 새롭게 연결된 인연 공개!",
-    "content": "이번 주, 새로운 연결이 성사되었습니다!\n\n하지만… 누군지 바로 알려드릴 순 없죠😉\n\n지금부터 공개되는 힌트 3가지, 눈 크게 뜨고 확인하세요!\n\n## 🧩 힌트 #1 – MBTI 궁합이 심상치 않다?!\n**이번 커플의 MBTI 조합은 바로…INTJ와 ENFP!**\n과묵한 전략가와 자유로운 영혼의 만남이라니…완벽한 상극 속 케미, 기대해도 좋겠죠?\n\n## 🎯 힌트 #2 – 공통 interests 발견!\n두 사람 모두 \"디지털 드로잉\"과 \"넷플릭스 심야 감상\"을 즐긴다고 해요.\n새벽에 그림 그리며 나누는 대화…혹시 예술혼이 불타오르는 중?\n\n## 💬 힌트 #3 – 대화가 끊이질 않았다\n* 서로 나눈 대화만 **17회**!\n* 이쯤 되면 '그냥 친구'는 아닌 듯?\n* 매일매일, 새로운 이야기를 쌓아가는 중이라는 소문입니다.\n\n> 📡 **Stay Tuned!** \"다음 소식을 기대해 주세요!\"",
-    }
+       "result": true
+   }
 }
 ```
 
@@ -311,7 +276,7 @@ HTTP/1.1 400 Bad Request
 Content-Type: application/json
 
 {
-  "code" : "TUNING_REPORT_BAD_REQUEST",
+  "code" : "CENSORED_BAD_REQUEST",
   "data" : null
 }
 ```
@@ -323,7 +288,7 @@ HTTP/1.1 500 Internal Server Error
 Content-Type: application/json
 
 {
-  "code" : "TUNING_REPORT_INTERNAL_SERVER_ERROR",
+  "code" : "CENSORED_INTERAL_SERVER_ERROR",
   "data" : null
 }
 ```
