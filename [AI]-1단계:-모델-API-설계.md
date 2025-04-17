@@ -193,33 +193,74 @@ graph TD
 
 엔드포인트 목록 | 기능 설명
 -- | --
-/report/request | 매칭된 두 사용자의 정보를 기반으로 튜닝 리포트를 생성
+/report | 매칭된 두 사용자의 정보를 기반으로 튜닝 리포트를 생성
 
 <br>
 
 ### 2. API 입/출력 명세서
 
 엔드포인트
-- **URL**: `/report/request`
+- **URL**: `/report`
 - **Method**: POST
-- **설명**: 이 엔드포인트의 기능 설명
+- **설명**: 매칭된 두 사용자의 정보(MBTI, 종교, 스포츠, 취미 등)를 기반으로 뉴스 제목, 뉴스 내용 형식의 튜닝 리포트를 생성
 
-#### 요청 형식
+#### 요청 형식(예시)
 ```json
 {
-  "user_id": "Long[]",
-  "MBTI": "String[]",
-  "common_interests": "String[]"
+   "userA" : {  
+       "MBTI" : "ISTJ",
+       "religion": "NON_RELIGIOUS",
+       "smoking": "NO_SMOKING",
+       "drinking": "SOMETIMES",
+       "preferredPeople": [ "NICE_VOICE", "DOESNT_SWEAR", "PASSIONATE" ],
+       "currentInterests": [ "BAKING", "DRAWING", "PLANT_PARENTING"],
+       "favoriteFoods": [ "FRUIT", "WESTERN", "STREET_FOOD" ],
+       "likedSports": [ "BOWLING", "BILLIARDS", "YOGA" ],
+       "pets": [ "FISH", "HAMSTER", "RABBIT" ],
+       "selfDevelopment": [ "READING", "STUDYING", "CAFE_STUDY" ],
+       "hobbies": [ "GAMING", "MUSIC" ]
+   },
+   "userB" : {  
+       "MBTI" : "ENFP",
+       "religion": "CHRISTIANITY",
+       "smoking": "SOMETIMES",
+       "drinking": "SOMETIMES",
+       "preferredPeople": [ "CUTE", "PASSIONATE" ],
+       "currentInterests": [ "NETFLIX", "DRAWING" ],
+       "favoriteFoods": [ "TTEOKBOKKI", "WESTERN", "BAKERY" ],
+       "likedSports": [ "GOLF", "YOGA" ],
+       "pets": [ "WANT_TO_HAVE" ],
+       "selfDevelopment": [ "READING", "DIET" ],
+       "hobbies": [ "OUTDOOR", "MUSIC", "INSTRUMENT" ]
+   }
+}
+```
+* `MBTI` :
+* `religion` : 
+* `` : 
+* `` : 
+* `` : 
+* `` : 
+* `` : 
+
+#### 응답 형식(예시)
+```json
+{
+  "code" : "TUNING_REPORT_SUCCESS",
+  "data" : {
+    "title": "📢 [속보] 누가 누구랑? 이번 주 새롭게 연결된 인연 공개!",
+    "content": "이번 주, 새로운 연결이 성사되었습니다!\n\n하지만… 누군지 바로 알려드릴 순 없죠😉\n\n지금부터 공개되는 힌트 3가지, 눈 크게 뜨고 확인하세요!\n\n## 🧩 힌트 #1 – MBTI 궁합이 심상치 않다?!\n**이번 커플의 MBTI 조합은 바로…INTJ와 ENFP!**\n과묵한 전략가와 자유로운 영혼의 만남이라니…완벽한 상극 속 케미, 기대해도 좋겠죠?\n\n## 🎯 힌트 #2 – 공통 interests 발견!\n두 사람 모두 \"디지털 드로잉\"과 \"넷플릭스 심야 감상\"을 즐긴다고 해요.\n새벽에 그림 그리며 나누는 대화…혹시 예술혼이 불타오르는 중?\n\n## 💬 힌트 #3 – 대화가 끊이질 않았다\n* 서로 나눈 대화만 **17회**!\n* 이쯤 되면 '그냥 친구'는 아닌 듯?\n* 매일매일, 새로운 이야기를 쌓아가는 중이라는 소문입니다.\n\n> 📡 **Stay Tuned!** \"다음 소식을 기대해 주세요!\""
+   }
 }
 ```
 
-> 응답코드
+응답코드
 
 | 상태 코드 | 메세지 | 설명 |
 |----------|----------|------|
-| 201 | tuning_success | 성공 |
-| 400 | tuning_bad_request | 클라이언트 오류 |
-| 500 | tuning_internal_server_error | 내부 서버 오류 |
+| 201 | TUNING_REPORT_SUCCESS | 튜닝 리포트 생성 성공 |
+| 400 | TUNING_REPORT_BAD_REQUEST | 클라이언트 오류 |
+| 500 | TUNING_REPORT_INTERNAL_SERVER_ERROR | 내부 서버 오류 |
 
 <br>
 
