@@ -29,18 +29,160 @@ graph TD
 ## 튜닝 추천 시스템
 
 ### 1. API 엔드포인트 목록 및 기능
+
+엔드포인트 목록 | 기능 설명
+-- | --
+/embedding/register | 회원가입시 벡터 DB 추가
+/embedding/modify | 회원정보수정시 벡터 DB 수정
+/embedding/delete | 회원탈퇴시 벡터 DB 삭제
+/tuning/{user_id} | 튜닝 추천
+
+<br>
+
 ### 2. API 입/출력 명세서
+
+엔드포인트 #1
+- **URL**: `/embedding/register`
+- **Method**: POST
+- **설명**: 이 엔드포인트의 기능 설명
+
+#### 요청 형식
+```json
+{
+  "user_id": "Long[]",
+  "MBTI": "String[]",
+  "common_interests": "String[]"
+}
+```
+엔드포인트 #2
+- **URL**: `/embedding/modify`
+- **Method**: PUT
+- **설명**: 이 엔드포인트의 기능 설명
+
+#### 요청 형식
+```json
+{
+  "user_id": "Long[]",
+  "MBTI": "String[]",
+  "common_interests": "String[]"
+}
+```
+
+엔드포인트 #3
+- **URL**: `/embedding/delete`
+- **Method**: DELETE
+- **설명**: 이 엔드포인트의 기능 설명
+
+#### 요청 형식
+```json
+{
+  "user_id": "Long[]",
+  "MBTI": "String[]",
+  "common_interests": "String[]"
+}
+```
+
+엔드포인트 #4
+- **URL**: `/tuning/{user_id}`
+- **Method**: GET
+- **설명**: 이 엔드포인트의 기능 설명
+
+#### 요청 형식
+```json
+{
+  "user_id": "Long[]",
+  "MBTI": "String[]",
+  "common_interests": "String[]"
+}
+```
+
+> 응답코드
+
+| 상태 코드 | 메세지 | 설명 |
+|----------|----------|------|
+| 201 | tuning_success | 성공 |
+| 400 | tuning_bad_request | 클라이언트 오류 |
+| 500 | tuning_internal_server_error | 내부 서버 오류 |
+
+<br>
+
 ### 3. API 역할 및 연동 관계
+
+상단 다이어그램 참고
+
+<br>
+
 ### 4. API 호출 및 응답 예시
+
+> 호출 예시
+```python
+
+```
+
+> 응답 예시
+```python
+
+```
+
+
+
 
 <br><br>
 
 ## 채팅 클린봇
 
 ### 1. API 엔드포인트 목록 및 기능
+
+엔드포인트 목록 | 기능 설명
+-- | --
+/chat/check | 대화 내용 입력시 부적절한 내용 감지
+
+<br>
+
 ### 2. API 입/출력 명세서
+
+엔드포인트
+- **URL**: `/chat/check`
+- **Method**: POST
+- **설명**: 이 엔드포인트의 기능 설명
+
+#### 요청 형식
+```json
+{
+  "user_id": "Long[]",
+  "MBTI": "String[]",
+  "common_interests": "String[]"
+}
+```
+
+> 응답코드
+
+| 상태 코드 | 메세지 | 설명 |
+|----------|----------|------|
+| 201 | tuning_success | 성공 |
+| 400 | tuning_bad_request | 클라이언트 오류 |
+| 500 | tuning_internal_server_error | 내부 서버 오류 |
+
+<br>
+
 ### 3. API 역할 및 연동 관계
+
+상단 다이어그램 참고
+
+<br>
+
 ### 4. API 호출 및 응답 예시
+
+> 호출 예시
+```python
+
+```
+
+> 응답 예시
+```python
+
+```
+
 
 <br><br>
 
