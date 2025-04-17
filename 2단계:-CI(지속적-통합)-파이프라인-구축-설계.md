@@ -153,7 +153,7 @@ CI 도입을 통해 기존 Big Bang 배포 방식에서 발생하던 문제를 �
 | 6. 배포 (CD) | X | (향후 추가 예정) | 실행: `uvicorn`, `pm2` 등 |
 
 ---
-### 5.1 파이프라인 다이어그램
+### 5.1 CI 파이프라인 다이어그램
 ![카카오테크 - Tuning 아키텍처-빅뱅배포 - CI 파이프라인 설계 drawio](https://github.com/user-attachments/assets/82c0457c-f690-4feb-bd89-d89df25d1262)
 
 
