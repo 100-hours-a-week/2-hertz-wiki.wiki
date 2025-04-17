@@ -32,7 +32,7 @@ graph TD
 -- | -- | --
 /api/v1/embedding | POST | 회원가입시 벡터 DB 추가
 /api/v1/embedding | PUT | 회원정보수정시 벡터 DB 수정
-/api/v1/embedding/{userId} | DELETE | 회원탈퇴시 벡터 DB 삭제
+/api/v1/embedding/{user_id} | DELETE | 회원탈퇴시 벡터 DB 삭제
 /api/v1/tuning/{user_id} | GET | 튜닝 추천
 /api/v2/report | POST | 매칭된 두 사용자의 정보를 기반으로 튜닝 리포트를 생성
 /api/v3/censoringchat | POST | 대화 내용 입력시 부적절한 내용 감지
@@ -121,12 +121,12 @@ class CensoringChat(BaseModel):
 # 임베딩
 class BaseResponse(BaseModel):
     code: str
-    data: Optional[None] = None
+    data: dict | None = None
 
 # 튜닝 추천
 class TuningResponse(BaseModel):
     code: str
-    data: Dict[Dict[int]]
+    data: Dict[List[int]]
 
 # 채팅 클린봇
 class CensoringChatResponse(BaseModel):
@@ -141,12 +141,12 @@ class TuningReportResponse(BaseModel):
 
 ### 예외응답스키마
 ```python
-# 400, 500
+# 에러코드 400, 500
 class ErrorResponse(BaseModel):
     code: str
-    data: Optional[None] = None
+    data: dict | None = None
 
-# 409
+# 에러코드 409
 class ErrorResponse(BaseModel):
     code: str
     data: Dict[int]
@@ -161,7 +161,7 @@ class ErrorResponse(BaseModel):
 
 ## API 역할 및 연동 관계
 
-상단 다이어그램 참고
+추가 예정
 
 <br>
 
@@ -250,7 +250,7 @@ class ErrorResponse(BaseModel):
 }
 ```
 
-### `/api/v1/embedding/{userId}` - DELETE
+### `/api/v1/embedding/{user_id}` - DELETE
 > 유저가 회원탈퇴시 임베딩 벡터를 삭제
 #### Response
 ```
