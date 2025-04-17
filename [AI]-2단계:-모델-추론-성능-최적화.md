@@ -66,7 +66,7 @@ ChromaDB 저장/조회 지연 | 10ms 미만
 - 특화: 한국어 문장 의미 간 유사도(Semantic Textual Similarity, STS)
 
 ### 1. 기존 모델 추론의 성능 지표 
-
+(※ CPU 환경, 로컬 MacBook M2 프로 기본 모델 기준 측정)
 - 테스트 모델: `beomi/KcELECTRA-small-v2022`
 - 평균 추론 시간 (CPU 기준): **약 0.013초 (13ms)**
 - 처리량 (TPS): **약 75~85건/초**
