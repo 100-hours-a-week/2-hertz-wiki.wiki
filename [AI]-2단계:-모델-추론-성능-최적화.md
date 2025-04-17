@@ -31,12 +31,36 @@
 ChromaDB 저장/조회 지연 | 10ms 미만
 
 ### 2. 성능 병목 요소 및 원인 분석
-병목 구간 | 설명
--- | --
-① SBERT 모델 인코딩 | CPU에서 평균 50~150ms 소요 → 사용자 수 많아질 경우 처리 지연 가능성
-② 유사도 계산 (cosine_similarity) | 전체 유저 수가 늘어나면 계산 복잡도 O(n²) 증가 위험
-③ 실시간 재계산 구조 | 유사도 즉시 갱신 구조는 대규모 트래픽 시 서버 부하 초래 가능성 있음
-④ FastAPI 싱글스레드 실행 | uvicorn 단일 스레드 실행 시 동시 처리 한계 발생 가능
+
+**① SBERT 모델 인코딩 | CPU에서 평균 50~150ms 소요 → 사용자 수 많아질 경우 처리 지연 가능성**<br>
+<img width="809" alt="Image" src="https://github.com/user-attachments/assets/4919a3fa-1736-4bd5-bcda-0efa06778794" /><br>
+**② 유사도 계산 (cosine_similarity) | 전체 유저 수가 늘어나면 계산 복잡도 O(n²) 증가 위험**<br>
+```python
+sims = cosine_similarity([embedding], all_embeddings)[0]
+        similarities = {
+            all_ids[i]: float(sims[i])
+            for i in range(len(all_ids)) if all_ids[i] != user_id
+        }
+```
+**③ 실시간 재계산 구조 | 유사도 즉시 갱신 구조는 대규모 트래픽 시 서버 부하 초래 가능성 있음**
+```python
+embeddings_np = np.array(embeddings)
+
+for idx, user_id in enumerate(ids):
+        sims = cosine_similarity([embeddings_np[idx]], embeddings_np)[0]
+        similarities = {
+            ids[i]: float(sims[i])
+            for i in range(len(ids)) if ids[i] != user_id
+        }
+        similarity_collection.upsert(
+            ids=[user_id],
+            embeddings=[embeddings[idx]],
+            metadatas=[{"user_id": user_id, "similarities": json.dumps(similarities)}]
+        )
+```
+**④ FastAPI 싱글스레드 실행 | uvicorn 단일 스레드 실행 시 동시 처리 한계 발생 가능**
+> <img width="699" alt="스크린샷 2025-04-18 01 44 15" src="https://github.com/user-attachments/assets/12494eb0-f03c-4228-824a-67cde5e2b27f" />
+출처:[Uvicorn settings](https://www.uvicorn.org/settings)
 
 ### 3. 최적화 기법 및 적용 계획
 
@@ -85,15 +109,15 @@ ChromaDB 저장/조회 지연 | 10ms 미만
 
 ### 3. 최적화 기법 및 적용 계획
 
-- **(1) 모델 fine-tuning**
+- **① 모델 fine-tuning**
   - 혐오/욕설 탐지에 특화된 데이터(`Korean Hate Speech`)로 fine-tune
   - 예측 신뢰도 향상 (확률 차이 0.8 이상 확보 목표)
 
-- **(2) 추론 구조 최적화**
+- **② 추론 구조 최적화**
   - 문장 batch 처리 도입 (`batch_size=4~8`)
   - Tokenizer 결과 캐싱 또는 사전 인코딩 적용
 
-- **(3) 모델 추론 최적화**
+- **③ 모델 추론 최적화**
   - `torch.jit.trace()` 혹은 `ONNX Runtime`으로 모델 최적화
   - CPU 기반에서 30~40% 처리 속도 향상 예상
 
