@@ -97,7 +97,7 @@
 | 4. 코드 린트/포맷 | ESLint / Prettier | ESLint / Prettier | eslint, prettier |
 | 5. 유닛 테스트 | O | O | Jest, React Testing Library |
 | 6. 통합 테스트 | O | O | Cypress, Playwright 등 |
-| 7. 아티팩트 저장 | X | O (.next, 정적 파일 등) | GitHub artifact, S3 등 |
+| 7. 아티팩트 저장 | X | O (.next, 정적 파일 등) | GitHub artifact |
 | 8. 배포 (CD) | X | (향후 추가 예정) | 실행: `pm2 start npm -- start` |
 
 
@@ -112,7 +112,7 @@
 | 4. 코드 린트/포맷 | Checkstyle | Checkstyle | checkstyle, linter |
 | 5. 유닛 테스트 | O | O | JUnit, Gradle test |
 | 6. 통합 테스트 | O | O | SpringBootTest, Testcontainers |
-| 7. 아티팩트 저장 | X | O (.jar) | GitHub artifact, Nexus 등 |
+| 7. 아티팩트 저장 | X | O (.jar) | GitHub artifact|
 | 8. 배포 (CD) | X | (향후 추가 예정) | 실행: `java -jar`, `systemd`, `pm2` 등 |
 
 
@@ -127,7 +127,7 @@
 | 4. 코드 린트/포맷 | flake8 | flake8 | flake8 |
 | 5. 유닛 테스트 | O | O | pytest |
 | 6. 통합 테스트 | O | O | pytest + mock or 실서비스 연동 |
-| 7. 아티팩트 저장 | X | O (모델 파일, 설정 등) | GitHub artifact 또는 S3 |
+| 7. 아티팩트 저장 | X | O (모델 파일, 설정 등) | GitHub artifact |
 | 8. 배포 (CD) | X | (향후 추가 예정) | 실행: `uvicorn`, `pm2` 등 |
 
 ---
