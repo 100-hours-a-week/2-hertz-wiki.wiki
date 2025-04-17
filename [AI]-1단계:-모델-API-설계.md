@@ -1,5 +1,4 @@
-[API 설계서](https://docs.google.com/spreadsheets/d/1bCaIb_QRHuS8CImXIkQiq05IkFpvobnwKbt4H5vilZE/edit?usp=sharing)
-현재 진행중
+[API 설계서 Google Docs](https://docs.google.com/spreadsheets/d/1bCaIb_QRHuS8CImXIkQiq05IkFpvobnwKbt4H5vilZE/edit?usp=sharing)
 
 ## 목차
 * [1. API 엔드포인트 목록 및 기능](#api-엔드포인트-목록-및-기능)
@@ -186,7 +185,7 @@ graph TD
    }
 }
 ```
-* `userA` & `userB` : 매칭된 두 사람(두 유저를 구분하기 위함. 특정 유저를 가르키는 키 아님)
+* `userA` & `userB` : 매칭된 두 사람(두 유저를 구분하기 위함. 특정 유저를 가리키는 키 아님)
 
 
 #### Response
