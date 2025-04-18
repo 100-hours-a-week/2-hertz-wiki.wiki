@@ -14,12 +14,12 @@
 
 엔드포인트 목록 | Method |기능 설명
 -- | -- | --
-/api/v1/embedding | POST | 회원가입시 벡터 DB 추가
-/api/v1/embedding | PUT | 회원정보수정시 벡터 DB 수정
-/api/v1/embedding/{user_id} | DELETE | 회원탈퇴시 벡터 DB 삭제
+/api/v1/users | POST | 회원가입시 벡터 DB 추가
+/api/v1/users | PUT | 회원정보수정시 벡터 DB 수정
+/api/v1/users/{user_id} | DELETE | 회원탈퇴시 벡터 DB 삭제
 /api/v1/tuning/{user_id} | GET | 튜닝 추천
 /api/v2/report | POST | 매칭된 두 사용자의 정보를 기반으로 튜닝 리포트를 생성
-/api/v3/censoringchat | POST | 대화 내용 입력시 부적절한 내용 감지
+/api/v3/cleanbot | POST | 대화 내용 입력시 부적절한 내용 감지
 
 <br>
 
@@ -168,6 +168,35 @@ api/v1/tuning/{userId}"| D[Tuning API]
     A -->|입력 텍스트 제공
 /api/v3/censoringchat| E[Censoring API]
     E -->|검열 여부 제공| A
+    A --> G[Frontend]
+    G --> A
+    G --> H[User]
+    H --> G
+```
+
+```mermaid
+graph TD
+A[User] --> B[Frontend]
+B --> A
+B --> C[Backend]
+C --> B
+C --> |"튜닝 요청
+/api/v1/tuning/{userId}"| F[Tuning API]
+C --> |가입/수정
+api/v1/users| D[Embedding API]
+C --> |"탈퇴
+/api/v1/users/{userId}"| D
+D --> |코사인 유사도 계산 및 저장| E[ChromaDB]
+F --> |유사도 기반 사용자 조회| E
+E --> |유사도 높은 사용자 정보| F
+F --> |추천 상대방 리스트| C
+C --> |튜닝 유저 정보
+/api/v2/report| G[NEWS API]
+G --> |생성된 튜닝 리포트| C
+C --> |입력 텍스트
+/api/v3/cleanbot| H[Censoring API]
+H --> |검열 여부| C
+
 
 ```
 * 내용추가
@@ -181,7 +210,7 @@ api/v1/tuning/{userId}"| D[Tuning API]
 
 ## API 호출 및 응답 예시
 
-### `/api/v1/embedding` - POST
+### `/api/v1/users` - POST
 > 유저의 개인정보, 키워드, 관심사를 임베딩 벡터화하기 위한 회원 정보 수집
 #### Request
 ```
@@ -230,7 +259,7 @@ api/v1/tuning/{userId}"| D[Tuning API]
 }
 ```
 
-### `/api/v1/embedding` - PUT
+### `/api/v1/users` - PUT
 > 유저의 개인정보, 키워드, 관심사에 변경사항이 있을시 임베딩 벡터 재계산을 위한 회원 정보 수집
 #### Request
 ```
@@ -262,7 +291,7 @@ api/v1/tuning/{userId}"| D[Tuning API]
 }
 ```
 
-### `/api/v1/embedding/{user_id}` - DELETE
+### `/api/v1/users/{user_id}` - DELETE
 > 유저가 회원탈퇴시 임베딩 벡터를 삭제
 #### Response
 ```
@@ -337,7 +366,7 @@ api/v1/tuning/{userId}"| D[Tuning API]
 * `content`: 생성된 튜닝 리포트의 내용(마크다운 형식)
 
 
-### `/api/v3/censoringchat` - POST
+### `/api/v3/cleanbot` - POST
 > 대화 내용 입력시 부적절한 내용 감지
 #### Request
 ```
