@@ -117,6 +117,7 @@ deploy |
 <br />
 
 ## ERD
+> [ERD Cloud](https://www.erdcloud.com/d/FHYJSh9Ack7XRzqFi)
 > [테이블 정의서](링크)
 
 <br />
