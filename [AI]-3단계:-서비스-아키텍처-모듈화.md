@@ -91,7 +91,7 @@ utils/ | 공통 유틸리티 기능 | • 로깅 시스템<br>• 에러 처리<
 ## 모듈 간 인터페이스 설계
 
 인터페이스 경로 | 통신 방식 | 데이터 포맷 | 주요 API | 상세 설명
--- | -- | -- | -- | --
+--- | --- | --- | ---------- | ----------
 endpoints → controllers | 함수 호출 | Request/Response 객체 | • UserController.create_user()<br>• EmbeddingController.generate_embedding()<br>• MatchingController.find_matches()<br>• NewsController.generate_news()<br>• CleanbotController.moderate_conversation() | • 사용자 생성 및 프로필 관리<br>• 텍스트에서 임베딩 벡터 생성<br>• 사용자 간 유사도 기반 매칭 처리<br>• 맞춤형 뉴스 콘텐츠 생성<br>• 부적절한 대화 필터링 및 모니터링
 controllers → services | 함수 호출 | DTO(Data Transfer Objects) | • UserService.create_user(user_data)<br>• EmbeddingService.create_embedding(text)<br>• MatchingService.match_users(user_id, criteria)<br>• NewsService.generate_content(topics)<br>• CleanbotService.analyze_conversation(messages) | • 사용자 정보 검증 및 DB 저장<br>• 텍스트 전처리 후 임베딩 모델 호출<br>• 유사도 계산 및 매칭 알고리즘 실행<br>• 주제 분석 후 뉴스 생성 로직 조정<br>• 대화 내용 분석 및 유해성 판단
 services → orchestrators | 함수 호출 | 도메인 객체 | • MatchingOrchestrator.execute_matching(user_profiles)<br>• NewsOrchestrator.create_personalized_news(user_id, preferences) | • 임베딩 생성, 유사도 계산, 결과 필터링 등 매칭 전체 프로세스 조율<br>• 사용자 관심사 분석, 뉴스 주제 선정, 콘텐츠 생성까지 전체 뉴스 생성 흐름 관리
