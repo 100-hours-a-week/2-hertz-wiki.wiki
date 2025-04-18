@@ -199,9 +199,9 @@ GitHub Actions는 CD 자동화를 위한 충분한 유연성과 확장성을 제
 ## 5. CD 파이프라인
 
 ### 5.1. CD 파이프라인 다이어그램
-![카카오테크 - Tuning 아키텍처-빅뱅배포 - CD 파이프라인](https://github.com/user-attachments/assets/941a539f-b93a-43bd-b849-8443ba9813fd)
+![카카오테크 - Tuning 아키텍처-빅뱅배포 - CD 파이프라인](https://github.com/user-attachments/assets/f7abd5ad-f5cb-44de-8e73-11862c155385)
 
-### 5.2 브랜치 전략
+### 5.2 Roll Back 전략
 ![카카오테크 - Tuning 아키텍처-빅뱅배포 - CD 롤백](https://github.com/user-attachments/assets/cbe9bfa8-09db-4ee2-9cd8-74cb84739230)
 
 
