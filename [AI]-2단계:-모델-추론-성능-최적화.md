@@ -91,29 +91,47 @@ for idx, user_id in enumerate(ids):
 
 ### 1. 기존 모델 추론의 성능 지표 
 (※ CPU 환경, 로컬 MacBook M2 프로 기본 모델 기준 측정)
-- 테스트 모델: `beomi/KcELECTRA-small-v2022`
-- 평균 추론 시간 (CPU 기준): **약 0.013초 (13ms)**
-- 처리량 (TPS): **약 75~85건/초**
-- 분류 확률 차이가 0.5에 매우 근접 → **정확도와 신뢰도 개선 필요**
-- 실시간 응답 요구 조건은 충족하지만, **유해 표현 구분력은 낮은 편**
+
+항목 | 수치
+-- | --
+평균 추론 시간 (CPU 기준) | **약 0.013초 (13ms)**
+처리량 (TPS)| **약 75~85건/초**
+분류 확률 | 차이가 0.5에 매우 근접 → **정확도와 신뢰도 개선 필요**
+실시간 응답 | 요구 조건은 충족하지만, **유해 표현 구분력은 낮은 편**
 
 ### 2. 성능 병목 요소 및 원인 분석
 
 **① 예측 확률의 미세한 차이**
-- fine-tuning 미적용 상태, class 구분 기준 부족 
 
-<img width="889" alt="Image" src="https://github.com/user-attachments/assets/2272634e-ba58-402f-98c8-9969e861cab6" />
+<img width="889" alt="Image" src="https://github.com/user-attachments/assets/2272634e-ba58-402f-98c8-9969e861cab6" /><br>
+
+대부분 확률이 class_0 ≈ 0.50, class_1 ≈ 0.50 수준
+- 모델이 어느 쪽이 정답인지 확신하지 못함 
+- fine-tuning 미적용 상태, class 구분 기준 부족 예측 확률 편차 매우 작음
 <br>
-**② CPU 추론 부하**
- - batch 미사용, tokenizer 처리 포함 
 
-**③  처리량 향상 한계**
-- 문장별 순차 추론 방식 (비병렬 처리) 
+**② CPU 추론 부하**
+```python
+    inputs = tokenizer(text, return_tensors="pt", truncation=True, padding=True)
+    inputs = {k: v.to(device) for k, v in inputs.items()}
+```
+
+- 현재 구조에서는 각 문장마다 tokenizer를 호출 → CPU에서 토큰화 비용 누적
+- 반복 호출이 tokenizer 자체의 효율성을 떨어뜨림
+
+
+**③ 처리량 향상 한계**
+- for 루프로 문장을 하나씩 추론 → 처리량(TPS) 제한
+
+- 병렬화 안 됨 → 처리량이 문장 수에 비례해서 증가
 
 **④ latency 편차**
 - 초기 모델 로딩 이후 warm-up 영향 가능성 있음 
+- PyTorch의 lazy initialization 또는 JIT 컴파일 영향
+
 <br>
 <br>
+
 ### 3. 최적화 기법 및 적용 계획
 
 **① 모델 fine-tuning**
@@ -128,14 +146,29 @@ for idx, user_id in enumerate(ids):
   - `torch.jit.trace()` 혹은 `ONNX Runtime`으로 모델 최적화
   - CPU 기반에서 30~40% 처리 속도 향상 예상
 
+**④ latency 편차 최소화**
+```python 
+@app.on_event("startup")
+def warm_up_model():
+    dummy = tokenizer("warmup 문장입니다", return_tensors="pt")
+    _ = model(**{k: v.to(device) for k, v in dummy.items()})
+
+```
+
+- 첫 요청 지연 완화
+
+- 전체 응답 시간 편차가 보다 일관되게 유지
+
+<br>
+
 ### 4. 최적화 적용 후 기대 성능 지표
 
 | 항목 | 최적화 전 | 최적화 후 (예상) |
 |------|------------|-------------------|
+| 유해 표현 분류 정확도 | 미흡 | **+15~20%p 개선** (fine-tune 기준)
 | 평균 추론 시간 | 13ms | **7~9ms** |
 | 처리량 (TPS) | 75~85건 | **110~140건** |
 | 예측 확신도 | ~50.1% | **80% 이상** |
-| 유해 표현 분류 정확도 | 미흡 | **+15~20%p 개선** (fine-tune 기준)
 
 
 <br><br>
