@@ -101,23 +101,28 @@ for idx, user_id in enumerate(ids):
 
 | 요소 | 원인 분석 |
 |------|-----------|
-| 예측 확률의 미세한 차이 | fine-tuning 미적용 상태, class 구분 기준 부족 |
-| CPU 추론 부하 | batch 미사용, tokenizer 처리 포함 |
-| 처리량 향상 한계 | 문장별 순차 추론 방식 (비병렬 처리) |
-| latency 편차 | 초기 모델 로딩 이후 warm-up 영향 가능성 있음 |
+**① 예측 확률의 미세한 차이 **
+  - fine-tuning 미적용 상태, class 구분 기준 부족 
+<img width="889" alt="Image" src="https://github.com/user-attachments/assets/2272634e-ba58-402f-98c8-9969e861cab6" />
+**② CPU 추론 부하**
+  - batch 미사용, tokenizer 처리 포함 
+**③  처리량 향상 한계 **
+- 문장별 순차 추론 방식 (비병렬 처리) 
+**④ latency 편차 **
+- 초기 모델 로딩 이후 warm-up 영향 가능성 있음 
 
 
 ### 3. 최적화 기법 및 적용 계획
 
-- **① 모델 fine-tuning**
+**① 모델 fine-tuning**
   - 혐오/욕설 탐지에 특화된 데이터(`Korean Hate Speech`)로 fine-tune
   - 예측 신뢰도 향상 (확률 차이 0.8 이상 확보 목표)
 
-- **② 추론 구조 최적화**
+**② 추론 구조 최적화**
   - 문장 batch 처리 도입 (`batch_size=4~8`)
   - Tokenizer 결과 캐싱 또는 사전 인코딩 적용
 
-- **③ 모델 추론 최적화**
+**③ 모델 추론 최적화**
   - `torch.jit.trace()` 혹은 `ONNX Runtime`으로 모델 최적화
   - CPU 기반에서 30~40% 처리 속도 향상 예상
 
