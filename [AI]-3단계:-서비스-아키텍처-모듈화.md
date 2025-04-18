@@ -100,7 +100,6 @@ flowchart TD
     B --> G[Schemas: Pydantic]
 ```
 
-<html><head></head><body>
 인터페이스 경로 | 통신 방식 / 데이터 포맷 | 상세 설명
 -- | -- | --
 endpoints→controllers | 함수 호출<br>Request/Response 객체 | • 사용자 생성 및 프로필 관리<br>• 텍스트에서 임베딩 벡터 생성<br>• 사용자 간 유사도 기반 매칭 처리<br>• 맞춤형 뉴스 콘텐츠 생성<br>• 부적절한 대화 필터링 및 모니터링
@@ -114,7 +113,6 @@ model_servers→ore/prompt_templates | 함수 호출<br>문자열 템플릿 | �
 모든 모듈→utils/error_handler | 예외 처리<br>예외 객체 | • 예외 포착 및 적절한 응답 변환<br>• 에러 코드와 메시지로 표준화된 오류 응답 생성
 model_servers→core/privacy_manager | 함수 호출<br>텍스트 / 객체 | • 개인식별정보(PII) 감지 및 제거<br>• 데이터의 개인정보 포함 여부 검증
 
-</body></html>
 
 
 
