@@ -144,7 +144,7 @@ class TuningReportResponse(BaseModel):
 
 ### 예외응답스키마
 ```python
-# 에러코드 400, 500
+# 에러코드 400, 404, 500
 class ErrorResponse(BaseModel):
     code: str
     data: dict | None = None
@@ -359,5 +359,6 @@ class ErrorResponse(BaseModel):
 | 200 | {FUNCTION_NAME}_SUCCESS | 요청 성공
 | 201 | {FUNCTION_NAME}_CREATED | 생성 성공 |
 | 400 | {FUNCTION_NAME}_BAD_REQUEST | 잘못된 요청 형식 또는 필수 파라미터 누락 |
+| 404 | {FUNCTION_NAME}_NOT_FOUND | 지정 리소스 찾을 수 없음 |
 | 409 | {FUNCTION_NAME}_CONFLICT | 요청 충돌 |
 | 500 | {FUNCTION_NAME}_INTERNAL_SERVER_ERROR | 서버 처리 중 예기치 않은 오류 발생 |
