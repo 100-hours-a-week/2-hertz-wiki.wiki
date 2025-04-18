@@ -162,11 +162,13 @@ CI 도입을 통해 기존 Big Bang 배포 방식에서 발생하던 문제를 �
 | 6. 배포 (CD) | X | (향후 추가 예정) | 실행: `uvicorn`, `pm2` 등 |
 
 ---
-### 5.1 CI 파이프라인 다이어그램
-![카카오테크 - Tuning 아키텍처-빅뱅배포 - CI 파이프라인 설계 drawio](https://github.com/user-attachments/assets/82c0457c-f690-4feb-bd89-d89df25d1262)
+### 5. CI 파이프라인
+#### CI 파이프라인 다이어그램
+![image](https://github.com/user-attachments/assets/54907b50-84d2-401b-931f-a2a26b57d967)
 
 
-### 5.2 브랜치 전략
+
+#### 5.1 브랜치 전략
 ![image](https://github.com/user-attachments/assets/81ddeca7-94a1-48d1-acb4-fb1d3d418cfd)
 
 ---
