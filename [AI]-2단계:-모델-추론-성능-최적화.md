@@ -32,9 +32,9 @@ ChromaDB 저장/조회 지연 | 10ms 미만
 
 ### 2. 성능 병목 요소 및 원인 분석
 
-**① SBERT 모델 인코딩 | CPU에서 평균 50~150ms 소요 → 사용자 수 많아질 경우 처리 지연 가능성**<br>
+**① SBERT 모델 인코딩 - CPU에서 평균 50~150ms 소요 → 사용자 수 많아질 경우 처리 지연 가능성**<br>
 <img width="809" alt="Image" src="https://github.com/user-attachments/assets/4919a3fa-1736-4bd5-bcda-0efa06778794" /><br>
-**② 유사도 계산 (cosine_similarity) | 전체 유저 수가 늘어나면 계산 복잡도 O(n²) 증가 위험**<br>
+**② 유사도 계산 (cosine_similarity) - 전체 유저 수가 늘어나면 계산 복잡도 O(n²) 증가 위험**<br>
 ```python
 sims = cosine_similarity([embedding], all_embeddings)[0]
         similarities = {
@@ -42,7 +42,7 @@ sims = cosine_similarity([embedding], all_embeddings)[0]
             for i in range(len(all_ids)) if all_ids[i] != user_id
         }
 ```
-**③ 실시간 재계산 구조 | 유사도 즉시 갱신 구조는 대규모 트래픽 시 서버 부하 초래 가능성 있음**
+**③ 실시간 재계산 구조 - 유사도 즉시 갱신 구조는 대규모 트래픽 시 서버 부하 초래 가능성 있음**
 ```python
 embeddings_np = np.array(embeddings)
 
@@ -58,7 +58,7 @@ for idx, user_id in enumerate(ids):
             metadatas=[{"user_id": user_id, "similarities": json.dumps(similarities)}]
         )
 ```
-**④ FastAPI 싱글스레드 실행 | uvicorn 단일 스레드 실행 시 동시 처리 한계 발생 가능**
+**④ FastAPI 싱글스레드 실행 - uvicorn 단일 스레드 실행 시 동시 처리 한계 발생 가능**
 > <img width="699" alt="스크린샷 2025-04-18 01 44 15" src="https://github.com/user-attachments/assets/12494eb0-f03c-4228-824a-67cde5e2b27f" />
 출처:[Uvicorn settings](https://www.uvicorn.org/settings)
 
@@ -99,19 +99,21 @@ for idx, user_id in enumerate(ids):
 
 ### 2. 성능 병목 요소 및 원인 분석
 
-| 요소 | 원인 분석 |
-|------|-----------|
-**① 예측 확률의 미세한 차이 **
-  - fine-tuning 미적용 상태, class 구분 기준 부족 
+**① 예측 확률의 미세한 차이**
+- fine-tuning 미적용 상태, class 구분 기준 부족 
+
 <img width="889" alt="Image" src="https://github.com/user-attachments/assets/2272634e-ba58-402f-98c8-9969e861cab6" />
+<br>
 **② CPU 추론 부하**
-  - batch 미사용, tokenizer 처리 포함 
-**③  처리량 향상 한계 **
+ - batch 미사용, tokenizer 처리 포함 
+
+**③  처리량 향상 한계**
 - 문장별 순차 추론 방식 (비병렬 처리) 
-**④ latency 편차 **
+
+**④ latency 편차**
 - 초기 모델 로딩 이후 warm-up 영향 가능성 있음 
-
-
+<br>
+<br>
 ### 3. 최적화 기법 및 적용 계획
 
 **① 모델 fine-tuning**
