@@ -14,19 +14,25 @@
 tuning/
 ├── main.py
 ├── api/
-│   └── v1/
-│       ├── endpoints/
-│       │   ├── user_router.py         # 사용자 관련 엔드포인트
-│       │   ├── embedding_router.py    # 임베딩 관련 엔드포인트
-│       │   ├── matching_router.py     # 매칭 관련 엔드포인트
-│       │   ├── news_router.py         # 뉴스 생성 관련 엔드포인트
-│       │   └── cleanbot_router.py     # 대화 모니터링 관련 엔드포인트
-│       └── controllers/
-│           ├── user_controller.py
-│           ├── embedding_controller.py
-│           ├── matching_controller.py
-│           ├── news_controller.py
-│           └── cleanbot_controller.py
+│   ├── v1/
+│   │    ├── endpoints/
+│   │    │   ├── user_router.py         # 사용자 관련 엔드포인트
+│   │    │   ├── embedding_router.py    # 임베딩 관련 엔드포인트
+│   │    │   └── matching_router.py     # 매칭 관련 엔드포인트
+│   │    └── controllers/
+│   │        ├── user_controller.py
+│   │        ├── embedding_controller.py
+│   │        └── matching_controller.py
+│   ├── v2/
+│   │    ├── endpoints/
+│   │    │   └── news_router.py         # 뉴스 생성 관련 엔드포인트
+│   │    └── controllers/
+│   │        └── news_controller.py
+│   └── v3/
+│        ├── endpoints/
+│        │   └── cleanbot_router.py     # 대화 모니터링 관련 엔드포인트
+│        └── controllers/
+│            └── cleanbot_controller.py
 │
 ├── services/
 │   ├── user_service.py               # 사용자 관리 서비스
