@@ -59,7 +59,7 @@ ESTJ, ESFJ, ENFJ, ENTJ,
 
 ## 🔷 preferences (취향)
 
-### preferredPeople(상대 성향)
+### personality(나의 성향) / preferredPeople(원하는 상대 성향)
 
 | ENUM 값         | 한국어 설명         |
 |------------------|----------------------|
