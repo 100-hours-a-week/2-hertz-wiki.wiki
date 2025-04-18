@@ -8,22 +8,6 @@
 
 <br><br>
 
-> API 역할 및 연동 관계 다이어그램
-
-```mermaid
-graph TD
-    A[사용자] -->|가입/수정/탈퇴| B[Embedding API]
-    B -->|코사인 유사도 계산 및 저장| C[ChromaDB]
-    A -->|추천 사용자 요청| D[Tuning API]
-    D -->|유사도 기반 사용자 조회| C
-    C -->|유사도 높은 사용자 정보| D
-    D -->|추천 사용자 제공| A
-    E[백엔드 시스템] -->|매칭 리스트 제공| F[NEWS API]
-    F -->|AI 리포트 생성| F
-    F -->|Tuning 리포트 제공| E
-    E -->|뉴스/리포트 표시| A
-
-```
 
 
 ## API 엔드포인트 목록 및 기능
@@ -164,7 +148,29 @@ class ErrorResponse(BaseModel):
 
 ## API 역할 및 연동 관계
 
-추가 예정
+> API 역할 및 연동 관계 다이어그램
+
+```mermaid
+graph TD
+    A[Backend] -->|가입/수정
+api/v1/embedding| B[Embedding API]
+    A[Backend] -->|"탈퇴
+api/v1/embedding/{userId}"| B[Embedding API]
+    B -->|코사인 유사도 계산 및 저장| C[ChromaDB]
+    A -->|"튜닝 요청
+api/v1/tuning/{userId}"| D[Tuning API]
+    D -->|유사도 기반 사용자 조회| C
+    C -->|유사도 높은 사용자 정보| D
+    D -->|추천 상대방 리스트 제공| A
+    A -->|튜닝 유저 정보 제공
+/api/v2/report| F[NEWS API]
+    F -->|Tuning 리포트 생성 및 제공| A
+    A -->|입력 텍스트 제공
+/api/v3/censoringchat| E[Censoring API]
+    E -->|검열 여부 제공| A
+
+```
+* 내용추가
 
 <br>
 
