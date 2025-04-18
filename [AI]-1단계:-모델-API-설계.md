@@ -330,14 +330,6 @@ class ErrorResponse(BaseModel):
 * `title` : 생성된 튜닝 리포트의 제목
 * `content`: 생성된 튜닝 리포트의 내용(마크다운 형식)
 
-응답코드
-
-| 상태 코드 | 메세지 | 설명 |
-|----------|----------|------|
-| 201 | TUNING_REPORT_SUCCESS | 튜닝 리포트 생성 성공 |
-| 400 | TUNING_REPORT_BAD_REQUEST | 잘못된 요청 형식 또는 필수 파라미터 누락 |
-| 500 | TUNING_REPORT_INTERNAL_SERVER_ERROR | 서버 처리 중 예기치 않은 오류 발생 |
-
 
 ### `/api/v3/censoringchat` - POST
 > 대화 내용 입력시 부적절한 내용 감지
@@ -360,3 +352,12 @@ class ErrorResponse(BaseModel):
 ```
 * `result` : 대화 내용 중 부적절한 내용 포함 여부(True/False)
 
+응답코드
+
+| 상태 코드 | 메세지 | 설명 |
+|----------|----------|------|
+| 200 | {FUNCTION_NAME}_SUCCESS | 요청 성공
+| 201 | {FUNCTION_NAME}_CREATED | 생성 성공 |
+| 400 | {FUNCTION_NAME}_BAD_REQUEST | 잘못된 요청 형식 또는 필수 파라미터 누락 |
+| 409 | {FUNCTION_NAME}_CONFLICT | 요청 충돌 |
+| 500 | {FUNCTION_NAME}_INTERNAL_SERVER_ERROR | 서버 처리 중 예기치 않은 오류 발생 |
