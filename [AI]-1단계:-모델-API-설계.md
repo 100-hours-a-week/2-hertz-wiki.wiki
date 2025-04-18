@@ -159,7 +159,7 @@ C --> B
 C --> |"튜닝 요청
 /api/v1/tuning/{userId}"| F[Tuning API]
 C --> |가입/수정
-api/v1/users| D[Embedding API]
+/api/v1/users| D[Embedding API]
 C --> |"탈퇴
 /api/v1/users/{userId}"| D
 D --> |코사인 유사도 계산 및 저장| E[ChromaDB]
@@ -173,7 +173,48 @@ C --> |입력 텍스트
 /api/v3/cleanbot| H[Censoring API]
 H --> |검열 여부| C
 ```
-* TODO: 내용추가
+
+### 1. Embedding API (`/api/v1/users`)
+- **주요 기능**: 사용자 데이터의 벡터화
+- **핵심 역할**: 
+  - 코사인 유사도 기반 사용자 데이터 계산
+  - 사용자 간 관심사 및 성향 벡터 저장
+- **ChromaDB 연동**: 
+  - 생성된 벡터 데이터 저장
+
+### 2. Tuning API (`/api/v1/tuning/{userId}`)
+- **주요 기능**: 관심사 기반 유사한 사용자 매칭 프로세스
+- **핵심 역할**:
+  - 유사도 기반 매칭 알고리즘 구현
+  - 추천 상대방 리스트 생성
+- **ChromaDB 연동**:
+  - Embedding API에서 저장된 벡터 데이터 활용
+  - 사용자 간 최적의 매칭 후보 조회
+
+### 3. News API (`/api/v2/report`)
+- **주요 기능**: 매칭 결과 콘텐츠 생성
+- **핵심 역할**:
+  - 매칭된 사용자 정보 기반 뉴스 형식 리포트 생성
+  - 매일 특정시간대에 튜닝 리포트 제공
+- **연동 특징**:
+  - Tuning API의 매칭 결과 활용
+  - 흥미로운 매칭 스토리 콘텐츠화
+
+### 4. Censoring API (`/api/v3/cleanbot`)
+- **주요 기능**: 대화 내용 필터링
+- **핵심 역할**:
+  - 부적절한 언어 자동 검열
+  - 안전한 대화 환경 유지
+- **연동 특징**:
+  - 부적절한 콘텐츠 차단 및 알림
+
+## 데이터 흐름
+1. 사용자 데이터 → Embedding API
+2. 벡터화된 데이터 → ChromaDB 저장
+3. Tuning API에서 매칭 알고리즘 실행
+4. 매칭 결과 → News API 콘텐츠 생성
+5. 대화 진행 중 Censoring API 실시간 모니터링
+
 
 <br>
 
