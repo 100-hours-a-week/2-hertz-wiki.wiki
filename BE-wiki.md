@@ -123,7 +123,7 @@ deploy |
 <br />
 
 ## API
-1. [API 인증 흐름](API 인증 흐름 링크)
+1. [API 설계 원칙 및 방식](https://github.com/100-hours-a-week/2-hertz-wiki/wiki/API-%EC%84%A4%EA%B3%84-%EC%9B%90%EC%B9%99-%EB%B0%8F-%EB%B0%A9%EC%8B%9D)
 2. [API 응답 규격](응답 규격 링크)
 3. [에러 메세지 목록](에러 목록 링크)
 
