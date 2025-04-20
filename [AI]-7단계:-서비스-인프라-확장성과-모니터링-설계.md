@@ -6,12 +6,59 @@
 * [5. 서비스의 향후 성장 및 운영에 대한 기여 전망](#서비스의-향후-성장-및-운영에-대한-기여-전망)
 
 ## 확장성을 고려한 배포 아키텍처 다이어그램
+### 현재 인프라 요약
+
+기능 | 모델 | 인프라
+-- | -- | --
+유저 추천 매칭 | ko-sbert-nli | GCP e2-standard-4 × 1, ChromaDB
+채팅 클린봇 | KcELECTRA | e2-medium (2vCPU, 4GB RAM)
+리포트 생성 | Qwen2.5-7B | NVIDIA L4 32GB, CUDA 12.1
+**목표: 서비스 기능별로 독립적 확장 가능, 장애 격리, 비용 최적화**
 
 ## 사용한 인프라 기술 및 서비스 명세
+
+구성 요소 | 기술/서비스 | 설명
+-- | -- | --
+클라우드 플랫폼 | GCP (서울/도쿄 리전) | 안정성, 지연 최소화
+오케스트레이션 | Kubernetes (GKE)  | 파드 단위 배포, 확장, 복구 자동화
+GPU 환경 | NVIDIA L4 (32GB), CUDA 12.1, Python 3.10 | Qwen2.5 추론용
+API 서버 | Docker + FastAPI | REST API 기반 
+로드밸런서 | GCP HTTP(S) Load Balancer | API 요청 분산 처리
+벡터 DB | ChromaDB  | 추천 결과 벡터 유사도 기반
+비동기 처리 시스템 | Celery + Redis (리포트 생성용) | LLM 추론 큐 기반 분산 처리
 
 
 ## 모니터링 대상 지표 목록 및 수집/시각화 방법
 
+대상 기능 | 모니터링 지표 | 수집 방법 | 시각화 도구
+-- | -- | -- | --
+공통 API 성능 | 응답 시간, p95 Latency, 에러율 | Prometheus + FastAPI 미들웨어 | Grafana
+서버 상태 | CPU, 메모리, GPU 사용률, Disk I/O | Node Exporter, NVIDIA DCGM | Grafana
+모델 처리 성능 | 추론 시간, 타임아웃, 요청당 처리량 | Custom metrics | Grafana
+큐 시스템 | Celery 처리량, 대기 시간, 실패 건수 | Celery Exporter + Redis | Grafana
+알림/이상탐지 | 에러 로그, 서비스 다운 등 | Sentry + Stackdriver | Sentry, GCP Logs
+
+→ 기능별 Grafana 대시보드를 구성하여 실시간 모니터링 + 경고 알림 가능
+
+
 ## 간이 부하 테스트/시뮬레이션 결과
+### 간이 부하 시뮬레이션 결과
+### 📍 테스트 환경: 1분간 RPS 증가 부하 테스트
+
+기능 | 인스턴스 스펙 | 동시 요청 수 | 평균 응답 시간 | 자원 사용률 | 요약 결과
+-- | -- | -- | -- | -- | --
+채팅 클린봇 | e2-medium (2vCPU) | 50 RPS | 120~250ms | CPU 65% | 안정적 처리
+유저 추천 매칭 | e2-standard-4 | 30 RPS | 200~350ms | CPU 70% | Chroma 쿼리 부하 주의
+튜닝 리포트 생성 | L4 GPU | 5 RPS | 2.8~4.2s | GPU 85% | 병렬 제한 → 큐 처리 필수
+
 
 ## 서비스의 향후 성장 및 운영에 대한 기여 전망
+
+성장 요인 | 설계 대응 방식
+-- | --
+사용자 10~100배 증가 | 기능별 컨테이너 분리 + GKE HPA로 독립 오토스케일링 구성
+트래픽 급증 | 클러스터 노드 자동 추가 + API 라우팅 분산 처리
+모델 장애 | GKE에서 CrashLoop 시 자동 재시작 + 헬스체크 구성
+리포트 요청 폭주 | Celery 큐 기반 처리로 대기열 분산, 실패율 최소화
+비용 최적화 | 경량 모델 CPU 서빙, GPU는 LLM 전용으로만 사용
+서비스 무중단 배포 | 롤링 업데이트, Canary 배포를 통한 Zero-downtime 운영
