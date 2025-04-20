@@ -1,0 +1,1 @@
+[**노션 바로가기**](https://github.com/100-hours-a-week/2-hertz-wiki/wiki/%EA%B8%B0%EC%88%A0-%EC%8A%A4%ED%83%9D-%EC%84%A0%EC%A0%95)
