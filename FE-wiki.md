@@ -26,6 +26,10 @@
 
 <br />
 
+[**💌 기술 스택 선정**](https://github.com/100-hours-a-week/2-hertz-wiki/wiki/%5BFE%5D-%EA%B8%B0%EC%88%A0%EC%8A%A4%ED%83%9D-%EC%84%A0%EC%A0%95)
+
+<br />
+
 ## 컨벤션 룰
 ### 코드 컨벤션 (Prettier & ESLint)
 **네이밍 규칙**
