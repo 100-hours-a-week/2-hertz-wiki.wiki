@@ -13,6 +13,8 @@
 유저 추천 매칭 | ko-sbert-nli | GCP e2-standard-4 × 1, ChromaDB
 채팅 클린봇 | KcELECTRA | e2-medium (2vCPU, 4GB RAM)
 리포트 생성 | Qwen2.5-7B | NVIDIA L4 32GB, CUDA 12.1
+
+
 **목표: 서비스 기능별로 독립적 확장 가능, 장애 격리, 비용 최적화**
 
 ## 사용한 인프라 기술 및 서비스 명세
