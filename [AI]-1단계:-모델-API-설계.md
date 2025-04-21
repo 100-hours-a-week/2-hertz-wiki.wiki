@@ -18,6 +18,7 @@
 /api/v1/users | PUT | 회원정보수정시 벡터 DB 수정
 /api/v1/users/{userId} | DELETE | 회원탈퇴시 벡터 DB 삭제
 /api/v1/tuning/{userId} | GET | 튜닝 추천
+/api/v2/tuning/{category}/{userId} | GET | 카테고리별 튜닝 추천
 /api/v2/report | POST | 매칭된 두 사용자의 정보를 기반으로 튜닝 리포트를 생성
 /api/v3/cleanbot | POST | 대화 내용 입력시 부적절한 내용 감지
 
@@ -95,6 +96,7 @@ class UserProfile(BaseModel):
 
 # 튜닝 리포트 생성
 class TuningReport(BaseModel):
+    category: String
     userA: UserProfile
     userB: UserProfile
 
@@ -157,7 +159,9 @@ B --> A
 B --> C[Backend]
 C --> B
 C --> |"튜닝 요청
-/api/v1/tuning/{userId}"| F[Tuning API]
+/api/v1/tuning/{userId}
+/api/v2/tuning/{category}/{userId}
+"| F[Tuning API]
 C --> |가입/수정
 /api/v1/users| D[Embedding API]
 C --> |"탈퇴
@@ -182,14 +186,16 @@ H --> |검열 여부| C
 - **ChromaDB 연동**: 
   - 생성된 벡터 데이터 저장
 
-### 2. Tuning API (`/api/v1/tuning/{userId}`)
-- **주요 기능**: 관심사 기반 유사한 사용자 매칭 프로세스
+### 2. Tuning API (`/api/v2/tuning/{category}/{userId}`)
+- **주요 기능**: 관심사 기반 카테고리별 유사한 사용자 매칭 프로세스
 - **핵심 역할**:
   - 유사도 기반 매칭 알고리즘 구현
   - 추천 상대방 리스트 생성
 - **ChromaDB 연동**:
   - Embedding API에서 저장된 벡터 데이터 활용
   - 사용자 간 최적의 매칭 후보 조회
+- _**`/api/v1/tuning/{userId}` 버전**: 카테고리 분류 미적용된 사용자 매칭 프로세스_
+
 
 ### 3. News API (`/api/v2/report`)
 - **주요 기능**: 매칭 결과 콘텐츠 생성
@@ -316,7 +322,7 @@ H --> |검열 여부| C
 }
 ```
 
-### `/api/v1/tuning/{user_id}` - GET
+### `/api/v1/tuning/{user_id}`, `/api/v2/tuning/{category}/{user_id}` - GET
 > 유저가 매칭 추천을 원할시 같은 조직 내 유저 중 매칭점수가 높은 순으로 정렬하여 결과 반환
 #### Response
 ```
@@ -334,6 +340,7 @@ H --> |검열 여부| C
 #### Request
 ```
 {
+   "category":"FRIEND",
    "userA" : {  
        "MBTI" : "ISTJ",
        "religion": "NON_RELIGIOUS",
@@ -364,7 +371,8 @@ H --> |검열 여부| C
    }
 }
 ```
-* `userA` & `userB` : 매칭된 두 사람(두 유저를 구분하기 위함. 특정 유저를 가르키는 키 아님)
+* `category` : 매칭 유형 
+* `userA` & `userB` : 매칭된 두 사람(두 유저를 구분하기 위함. 특정 유저를 가리키는 키 아님)
 
 
 #### Response
