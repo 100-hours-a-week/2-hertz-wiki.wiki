@@ -94,9 +94,8 @@ utils/ | 공통 유틸리티 기능 | • 로깅 시스템<br>• 에러 처리<
 flowchart TD
     A[Router: endpoints] --> |함수 호출|B[Controller: controllers]
     B --> |함수 호출|C[Service: services]
-    C --> |함수 호출|D[orchestrators]
-    D --> |REST API|E[model_servers]
-    D --> |Redis/SQL 함수 호출|F[Core: cache, config, database]
+    C --> |REST API|E[models]
+    C --> |Redis/SQL 함수 호출|F[Core: prompt_templates, database, cache, privacy_manager]
     B --> G[Schemas: Pydantic]
 ```
 
@@ -104,14 +103,11 @@ flowchart TD
 -- | -- | --
 endpoints→controllers | 함수 호출<br>Request/Response 객체 | • 사용자 생성 및 프로필 관리<br>• 텍스트에서 임베딩 벡터 생성<br>• 사용자 간 유사도 기반 매칭 처리<br>• 맞춤형 뉴스 콘텐츠 생성<br>• 부적절한 대화 필터링 및 모니터링
 controllers→services | 함수 호출<br>DTO(Data Transfer Objects) | • 사용자 정보 검증 및 DB 저장<br>• 텍스트 전처리 후 임베딩 모델 호출<br>• 유사도 계산 및 매칭 알고리즘 실행<br>• 주제 분석 후 뉴스 생성 로직 조정<br>• 대화 내용 분석 및 유해성 판단
-services→orchestrators | 함수 호출<br>도메인 객체 | • 임베딩 생성, 유사도 계산, 결과 필터링 등 매칭 전체 프로세스 조율<br>• 사용자 관심사 분석, 뉴스 주제 선정, 콘텐츠 생성까지 전체 뉴스 생성 흐름 관리
-services/orchestrators→model_servers | REST API / gRPC<br>JSON / Protocol Buffers | • 텍스트를 벡터로 변환하는 SBERT 모델 호출<br>• 프롬프트 기반 뉴스 콘텐츠 생성 요청<br>• 대화 내용의 유해성 분석 및 분류
-model_servers→ore/prompt_templates | 함수 호출<br>문자열 템플릿 | • 사용자 관심사, 성향 등 변수를 적용한 뉴스 생성 프롬프트 구성<br>• 유해 대화 분석을 위한 컨텍스트와 지시사항 포함 프롬프트 생성
-모든 모듈→core/database | 함수 호출 / ORM<br>SQL / ORM 객체 | • DB 연결 풀 관리 및 초기화<br>• SQL 쿼리 실행 및 결과셋 변환<br>• 다중 작업의 원자적 실행 보장
-모든 모듈→core/cache | 함수 호출<br>키-값 쌍 | • 캐시에서 데이터 조회<br>• 지정된 만료 시간으로 데이터 저장<br>• 특정 키 또는 패턴 기반 캐시 무효화
-모든 모듈→utils/logger | 함수 호출<br>로그 객체 | • 일반 정보 로깅<br>• 예외 스택 트레이스 포함 에러 로깅<br>• 디버깅용 상세 컨텍스트 로깅
-모든 모듈→utils/error_handler | 예외 처리<br>예외 객체 | • 예외 포착 및 적절한 응답 변환<br>• 에러 코드와 메시지로 표준화된 오류 응답 생성
-model_servers→core/privacy_manager | 함수 호출<br>텍스트 / 객체 | • 개인식별정보(PII) 감지 및 제거<br>• 데이터의 개인정보 포함 여부 검증
+services→models | REST API / gRPC<br>JSON / Protocol Buffers | • 텍스트를 벡터로 변환하는 SBERT 모델 호출<br>• 프롬프트 기반 뉴스 콘텐츠 생성 요청<br>• 대화 내용의 유해성 분석 및 분류
+services→core/prompt_templates | 함수 호출<br>문자열 템플릿 | • 사용자 관심사, 성향 등 변수를 적용한 뉴스 생성 프롬프트 구성<br>• 유해 대화 분석을 위한 컨텍스트와 지시사항 포함 프롬프트 생성
+services→core/database | 함수 호출 / ORM<br>SQL / ORM 객체 | • DB 연결 풀 관리 및 초기화<br>• SQL 쿼리 실행 및 결과셋 변환<br>• 다중 작업의 원자적 실행 보장
+services→core/cache | 함수 호출<br>키-값 쌍 | • 캐시에서 데이터 조회<br>• 지정된 만료 시간으로 데이터 저장<br>• 특정 키 또는 패턴 기반 캐시 무효화
+services→core/privacy_manager | 함수 호출<br>텍스트 / 객체 | • 개인식별정보(PII) 감지 및 제거<br>• 데이터의 개인정보 포함 여부 검증
 
 
 
