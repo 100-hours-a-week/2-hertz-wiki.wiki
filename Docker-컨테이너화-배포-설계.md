@@ -211,10 +211,13 @@ Docker 기반 배포는 더 이상 선택이 아닌, **서비스 신뢰성과 �
 ## 1. 전체 시스템 구조 개요 (Docker 기반 구성)
 
 **아키텍처 다이어그램**
-![image](https://github.com/user-attachments/assets/f675af6f-2857-476c-ad3a-702c047d89a3)
+
+![카카오테크 - Tuning 아키텍처-Docker - 아키텍처](https://github.com/user-attachments/assets/13ceb170-84a8-49be-9b61-39e7506d6a5c)
 
 **CI/CD 다이어그램**
-![image](https://github.com/user-attachments/assets/1268e800-ea71-427a-be7c-a79fc2af7913)
+
+![Docker - cicd 파이프라인](https://github.com/user-attachments/assets/36844b26-7d5c-487f-8166-2391612e5876)
+
 
 
 
