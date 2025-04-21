@@ -18,42 +18,37 @@ tuning/
 │   │    ├── endpoints/
 │   │    │   ├── user_router.py         # 사용자 관련 엔드포인트
 │   │    │   ├── embedding_router.py    # 임베딩 관련 엔드포인트
-│   │    │   └── matching_router.py     # 매칭 관련 엔드포인트
+│   │    │   └── tuning_router.py       # 튜닝(매칭) 관련 엔드포인트
 │   │    └── controllers/
 │   │        ├── user_controller.py
 │   │        ├── embedding_controller.py
-│   │        └── matching_controller.py
+│   │        └── tuning_controller.py
 │   ├── v2/
 │   │    ├── endpoints/
-│   │    │   └── news_router.py         # 뉴스 생성 관련 엔드포인트
+│   │    │   └── tuning_report_router.py         # 튜닝리포트(뉴스) 생성 관련 엔드포인트
 │   │    └── controllers/
-│   │        └── news_controller.py
+│   │        └── tuning_report_controller.py
 │   └── v3/
 │        ├── endpoints/
-│        │   └── cleanbot_router.py     # 대화 모니터링 관련 엔드포인트
+│        │   └── cleanbot_router.py     # 채팅클린봇 관련 엔드포인트
 │        └── controllers/
 │            └── cleanbot_controller.py
 │
 ├── services/
 │   ├── user_service.py               # 사용자 관리 서비스
 │   ├── embedding_service.py          # 임베딩 벡터 생성 서비스
-│   ├── matching_service.py           # 매칭 알고리즘 서비스
-│   ├── news_service.py               # 뉴스 콘텐츠 생성 서비스
+│   ├── tuning_service.py             # 매칭 알고리즘 서비스
+│   ├── tuning_report_service.py      # 뉴스 콘텐츠 생성 서비스
 │   └── cleanbot_service.py           # 대화 모니터링 서비스
 │
-├── orchestrators/
-│   ├── matching_orchestrator.py      # 매칭 프로세스 총괄
-│   └── news_orchestrator.py          # 뉴스 생성 프로세스 총괄
-│
-├── model_servers/
-│   ├── sbert_model.py                # Sentence-BERT 모델 서버
-│   ├── news_generator_model.py       # 뉴스 생성 AI 모델 서버
-│   └── cleanbot_model.py             # 클린봇 AI 모델 서버
+├── models/
+│   ├── sbert_loader.py               # Sentence-BERT 모델 로드
+│   ├── qwen_loader.py                # 뉴스 생성 AI 모델 로드
+│   └── kcelectra_loader.py           # 클린봇 AI 모델 로드
 │
 ├── core/
 │   ├── prompt_templates/
-│   │   ├── news_prompt.py            # 뉴스 생성 프롬프트 템플릿
-│   │   └── cleanbot_prompt.py        # 클린봇 프롬프트 템플릿
+│   │   └── tuning_report_prompt.py   # 뉴스 생성 프롬프트 템플릿
 │   ├── database.py                   # 데이터베이스 설정
 │   ├── privacy_manager.py            # 개인정보 보호 관리
 │   └── cache.py                      # 캐싱 메커니즘
