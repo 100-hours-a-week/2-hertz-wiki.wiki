@@ -103,9 +103,9 @@ flowchart TD
 -- | -- | --
 endpoints→controllers | 함수 호출<br>Request/Response 객체 | • 사용자 생성 및 프로필 관리<br>• 텍스트에서 임베딩 벡터 생성<br>• 사용자 간 유사도 기반 매칭 처리<br>• 맞춤형 뉴스 콘텐츠 생성<br>• 부적절한 대화 필터링 및 모니터링
 controllers→services | 함수 호출<br>DTO(Data Transfer Objects) | • 사용자 정보 검증 및 DB 저장<br>• 텍스트 전처리 후 임베딩 모델 호출<br>• 유사도 계산 및 매칭 알고리즘 실행<br>• 주제 분석 후 뉴스 생성 로직 조정<br>• 대화 내용 분석 및 유해성 판단
-services→models | REST API / gRPC<br>JSON / Protocol Buffers | • 텍스트를 벡터로 변환하는 SBERT 모델 호출<br>• 프롬프트 기반 뉴스 콘텐츠 생성 요청<br>• 대화 내용의 유해성 분석 및 분류
+services→models | REST API <br>JSON / Protocol Buffers | • 텍스트를 벡터로 변환하는 SBERT 모델 호출<br>• 프롬프트 기반 뉴스 콘텐츠 생성 요청<br>• 대화 내용의 유해성 분석 및 분류
 services→core/prompt_templates | 함수 호출<br>문자열 템플릿 | • 사용자 관심사, 성향 등 변수를 적용한 뉴스 생성 프롬프트 구성<br>• 유해 대화 분석을 위한 컨텍스트와 지시사항 포함 프롬프트 생성
-services→core/database | 함수 호출 / ORM<br>SQL / ORM 객체 | • DB 연결 풀 관리 및 초기화<br>• SQL 쿼리 실행 및 결과셋 변환<br>• 다중 작업의 원자적 실행 보장
+services→core/database | 함수 호출 <br>SQL / ORM 객체 | • DB 연결 풀 관리 및 초기화<br>• SQL 쿼리 실행 및 결과셋 변환<br>• 다중 작업의 원자적 실행 보장
 services→core/cache | 함수 호출<br>키-값 쌍 | • 캐시에서 데이터 조회<br>• 지정된 만료 시간으로 데이터 저장<br>• 특정 키 또는 패턴 기반 캐시 무효화
 services→core/privacy_manager | 함수 호출<br>텍스트 / 객체 | • 개인식별정보(PII) 감지 및 제거<br>• 데이터의 개인정보 포함 여부 검증
 
@@ -156,7 +156,7 @@ services→core/privacy_manager | 함수 호출<br>텍스트 / 객체 | • 개�
 
 ### 6. 모델 서빙 및 MLOps 친화적 설계
 
-- `model_servers/` 하위 디렉토리에 AI 모델들을 API 형태로 분리 관리
+- `models/` 하위 디렉토리에 AI 모델들을 API 형태로 분리 관리
     
     → 모델 로딩, 추론, 버전 관리 및 교체가 독립적으로 가능
     
@@ -192,7 +192,7 @@ services→core/privacy_manager | 함수 호출<br>텍스트 / 객체 | • 개�
 
 변경 요소 | 모듈 | 영향
 -- | -- | --
-유사도 계산 방식 | matching_service.py | ✔ 변경 필요
+유사도 계산 방식 | tuning_service.py | ✔ 변경 필요
 입력/출력 구조 | embedding_schema.py | ✖ 변경 없음
 API 인터페이스 | embedding_router.py | ✖ 변경 없음
 모델 로딩/임베딩 생성 | sbert_model.py | ✖ 변경 없음
@@ -214,12 +214,12 @@ API 인터페이스 | embedding_router.py | ✖ 변경 없음
 
 **기존 구조의 대응 방식**
 
-- `core/prompt_templates/news_prompt.py`의 템플릿만 수정
-- 생성 로직(`news_service.py`), 라우터(`news_router.py`)에는 변경 없음
+- `core/prompt_templates/tuning_report_prompt.py`의 템플릿만 수정
+- 생성 로직(`tuning_report_service.py`), 라우터(`tuning_report_router.py`)에는 변경 없음
 
 **영향 범위**
 
-- 수정 대상: `news_prompt.py`
+- 수정 대상: `tuning_report_prompt.py`
 - 영향 받는 모듈: 없음
 
 **결과**
@@ -237,7 +237,7 @@ API 인터페이스 | embedding_router.py | ✖ 변경 없음
 -- | -- | --
 기능 로직 변경 | `*service.py`에만 영향 | 기능 고립성 확보
 API 포맷 변경 | `*controller.py`에만 영향 | UI 대응 속도 증가
-모델 교체 | `model_servers/*.py`만 수정 | 모델-서비스 분리
+모델 교체 | `models/*.py`만 수정 | 모델-서비스 분리
 프롬프트/규칙 변경 | `core/prompt_templates/` 내에서 완결 | 실험/변경 반복 용이
 
 ### 사례 3. 클린봇 API 응답 포맷 변경 (예: `reason` 필드 추가)
