@@ -42,9 +42,9 @@ tuning/
 │   └── cleanbot_service.py           # 대화 모니터링 서비스
 │
 ├── models/
-│   ├── sbert_loader.py               # Sentence-BERT 모델 로드
-│   ├── qwen_loader.py                # 뉴스 생성 AI 모델 로드
-│   └── kcelectra_loader.py           # 클린봇 AI 모델 로드
+│   ├── sbert_loader.py               # 임베딩 모델 로드
+│   ├── qwen_loader.py                # 튜닝리포트(뉴스) 생성 모델 로드
+│   └── kcelectra_loader.py           # 채팅클린봇 모델 로드
 │
 ├── core/
 │   ├── prompt_templates/
