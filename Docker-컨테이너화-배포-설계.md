@@ -31,8 +31,7 @@
 - **롤백 번거로움**
     
     이전 버전으로 복구 시, 다시 빌드·설정해야 하며 즉시 복구가 어려움
-
-
+    
 
 ## 2. Docker 기반 배포의 도입 목적
 
@@ -40,7 +39,6 @@ Docker는 **애플리케이션 + 실행환경 + 라이브러리**를 통합한 �
 
 - **"Build Once, Run Anywhere"** 원칙
 - 빌드와 실행을 분리하고, 인프라 추상화를 통해 배포 자동화에 적합
-
 
 ## 3. 정량적 비교
 
@@ -61,10 +59,8 @@ Docker는 **애플리케이션 + 실행환경 + 라이브러리**를 통합한 �
 |BE|Spring Boot ,Web Socket|✅|
 |AI 서버|FastAPI + AI 모델 + chromaDB|✅ (무거운 모델은 제외 ex.이벤트 기사화 모델)|
 |DB|MySQL, Redis (외부 관리)|✅ (추후 RDS로 변경)|
-|메세지 브로커|Kafka|✅ (3개의 브로커 사용)|
 
 > 🔍 DB는 영속성과 백업을 고려하여 EC2 기반 단독 인스턴스 진행, 추후 AWS RDS 형태로 분리 운용 예정
-
 
 ## 5. 배포 절차 비교
 
@@ -110,17 +106,17 @@ Docker는 **애플리케이션 + 실행환경 + 라이브러리**를 통합한 �
 - 어떤 커밋을 기준으로 이미지가 빌드되었는지를 명확하게 알 수 있습니다.
 - 특정 문제가 발생했을 때, 해당 커밋 해시를 기준으로 코드와 이미지 상태를 정확히 재현할 수 있습니다.
 
-2. **CI/CD 파이프라인과 연계 용이**
+1. **CI/CD 파이프라인과 연계 용이**
 
 - GitHub Actions에서 커밋 해시를 기반으로 자동으로 태그를 생성할 수 있어 **자동화가 용이**합니다.
 - 각 배포마다 고유한 태그가 부여되므로 **동시 배포 충돌 방지** 및 **이전 이미지 보존**에 유리합니다.
 
-3. **브랜치별 관리 가능**
+1. **브랜치별 관리 가능**
 
 - `main-xxx`, `develop-xxx`, `feature-xxx` 식으로 브랜치명 접두어를 사용하면 **태그만으로도 운영/테스트 환경 구분**이 가능합니다.
 - `develop-*` 이미지는 스테이징에서만, `main-*` 이미지는 프로덕션에만 사용할 수 있도록 태그 기반 룰 설정 가능
 
-4. **롤백 대응이 빠름**
+1. **롤백 대응이 빠름**
 
 - 배포 시 문제가 발생한 커밋의 태그를 기반으로 즉시 해당 이미지로 롤백 가능
 - 운영 환경에서는 `main-a3f1c2d` 같은 태그를 기준으로 안전하게 이력 관리
@@ -144,12 +140,7 @@ Docker는 **애플리케이션 + 실행환경 + 라이브러리**를 통합한 �
     - Next.js: --cpus=1, --memory=2g
     - Nginx: --cpus=0.5, --memory=512m,
 - **백엔드** (Spring Boot+Stomp): t3.medium(2 vCPU / 4GB)
-    - -cpus=1.5, --memory=3.0g
-- **메세지 브로커(Kafka):** t3.large(2 vCPU / 8GB)
-    - zookeeper: --cpu=0.5 --memory=1024m
-    - broker-1: --cpu=0.5 --memory=2048m
-    - broker-2: --cpu=0.5 --memory=2048m
-    - broker-3: --cpu=0.5 --memory=2048m
+    - cpus=1.5, --memory=3.0g
 - 운영 환경에서는 **EC2 스펙의 80%를 넘지 않도록** 조정
 
 ### 6.5 개발 환경과 운영 환경의 컨테이너 활용 차이
@@ -166,10 +157,9 @@ Docker는 **애플리케이션 + 실행환경 + 라이브러리**를 통합한 �
 |**환경 변수**|Github Actions → Dockerfile 빌드 시 Github Secrets로 전달|Github Actions → Dockerfile 빌드 시 Github Secrets로 전달|
 |**인증/보안 구성**|보안 그룹 제한 없이 개발 편의 우선|EC2/ALB 보안 그룹으로 IP 및 포트 제한 설정|
 
-> **운영 환경**은 가용성과 확장성, 장애 대응을 고려하여 자동화 및 이중화 구조를 갖추고 있으며,
+> 운영 환경은 가용성과 확장성, 장애 대응을 고려하여 자동화 및 이중화 구조를 갖추고 있으며,
 > 
 > **개발 환경**은 빠른 테스트와 단일 진입점 구성을 우선시하여 간단한 구조로 유지됨.
-
 
 ## 7. 기대 효과
 
@@ -194,7 +184,6 @@ Docker는 **애플리케이션 + 실행환경 + 라이브러리**를 통합한 �
     서비스별 분리된 이미지 관리 → 자동 확장(ASG, ECS 등) 용이
     
 
-
 ## 8. 결론
 
 Docker 기반 배포는 더 이상 선택이 아닌, **서비스 신뢰성과 운영 효율을 확보하기 위한 필수 전략**입니다.
@@ -202,7 +191,6 @@ Docker 기반 배포는 더 이상 선택이 아닌, **서비스 신뢰성과 �
 특히, **FE/BE/AI/WebSocket 등 이기종 환경을 포함하는 3-Tier 구조**에서 Docker는 빌드 자동화, 환경 일관성, 배포 속도, 확장성에서 확실한 경쟁력을 제공합니다.
 
 > ✅ CI/CD + Docker → 이미지 중심 배포 구조로 전환은 향후 Kubernetes, Blue-Green, Canary 전략까지도 무리 없이 확장 가능합니다.
-
 
 ---
 
@@ -219,23 +207,43 @@ Docker 기반 배포는 더 이상 선택이 아닌, **서비스 신뢰성과 �
 ![Docker - cicd 파이프라인](https://github.com/user-attachments/assets/36844b26-7d5c-487f-8166-2391612e5876)
 
 
+## 2. 이미지 빌드 및 배포 흐름
+
+1. GitHub Actions에서 브랜치 푸시(`main`, `develop`) 시 CI 트리거
+2. `Dockerfile` 기반으로 애플리케이션 빌드
+3. Docker 이미지에 다음과 같은 태그 부여 → 예시: `main-a1b2c3d`, `develop-9z8y7x`
+4. 빌드된 이미지를 **Amazon ECR**에 push
+5. 운영 환경에서는 **CodeDeploy** 와 A**uto Scaling Group(ASG)을 통해 다음 절차로 무중단 배포를 수행**
+    - 신규 버전 배포를 위한 EC2 인스턴스를 ASG에 의해 자동 생성
+    - 새 인스턴스에서 ECR로부터 최신 Docker 이미지 pull 및 컨테이너 실행
+    - Blue ↔ Green 전환: CodeDeploy가 기존 Target Group에서 기존 인스턴스를 제거하고, 새 인스턴스를 새 Target Group에 등록
+    - 헬스체크 성공 시, **ALB 트래픽을 새로운 Target Group(Green)으로 전환**
+6. 이전 버전은 일정 시간 유지 후 `desired=0` 설정으로 종료하거나 완전히 삭제
+
+> CI/CD 파이프라인은 서비스 단위로 분리되어 있으며, 프론트엔드와 백엔드는 각각 독립적으로 배포됩니다.
+
+## 3. 네트워크 및 연결 구조
+
+- 운영 환경: 프론트엔드, 백엔드, WebSocket 서버는 각각 독립된 Auto Scaling Group에서 실행되며, 모든 요청은 ALB를 통해 분산됩니다.
+- 컨테이너 내부 네트워크는 기본적으로 `bridge` 모드 사용
+- **프론트(Nginx)** → **Next.js**: 동일 EC2 내 컨테이너 간 `http://nextjs:3000`으로 연결
+- **프론트 → 백엔드 API 요청**: ALB를 통해 백엔드 ASG로 라우팅됨
+- **프론트 → WebSocket 연결**: `wss://socket.example.com` 도메인을 통해 직접 WebSocket 서버에 연결
+
+## 4. 데이터 볼륨 및 영속성 전략
+
+|서비스|데이터 저장 방식|
+|---|---|
+|MySQL|`/data/mysql:/var/lib/mysql`로 EC2의 로컬 디스크에 마운트|
+|Redis|`/data/redis:/data`로 RDB snapshot을 EC2 내에 보존|
+|Next.js, Spring Boot, WebSocket|Stateless 서비스로 데이터 저장 없음. 배포 및 재시작에 영향 없음|
+
+- RDS 사용 전에는 DB 서버를 별도의 EC2 인스턴스에 구성하여 프론트/백엔드 컨테이너와 분리
+- 데이터 컨테이너는 private subnet에서 실행되며 외부 접근은 차단됨
+- 백엔드 컨테이너는 Redis와 MySQL에 내부 IP로 직접 접근
 
 
-## 2. Docker 기술 요소 요약
-
-| 구성 요소                   | 베이스 이미지                          | 컨테이너 수                 | 주요 포트                                      | 역할                |
-| ----------------------- | -------------------------------- | ---------------------- | ------------------------------------------ | ----------------- |
-| Nginx                   | `nginx:1.25-alpine`              | EC2 당 1개               | 80                                         | 정적 파일 서빙, 리버스 프록시 |
-| Next.js                 | `node:18-alpine`                 | EC2 당 1개               | 3000                                       | 클라이언트 UI 및 SSR    |
-| Spring Boot             | `eclipse-temurin:17-jdk-alpine`  | EC2 당 1개               | 8080                                       | API 서버            |
-| FastAPI                 | `python:3.10-slim`               | 인스턴스 당 1개              | 8000                                       | AI API 서버 + 추론 모델 |
-| MySQL                   | `mysql:8.0`                      | EC2 당 1개               | 3306                                       | 사용자 및 메시지 저장      |
-| Redis                   | `redis:7.0-alpine`               | EC2 당 1개               | 6379                                       | Pub/Sub 및 캐시      |
-| Kafka                   | `confluentinc/cp-zookeeper`      |                        |                                            |                   |
-| `confluentinc/cp-kafka` | EC2 당 4개 (Zookeeper 1개 + 브로커 3개) | 2181, 9092, 9093, 9094 | 메시지 브로커 (Zookeeper + Kafka 클러스터 브로커 3개 구성) |                   |
-
-
-## 3. Dockerfile 예시
+## 5. Dockerfile 예시
 
 **Frontend(Next.js+Nginx)**
 
@@ -265,6 +273,7 @@ COPY --from=builder /app/public ./public
 COPY --from=builder /app/package.json ./
 
 CMD ["npm", "run", "start"]
+
 ```
 
 docker-compose.frontend.yml
@@ -311,6 +320,7 @@ services:
 networks:
   frontend-net:
     driver: bridge
+
 ```
 
 **Backend(Spring Boot)**
@@ -350,6 +360,7 @@ EXPOSE 8080
 
 # 실행
 ENTRYPOINT ["java", "-jar", "app.jar"]
+
 ```
 
 docker-compose.backend.yaml
@@ -374,8 +385,8 @@ services:
       SPRING_PROFILES_ACTIVE: prod
     restart: always
 ****
-```
 
+```
 
 **AI(Fast API)**
 
@@ -396,6 +407,7 @@ COPY . .
 
 EXPOSE 8000
 CMD ["uvicorn", "app:app", "--host", "0.0.0.0", "--port", "8000"]
+
 ```
 
 docker-compose.ai.yaml
@@ -427,102 +439,21 @@ services:
 
 volumes:
   chroma_data:
+
 ```
 
-**Kafka**
+## 6. Docker 기술 요소 요약
 
-docker-compose.yaml
+|구성 요소|베이스 이미지|컨테이너 수|주요 포트|역할|
+|---|---|---|---|---|
+|Nginx|`nginx:1.25-alpine`|EC2 당 1개|80|정적 파일 서빙, 리버스 프록시|
+|Next.js|`node:18-alpine`|EC2 당 1개|3000|클라이언트 UI 및 SSR|
+|Spring Boot|`eclipse-temurin:17-jdk-alpine`|EC2 당 1개|8080|API 서버|
+|FastAPI|`python:3.10-slim`|인스턴스 당 1개|8000|AI API 서버 + 추론 모델|
+|MySQL|`mysql:8.0`|EC2 당 1개|3306|사용자 및 메시지 저장|
+|Redis|`redis:7.0-alpine`|EC2 당 1개|6379|Pub/Sub 및 캐시|
 
-```yaml
-version: '3'
-services:
-  zookeeper:
-    image: confluentinc/cp-zookeeper:latest
-    container_name: zookeeper
-    ports:
-      - "2181:2181"
-    environment:
-      ZOOKEEPER_CLIENT_PORT: 2181
-      ZOOKEEPER_TICK_TIME: 2000
-    deploy:
-      resources:
-        limits:
-          cpus: '0.5'
-          memory: 1G
-    volumes:
-      - ./zookeeper-data:/var/lib/zookeeper/data
-
-  kafka1:
-    image: confluentinc/cp-kafka:latest
-    container_name: kafka1
-    depends_on:
-      - zookeeper
-    ports:
-      - "9092:9092"
-    environment:
-      KAFKA_BROKER_ID: 1
-      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
-      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka1:9092,PLAINTEXT_HOST://localhost:9092
-      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,PLAINTEXT_HOST:PLAINTEXT
-      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
-      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 3
-      KAFKA_HEAP_OPTS: "-Xmx1536m -Xms1536m"
-    deploy:
-      resources:
-        limits:
-          cpus: '0.5'
-          memory: 2G
-    volumes:
-      - ./kafka1-data:/var/lib/kafka/data
-
-  kafka2:
-    image: confluentinc/cp-kafka:latest
-    container_name: kafka2
-    depends_on:
-      - zookeeper
-    ports:
-      - "9093:9093"
-    environment:
-      KAFKA_BROKER_ID: 2
-      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
-      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka2:9093,PLAINTEXT_HOST://localhost:9093
-      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,PLAINTEXT_HOST:PLAINTEXT
-      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
-      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 3
-      KAFKA_HEAP_OPTS: "-Xmx1536m -Xms1536m"
-    deploy:
-      resources:
-        limits:
-          cpus: '0.5'
-          memory: 2G
-    volumes:
-      - ./kafka2-data:/var/lib/kafka/data
-
-  kafka3:
-    image: confluentinc/cp-kafka:latest
-    container_name: kafka3
-    depends_on:
-      - zookeeper
-    ports:
-      - "9094:9094"
-    environment:
-      KAFKA_BROKER_ID: 3
-      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
-      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka3:9094,PLAINTEXT_HOST://localhost:9094
-      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,PLAINTEXT_HOST:PLAINTEXT
-      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
-      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 3
-      KAFKA_HEAP_OPTS: "-Xmx1536m -Xms1536m"
-    deploy:
-      resources:
-        limits:
-          cpus: '0.5'
-          memory: 2G
-    volumes:
-      - ./kafka3-data:/var/lib/kafka/data
-```
-
-## 4. 전체 환경 변수 목록
+## 7. 전체 환경 변수 목록
 
 ### Next.js
 
@@ -544,15 +475,15 @@ services:
 
 ### AI (fastAPI + ai model)
 
-|                                |                                 |                                            |
-| ------------------------------ | ------------------------------- | ------------------------------------------ |
-| 환경변수                           | 설명                              | 예시                                         |
-| `API_HOST`                     | FastAPI가 바인딩할 호스트  <br>`      ` | `0.0.0.0      `                            |
-| `API_PORT`                     | FastAPI가 리스닝할 포트                | `8000      `                               |
-| `ENV      `                    | 실행 환경                           | `    development, production    `등`      ` |
-| `    CHROMA_HOST       `       | ChromaDB가 실행 중인 호스트명            | localhost 또는 chroma                        |
-| `CHROMA_PORT      `            | ChromaDB 포트                     | `8001      `                               |
-| `CHROMA_COLLECTION_NAME      ` | 유사도 검색에 사용할 컬렉션명                | `user_embeddings      `                    |
+||||
+|---|---|---|
+|환경변수|설명|예시|
+|`API_HOST`|FastAPI가 바인딩할 호스트 <br>|`0.0.0.0`|
+|`API_PORT`|FastAPI가 리스닝할 포트|`8000`|
+|`ENV`|실행 환경|`development, production` 등|
+|`CHROMA_HOST`|ChromaDB가 실행 중인 호스트명|localhost 또는 chroma|
+|`CHROMA_PORT`|ChromaDB 포트|`8001`|
+|`CHROMA_COLLECTION_NAME`|유사도 검색에 사용할 컬렉션명|`user_embeddings`|
 
 ### MySQL
 
@@ -567,14 +498,6 @@ services:
 |---|---|---|
 |없음|Redis는 별도 환경변수 없이 기본 설정으로 실행 가능|-|
 
-### Kafka
-
-|**환경 변수**|**설명**|**예시**|
-|---|---|---|
-|`ZOOKEEPER_SERVER_ID`|Zookeeper 인스턴스 고유 ID (클러스터에서 유일해야 함)|`1, 2, 3`|
-|`ZOOKEEPER_CLIENT_PORT`|클라이언트 접속용 포트|`2181`|
-|`ZOOKEEPER_SERVERS`|모든 Zookeeper 노드의 리스트 (클러스터 구성용)|`zookeeper-1:2888:3888;zookeeper-2:2888:3888;zookeeper-3:2888:3888`|
-
 ### 공통 (선택)
 
 |환경변수|설명|예시|
@@ -582,43 +505,3 @@ services:
 |`TZ`|컨테이너 내부 시간대 설정|`Asia/Seoul`|
 
 > 🛡️ 환경 변수는 모두 Github Secrets을 이용해서 관리할 예정임
-
----
-
-## 5. 네트워크 및 연결 구조
-
-- 운영 환경: 프론트엔드, 백엔드, WebSocket 서버는 각각 독립된 Auto Scaling Group에서 실행되며, 모든 요청은 ALB를 통해 분산됩니다.
-- 컨테이너 내부 네트워크는 기본적으로 `bridge` 모드 사용
-- **프론트(Nginx)** → **Next.js**: 동일 EC2 내 컨테이너 간 `http://nextjs:3000`으로 연결
-- **프론트 → 백엔드 API 요청**: ALB를 통해 백엔드 ASG로 라우팅됨
-- **프론트 → WebSocket 연결**: `wss://socket.example.com` 도메인을 통해 직접 WebSocket 서버에 연결
-
-## 6. 데이터 볼륨 및 영속성 전략
-
-|서비스|데이터 저장 방식|
-|---|---|
-|MySQL|`/data/mysql:/var/lib/mysql`로 EC2의 로컬 디스크에 마운트|
-|Redis|`/data/redis:/data`로 RDB snapshot을 EC2 내에 보존|
-|Next.js, Spring Boot, WebSocket|Stateless 서비스로 데이터 저장 없음. 배포 및 재시작에 영향 없음|
-
-- RDS 사용 전에는 DB 서버를 별도의 EC2 인스턴스에 구성하여 프론트/백엔드 컨테이너와 분리
-- 데이터 컨테이너는 private subnet에서 실행되며 외부 접근은 차단됨
-- 백엔드 컨테이너는 Redis와 MySQL에 내부 IP로 직접 접근
-
-
-## 7. 이미지 빌드 및 배포 흐름
-
-1. GitHub Actions에서 브랜치 푸시(`main`, `develop`) 시 CI 트리거
-2. `Dockerfile` 기반으로 애플리케이션 빌드
-3. Docker 이미지에 다음과 같은 태그 부여 → 예시: `main-a1b2c3d`, `develop-9z8y7x`
-4. 빌드된 이미지를 **Amazon ECR**에 push
-5. 운영 환경에서는 **CodeDeploy** 와 A**uto Scaling Group(ASG)을 통해 다음 절차로 무중단 배포를 수행**
-
-- 신규 버전 배포를 위한 EC2 인스턴스를 ASG에 의해 자동 생성
-- 새 인스턴스에서 ECR로부터 최신 Docker 이미지 pull 및 컨테이너 실행
-- Blue ↔ Green 전환: CodeDeploy가 기존 Target Group에서 기존 인스턴스를 제거하고, 새 인스턴스를 새 Target Group에 등록
-- 헬스체크 성공 시, **ALB 트래픽을 새로운 Target Group(Green)으로 전환**
-
-1. 이전 버전은 일정 시간 유지 후 `desired=0` 설정으로 종료하거나 완전히 삭제
-
-> CI/CD 파이프라인은 서비스 단위로 분리되어 있으며, 프론트엔드와 백엔드는 각각 독립적으로 배포됩니다.
