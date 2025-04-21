@@ -1,0 +1,621 @@
+# Docker 도입 전략 설명서 (vs 기존 CI/CD 소스 배포)
+
+## 1. 도입 배경 및 목적
+
+### 1.1 기존 배포 방식의 구조
+
+기존에는 수동으로 초기 인스턴스 환경을 구축하고, **GitHub Actions 기반 CI/CD**를 통해 소스 코드를 서버에 pull 하여, 해당 서버에서 `deploy.sh`를 실행해 빌드 및 서비스를 재시작하는 방식으로 배포를 수행했습니다.
+
+> ⚙️ 예시 구조:
+> 
+> **GitHub Actions trigger →** CI 테스트 → CD 서버로 코드 자동 배포 → 자동 빌드 및 서비스 재시작
+
+### 1.2 기존 방식의 문제점
+
+- **환경 의존성**
+    
+    서버마다 Node.js, Java, Python, Redis 클라이언트 등 설치 필요. 버전 불일치로 빌드 오류 가능성 존재
+    
+- **빌드 실패 위험**
+    
+    OS 차이, 의존성 충돌 등으로 서버 빌드가 실패할 수 있음
+    
+- **확장 시 어려움**
+    
+    새로운 인스턴스 생성 시 동일한 환경을 수동으로 재구성해야 함
+    
+- **버전 추적 어려움**
+    
+    현재 배포된 소스가 어떤 커밋/상태인지 명확히 파악하기 어려움
+    
+- **롤백 번거로움**
+    
+    이전 버전으로 복구 시, 다시 빌드·설정해야 하며 즉시 복구가 어려움
+
+
+
+## 2. Docker 기반 배포의 도입 목적
+
+Docker는 **애플리케이션 + 실행환경 + 라이브러리**를 통합한 이미지를 생성하여, 일관된 환경에서 실행되도록 보장합니다.
+
+- **"Build Once, Run Anywhere"** 원칙
+- 빌드와 실행을 분리하고, 인프라 추상화를 통해 배포 자동화에 적합
+
+
+## 3. 정량적 비교
+
+|항목|기존 방식 (소스 배포)|Docker 기반 배포|
+|---|---|---|
+|배포 속도|3~10분 (서버에서 빌드 포함)|1~2분 (이미지 실행만)|
+|환경 일관성|낮음|매우 높음|
+|확장성|낮음|높음 (이미지 복제)|
+|버전 관리|Git commit 기반|이미지 태그 기반|
+|실패 복구 (롤백)|재배포 필요|이미지 교체로 즉시 복구|
+|운영 복잡도|높은 운영 개입 필요|자동화 가능|
+
+## 4. 컨테이너 도입 서비스 범위
+
+|구성 요소|기술 스택|컨테이너화 여부|
+|---|---|---|
+|FE|Next.js + Nginx|✅|
+|BE|Spring Boot ,Web Socket|✅|
+|AI 서버|FastAPI + AI 모델 + chromaDB|✅ (무거운 모델은 제외 ex.이벤트 기사화 모델)|
+|DB|MySQL, Redis (외부 관리)|✅ (추후 RDS로 변경)|
+|메세지 브로커|Kafka|✅ (3개의 브로커 사용)|
+
+> 🔍 DB는 영속성과 백업을 고려하여 EC2 기반 단독 인스턴스 진행, 추후 AWS RDS 형태로 분리 운용 예정
+
+
+## 5. 배포 절차 비교
+
+### ✅ 기존 배포 절차 (CI/CD)
+
+1. 각 서비스 별 초기 세팅
+2. GitHub Actions → SSH 접속
+3. `deploy.sh` 실행 (git pull → PM2 or nohup)
+4. 헬스체크 자동화
+5. Discord 자동 알림 (성공/실패)
+6. 롤백 시 이전 커밋 기록 기반 재 빌드 후 실행
+
+### ✅ Docker 기반 배포 절차
+
+1. GitHub Actions → Docker Image Build
+2. ECR 푸시
+3. CodeDeploy + ASG 템플릿
+4. Green 인스턴스 생성 및 Docker Run
+5. 헬스체크 자동화
+6. ALB 트래픽 전환 → Blue→Green
+7. Discord 자동 알림 (성공/실패) + 성공 시 Blue 제거
+8. 롤백 시 태깅으로 관리한 이전 버전 이미지로 run(Blue로 전환)
+
+## 6. 컨테이너 관리 전략
+
+### 6.1 이미지 레지스트리
+
+- **Amazon ECR (Elastic Container Registry)** 사용
+- 모든 컨테이너 이미지는 ECR에 저장 및 버전 관리됨
+- CI/CD 파이프라인(GitHub Actions 등)에서 이미지 빌드 후 ECR로 push
+- ECR에 Push → CodeDeploy → EC2 인스턴스 Pull & Deploy 구조 사용
+
+### 6.2 태깅 정책: 커밋 기반 태그 (`branch-shortCommitHash`)
+
+**6.2.1 태깅 형식**
+
+**`[브랜치명]-[짧은 커밋 해시]`** ex) **`main-98a1f2c` , `develop-98a1f2c`**
+
+**6.2.2 사용 이유 및 장점**
+
+1. **버전 추적성 확보**
+
+- 어떤 커밋을 기준으로 이미지가 빌드되었는지를 명확하게 알 수 있습니다.
+- 특정 문제가 발생했을 때, 해당 커밋 해시를 기준으로 코드와 이미지 상태를 정확히 재현할 수 있습니다.
+
+2. **CI/CD 파이프라인과 연계 용이**
+
+- GitHub Actions에서 커밋 해시를 기반으로 자동으로 태그를 생성할 수 있어 **자동화가 용이**합니다.
+- 각 배포마다 고유한 태그가 부여되므로 **동시 배포 충돌 방지** 및 **이전 이미지 보존**에 유리합니다.
+
+3. **브랜치별 관리 가능**
+
+- `main-xxx`, `develop-xxx`, `feature-xxx` 식으로 브랜치명 접두어를 사용하면 **태그만으로도 운영/테스트 환경 구분**이 가능합니다.
+- `develop-*` 이미지는 스테이징에서만, `main-*` 이미지는 프로덕션에만 사용할 수 있도록 태그 기반 룰 설정 가능
+
+4. **롤백 대응이 빠름**
+
+- 배포 시 문제가 발생한 커밋의 태그를 기반으로 즉시 해당 이미지로 롤백 가능
+- 운영 환경에서는 `main-a3f1c2d` 같은 태그를 기준으로 안전하게 이력 관리
+
+### **6.3 컨테이너 네트워크 구성**
+
+- **프론트엔드와 백엔드는 서로 다른 EC2 인스턴스에서 독립적으로 실행**되며, 각 EC2 내에서 컨테이너 간 통신은 bridge 네트워크를 기본 사용함
+- **프론트엔드(Nginx ↔ Next.js)**:
+    - 동일 EC2 내에서 두 컨테이너를 실행하며, Nginx가 Next.js의 HTTP 포트를 리버스 프록시
+    - 내부 Docker 네트워크에서 nextjs:3000과 같이 서비스 이름 기반 통신 구성
+- **백엔드(Spring Boot)**:
+    - 단일 컨테이너로 실행되며, 외부에서 접근 가능한 8080 포트로 API 요청을 수신
+- **프론트엔드 → 백엔드 통신은 EC2 간 통신으로 구성**
+    - 프론트 쪽 Nginx가 백엔드 EC2의 IP:PORT로 직접 API 프록시 요청 수행
+    - 보안을 위해 백엔드 EC2의 인바운드 포트는 프론트 EC2의 IP만 허용
+
+### **6.4 리소스 할당 정책 (CPU/Memory)**
+
+- 각 컨테이너는 예상되는 부하와 트래픽 패턴을 기준으로 리소스를 제한 및 예약함
+- **프론트엔드** (Next.js + Nginx): t3.medium(2 vCPU / 4GB)
+    - Next.js: --cpus=1, --memory=2g
+    - Nginx: --cpus=0.5, --memory=512m,
+- **백엔드** (Spring Boot+Stomp): t3.medium(2 vCPU / 4GB)
+    - -cpus=1.5, --memory=3.0g
+- **메세지 브로커(Kafka):** t3.large(2 vCPU / 8GB)
+    - zookeeper: --cpu=0.5 --memory=1024m
+    - broker-1: --cpu=0.5 --memory=2048m
+    - broker-2: --cpu=0.5 --memory=2048m
+    - broker-3: --cpu=0.5 --memory=2048m
+- 운영 환경에서는 **EC2 스펙의 80%를 넘지 않도록** 조정
+
+### 6.5 개발 환경과 운영 환경의 컨테이너 활용 차이
+
+|**항목**|**개발 환경(Dev)**|**운영 환경(Prod)**|
+|---|---|---|
+|**인프라 구성**|단일 EC2 인스턴스에서 각 서비스 독립 실행|Auto Scaling Group(ASG) 기반 멀티 인스턴스 구성|
+|**배포 구조**|블루그린 없이 직접 덮어쓰기 방식 배포|Blue-Green 배포 전략 적용 (ALB + 2개 ASG)|
+|**컨테이너 실행 방식**|GitHub Actions → ECR → CodeDeploy로 자동 배포|GitHub Actions → ECR → CodeDeploy로 자동 배포|
+|**네트워크 구성**|프론트엔드 ↔ 백엔드 간 직접 인스턴스 IP 통신|ALB가 모든 트래픽을 받아 프론트/백으로 분산|
+|**리버스 프록시**|Nginx가 Next.js 컨테이너 앞에서 포워딩|동일하게 구성되며, 프론트 ASG 내에서 분산됨|
+|**데이터베이스**|EC2 내부에서 MySQL, Redis 각 컨테이너 실행 (Private subnet)|EC2 내부에서 MySQL, Redis 각 컨테이너 실행 (Private subnet)|
+|**헬스체크 및 모니터링**|ALB Health Check 연동 예정|ALB Health Check 연동 예정|
+|**환경 변수**|Github Actions → Dockerfile 빌드 시 Github Secrets로 전달|Github Actions → Dockerfile 빌드 시 Github Secrets로 전달|
+|**인증/보안 구성**|보안 그룹 제한 없이 개발 편의 우선|EC2/ALB 보안 그룹으로 IP 및 포트 제한 설정|
+
+> **운영 환경**은 가용성과 확장성, 장애 대응을 고려하여 자동화 및 이중화 구조를 갖추고 있으며,
+> 
+> **개발 환경**은 빠른 테스트와 단일 진입점 구성을 우선시하여 간단한 구조로 유지됨.
+
+
+## 7. 기대 효과
+
+- **배포 시간 50% 이상 단축**
+    
+    빌드 과정 제거, 이미지 실행만으로 배포 완료
+    
+- **운영 환경 일관성 확보**
+    
+    모든 환경에서 동일한 이미지 사용 → 실행 오류 최소화
+    
+- **버전 통제 및 가시성 강화**
+    
+    어떤 이미지가 언제 배포되었는지 태그 및 GitHub Action 기록으로 추적
+    
+- **롤백 용이성**
+    
+    이전 이미지로 교체만 하면 즉시 복구 가능
+    
+- **확장성 및 마이크로서비스 대응력 향상**
+    
+    서비스별 분리된 이미지 관리 → 자동 확장(ASG, ECS 등) 용이
+    
+
+
+## 8. 결론
+
+Docker 기반 배포는 더 이상 선택이 아닌, **서비스 신뢰성과 운영 효율을 확보하기 위한 필수 전략**입니다.
+
+특히, **FE/BE/AI/WebSocket 등 이기종 환경을 포함하는 3-Tier 구조**에서 Docker는 빌드 자동화, 환경 일관성, 배포 속도, 확장성에서 확실한 경쟁력을 제공합니다.
+
+> ✅ CI/CD + Docker → 이미지 중심 배포 구조로 전환은 향후 Kubernetes, Blue-Green, Canary 전략까지도 무리 없이 확장 가능합니다.
+
+
+---
+
+# 시스템 구성도 및 기술 명세(기술 구성 명세)
+
+## 1. 전체 시스템 구조 개요 (Docker 기반 구성)
+
+**아키텍처 다이어그램**
+![image](https://github.com/user-attachments/assets/f675af6f-2857-476c-ad3a-702c047d89a3)
+
+**CI/CD 다이어그램**
+![image](https://github.com/user-attachments/assets/1268e800-ea71-427a-be7c-a79fc2af7913)
+
+
+
+## 2. Docker 기술 요소 요약
+
+| 구성 요소                   | 베이스 이미지                          | 컨테이너 수                 | 주요 포트                                      | 역할                |
+| ----------------------- | -------------------------------- | ---------------------- | ------------------------------------------ | ----------------- |
+| Nginx                   | `nginx:1.25-alpine`              | EC2 당 1개               | 80                                         | 정적 파일 서빙, 리버스 프록시 |
+| Next.js                 | `node:18-alpine`                 | EC2 당 1개               | 3000                                       | 클라이언트 UI 및 SSR    |
+| Spring Boot             | `eclipse-temurin:17-jdk-alpine`  | EC2 당 1개               | 8080                                       | API 서버            |
+| FastAPI                 | `python:3.10-slim`               | 인스턴스 당 1개              | 8000                                       | AI API 서버 + 추론 모델 |
+| MySQL                   | `mysql:8.0`                      | EC2 당 1개               | 3306                                       | 사용자 및 메시지 저장      |
+| Redis                   | `redis:7.0-alpine`               | EC2 당 1개               | 6379                                       | Pub/Sub 및 캐시      |
+| Kafka                   | `confluentinc/cp-zookeeper`      |                        |                                            |                   |
+| `confluentinc/cp-kafka` | EC2 당 4개 (Zookeeper 1개 + 브로커 3개) | 2181, 9092, 9093, 9094 | 메시지 브로커 (Zookeeper + Kafka 클러스터 브로커 3개 구성) |                   |
+
+
+## 3. Dockerfile 예시
+
+**Frontend(Next.js+Nginx)**
+
+Dockerfile
+
+```docker
+# 1단계: 빌드
+FROM node:18-alpine AS builder
+
+WORKDIR /app
+COPY ./package*.json ./
+RUN npm install
+COPY . .
+RUN npm run build
+
+# 2단계: 실행용
+FROM node:18-alpine AS runner
+
+WORKDIR /app
+
+ENV NODE_ENV=production
+
+# node_modules와 .next만 가져옴
+COPY --from=builder /app/node_modules ./node_modules
+COPY --from=builder /app/.next ./.next
+COPY --from=builder /app/public ./public
+COPY --from=builder /app/package.json ./
+
+CMD ["npm", "run", "start"]
+```
+
+docker-compose.frontend.yml
+
+```yaml
+version: '3.8'
+
+services:
+  nextjs:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: nextjs-app
+    restart: always
+    environment:
+      - PORT=3000
+    expose:
+      - "3000"
+    deploy:
+      resources:
+        limits:
+          cpus: '1.0'
+          memory: 2g
+    networks:
+      - frontend-net
+
+  nginx:
+    image: nginx:alpine
+    container_name: nextjs-nginx
+    depends_on:
+      - nextjs
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/conf.d/default.conf
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 512m
+    networks:
+      - frontend-net
+
+networks:
+  frontend-net:
+    driver: bridge
+```
+
+**Backend(Spring Boot)**
+
+Dockerfile
+
+```docker
+# 1. Java 17 기반 이미지 사용
+FROM eclipse-temurin:17-jdk-alpine as builder
+
+# 2. 작업 디렉토리 설정
+WORKDIR /app
+
+# 3. 빌드에 필요한 파일 복사
+COPY gradlew .
+COPY gradle gradle
+COPY build.gradle settings.gradle ./
+COPY src src
+
+# 4. 의존성 캐시
+RUN ./gradlew dependencies || return 0
+
+# 5. 애플리케이션 빌드
+RUN ./gradlew clean build -x test
+
+# --- 실제 실행 이미지로 옮기기 ---
+FROM eclipse-temurin:17-jdk-alpine
+
+# 앱 실행 디렉토리
+WORKDIR /app
+
+# JAR 파일 복사 (최신 버전 자동 복사)
+COPY --from=builder /app/build/libs/*.jar app.jar
+
+# 8080 포트 오픈
+EXPOSE 8080
+
+# 실행
+ENTRYPOINT ["java", "-jar", "app.jar"]
+```
+
+docker-compose.backend.yaml
+
+```yaml
+version: "3.8"
+
+services:
+  springboot-server:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: springboot-server
+    ports:
+      - "8080:8080"
+    deploy:
+      resources:
+        limits:
+          cpus: "1.5"
+          memory: 3g
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+    restart: always
+****
+```
+
+
+**AI(Fast API)**
+
+Dockerfile
+
+```docker
+FROM python:3.10-slim
+
+# 기본 디렉토리 생성
+WORKDIR /app
+
+# requirements.txt 설치
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+# 애플리케이션 소스 복사
+COPY . .
+
+EXPOSE 8000
+CMD ["uvicorn", "app:app", "--host", "0.0.0.0", "--port", "8000"]
+```
+
+docker-compose.ai.yaml
+
+```bash
+version: "3.8"
+
+services:
+  ai-server:
+    build: ./ai-server
+    container_name: ai-server
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./ai-server:/app
+      - ./ai-server/model:/app/model  # 파인튜닝 모델 경로 공유
+    environment:
+      - CHROMA_HOST=http://chroma-db:8001
+    depends_on:
+      - chroma-db
+
+  chroma-db:
+    image: chromadb/chroma
+    container_name: chroma-db
+    ports:
+      - "8001:8000"
+    volumes:
+      - chroma_data:/chroma/.chromadb
+
+volumes:
+  chroma_data:
+```
+
+**Kafka**
+
+docker-compose.yaml
+
+```yaml
+version: '3'
+services:
+  zookeeper:
+    image: confluentinc/cp-zookeeper:latest
+    container_name: zookeeper
+    ports:
+      - "2181:2181"
+    environment:
+      ZOOKEEPER_CLIENT_PORT: 2181
+      ZOOKEEPER_TICK_TIME: 2000
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 1G
+    volumes:
+      - ./zookeeper-data:/var/lib/zookeeper/data
+
+  kafka1:
+    image: confluentinc/cp-kafka:latest
+    container_name: kafka1
+    depends_on:
+      - zookeeper
+    ports:
+      - "9092:9092"
+    environment:
+      KAFKA_BROKER_ID: 1
+      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka1:9092,PLAINTEXT_HOST://localhost:9092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,PLAINTEXT_HOST:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 3
+      KAFKA_HEAP_OPTS: "-Xmx1536m -Xms1536m"
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 2G
+    volumes:
+      - ./kafka1-data:/var/lib/kafka/data
+
+  kafka2:
+    image: confluentinc/cp-kafka:latest
+    container_name: kafka2
+    depends_on:
+      - zookeeper
+    ports:
+      - "9093:9093"
+    environment:
+      KAFKA_BROKER_ID: 2
+      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka2:9093,PLAINTEXT_HOST://localhost:9093
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,PLAINTEXT_HOST:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 3
+      KAFKA_HEAP_OPTS: "-Xmx1536m -Xms1536m"
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 2G
+    volumes:
+      - ./kafka2-data:/var/lib/kafka/data
+
+  kafka3:
+    image: confluentinc/cp-kafka:latest
+    container_name: kafka3
+    depends_on:
+      - zookeeper
+    ports:
+      - "9094:9094"
+    environment:
+      KAFKA_BROKER_ID: 3
+      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka3:9094,PLAINTEXT_HOST://localhost:9094
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,PLAINTEXT_HOST:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 3
+      KAFKA_HEAP_OPTS: "-Xmx1536m -Xms1536m"
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 2G
+    volumes:
+      - ./kafka3-data:/var/lib/kafka/data
+```
+
+## 4. 전체 환경 변수 목록
+
+### Next.js
+
+|환경변수|설명|예시|
+|---|---|---|
+|`NEXT_PUBLIC_API_URL`|브라우저에서 사용할 백엔드 API의 주소|`https://api.example.com`|
+|`NODE_ENV`|환경 구분 (개발/운영)|`production` 또는 `development`|
+
+### Spring Boot
+
+|환경변수|설명|예시|
+|---|---|---|
+|`SPRING_DATASOURCE_URL`|MySQL DB 접속 주소 (JDBC 포맷)|`jdbc:mysql://db:3306/appdb`|
+|`SPRING_DATASOURCE_USERNAME`|DB 접속 ID|`appuser`|
+|`SPRING_DATASOURCE_PASSWORD`|DB 접속 비밀번호|`securepassword`|
+|`JWT_SECRET`|JWT 서명 키 (보안 정보)|`super-secret-key`|
+|`REDIS_HOST`|Redis 접속 주소|`redis://redis:6379`|
+|`FAST_API_URL`|AI 서버 URL|`https://api.example.com`|
+
+### AI (fastAPI + ai model)
+
+|                                |                                 |                                            |
+| ------------------------------ | ------------------------------- | ------------------------------------------ |
+| 환경변수                           | 설명                              | 예시                                         |
+| `API_HOST`                     | FastAPI가 바인딩할 호스트  <br>`      ` | `0.0.0.0      `                            |
+| `API_PORT`                     | FastAPI가 리스닝할 포트                | `8000      `                               |
+| `ENV      `                    | 실행 환경                           | `    development, production    `등`      ` |
+| `    CHROMA_HOST       `       | ChromaDB가 실행 중인 호스트명            | localhost 또는 chroma                        |
+| `CHROMA_PORT      `            | ChromaDB 포트                     | `8001      `                               |
+| `CHROMA_COLLECTION_NAME      ` | 유사도 검색에 사용할 컬렉션명                | `user_embeddings      `                    |
+
+### MySQL
+
+|환경변수|설명|예시|
+|---|---|---|
+|`MYSQL_ROOT_PASSWORD`|루트 비밀번호 (초기화 시 필요)|`rootpass123`|
+|`MYSQL_DATABASE`|자동 생성할 기본 DB 이름|`appdb`|
+
+### Redis
+
+|환경변수|설명|예시|
+|---|---|---|
+|없음|Redis는 별도 환경변수 없이 기본 설정으로 실행 가능|-|
+
+### Kafka
+
+|**환경 변수**|**설명**|**예시**|
+|---|---|---|
+|`ZOOKEEPER_SERVER_ID`|Zookeeper 인스턴스 고유 ID (클러스터에서 유일해야 함)|`1, 2, 3`|
+|`ZOOKEEPER_CLIENT_PORT`|클라이언트 접속용 포트|`2181`|
+|`ZOOKEEPER_SERVERS`|모든 Zookeeper 노드의 리스트 (클러스터 구성용)|`zookeeper-1:2888:3888;zookeeper-2:2888:3888;zookeeper-3:2888:3888`|
+
+### 공통 (선택)
+
+|환경변수|설명|예시|
+|---|---|---|
+|`TZ`|컨테이너 내부 시간대 설정|`Asia/Seoul`|
+
+> 🛡️ 환경 변수는 모두 Github Secrets을 이용해서 관리할 예정임
+
+---
+
+## 5. 네트워크 및 연결 구조
+
+- 운영 환경: 프론트엔드, 백엔드, WebSocket 서버는 각각 독립된 Auto Scaling Group에서 실행되며, 모든 요청은 ALB를 통해 분산됩니다.
+- 컨테이너 내부 네트워크는 기본적으로 `bridge` 모드 사용
+- **프론트(Nginx)** → **Next.js**: 동일 EC2 내 컨테이너 간 `http://nextjs:3000`으로 연결
+- **프론트 → 백엔드 API 요청**: ALB를 통해 백엔드 ASG로 라우팅됨
+- **프론트 → WebSocket 연결**: `wss://socket.example.com` 도메인을 통해 직접 WebSocket 서버에 연결
+
+## 6. 데이터 볼륨 및 영속성 전략
+
+|서비스|데이터 저장 방식|
+|---|---|
+|MySQL|`/data/mysql:/var/lib/mysql`로 EC2의 로컬 디스크에 마운트|
+|Redis|`/data/redis:/data`로 RDB snapshot을 EC2 내에 보존|
+|Next.js, Spring Boot, WebSocket|Stateless 서비스로 데이터 저장 없음. 배포 및 재시작에 영향 없음|
+
+- RDS 사용 전에는 DB 서버를 별도의 EC2 인스턴스에 구성하여 프론트/백엔드 컨테이너와 분리
+- 데이터 컨테이너는 private subnet에서 실행되며 외부 접근은 차단됨
+- 백엔드 컨테이너는 Redis와 MySQL에 내부 IP로 직접 접근
+
+
+## 7. 이미지 빌드 및 배포 흐름
+
+1. GitHub Actions에서 브랜치 푸시(`main`, `develop`) 시 CI 트리거
+2. `Dockerfile` 기반으로 애플리케이션 빌드
+3. Docker 이미지에 다음과 같은 태그 부여 → 예시: `main-a1b2c3d`, `develop-9z8y7x`
+4. 빌드된 이미지를 **Amazon ECR**에 push
+5. 운영 환경에서는 **CodeDeploy** 와 A**uto Scaling Group(ASG)을 통해 다음 절차로 무중단 배포를 수행**
+
+- 신규 버전 배포를 위한 EC2 인스턴스를 ASG에 의해 자동 생성
+- 새 인스턴스에서 ECR로부터 최신 Docker 이미지 pull 및 컨테이너 실행
+- Blue ↔ Green 전환: CodeDeploy가 기존 Target Group에서 기존 인스턴스를 제거하고, 새 인스턴스를 새 Target Group에 등록
+- 헬스체크 성공 시, **ALB 트래픽을 새로운 Target Group(Green)으로 전환**
+
+1. 이전 버전은 일정 시간 유지 후 `desired=0` 설정으로 종료하거나 완전히 삭제
+
+> CI/CD 파이프라인은 서비스 단위로 분리되어 있으며, 프론트엔드와 백엔드는 각각 독립적으로 배포됩니다.
