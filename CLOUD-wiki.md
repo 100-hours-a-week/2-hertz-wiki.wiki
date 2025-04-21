@@ -14,12 +14,12 @@
 - CI 설계 문서
 - CI 설정 및 스크립트 명세
 
-### [3단계: CD(지속적 배포) 파이프라인 구축](https://github.com/100-hours-a-week/2-hertz-wiki/wiki/3%EB%8B%A8%EA%B3%84:-CD(%EC%A7%80%EC%86%8D%EC%A0%81-%EB%B0%B0%ED%8F%AC)-%ED%8C%8C%EC%9D%B4%ED%94%84%EB%9D%BC%EC%9D%B8-%EA%B5%AC%EC%B6%95)
+### [3단계: CD(지속적 배포) 파이프라인 구축 설계](https://github.com/100-hours-a-week/2-hertz-wiki/wiki/3%EB%8B%A8%EA%B3%84:-CD(%EC%A7%80%EC%86%8D%EC%A0%81-%EB%B0%B0%ED%8F%AC)-%ED%8C%8C%EC%9D%B4%ED%94%84%EB%9D%BC%EC%9D%B8-%EA%B5%AC%EC%B6%95)
 - CD 파이프라인 흐름도
 - CD 설계 설명서
 - CD 설정 및 스크립트 명세
 
-### [4단계: Docker 컨테이너화 배포](https://github.com/100-hours-a-week/2-hertz-wiki/wiki/Docker-%EA%B8%B0%EB%B0%98-%EB%B0%B0%ED%8F%AC-%EC%84%A4%EA%B3%84)
+### [4단계: Docker 컨테이너화 배포 설계](https://github.com/100-hours-a-week/2-hertz-wiki/wiki/Docker-%EA%B8%B0%EB%B0%98-%EB%B0%B0%ED%8F%AC-%EC%84%A4%EA%B3%84)
 - 도커 도입 전략 설명서
 - 도커 배포 다이어그램
 - 시스템 구성도 및 기술 명세
