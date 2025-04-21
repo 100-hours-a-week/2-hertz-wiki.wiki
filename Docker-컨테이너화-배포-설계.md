@@ -64,7 +64,7 @@ Docker는 **애플리케이션 + 실행환경 + 라이브러리**를 통합한 �
 
 ## 5. 배포 절차 비교
 
-### ✅ 기존 배포 절차 (CI/CD)
+### Before) 기존 배포 절차 (CI/CD)
 
 1. 각 서비스 별 초기 세팅
 2. GitHub Actions → SSH 접속
@@ -73,7 +73,7 @@ Docker는 **애플리케이션 + 실행환경 + 라이브러리**를 통합한 �
 5. Discord 자동 알림 (성공/실패)
 6. 롤백 시 이전 커밋 기록 기반 재 빌드 후 실행
 
-### ✅ Docker 기반 배포 절차
+### After) Docker 기반 배포 절차
 
 1. GitHub Actions → Docker Image Build
 2. ECR 푸시
@@ -157,7 +157,7 @@ Docker는 **애플리케이션 + 실행환경 + 라이브러리**를 통합한 �
 |**환경 변수**|Github Actions → Dockerfile 빌드 시 Github Secrets로 전달|Github Actions → Dockerfile 빌드 시 Github Secrets로 전달|
 |**인증/보안 구성**|보안 그룹 제한 없이 개발 편의 우선|EC2/ALB 보안 그룹으로 IP 및 포트 제한 설정|
 
-> 운영 환경은 가용성과 확장성, 장애 대응을 고려하여 자동화 및 이중화 구조를 갖추고 있으며,
+> **운영 환경**은 가용성과 확장성, 장애 대응을 고려하여 자동화 및 이중화 구조를 갖추고 있으며,
 > 
 > **개발 환경**은 빠른 테스트와 단일 진입점 구성을 우선시하여 간단한 구조로 유지됨.
 
@@ -200,7 +200,7 @@ Docker 기반 배포는 더 이상 선택이 아닌, **서비스 신뢰성과 �
 
 **아키텍처 다이어그램**
 
-![카카오테크 - Tuning 아키텍처-Docker - 아키텍처](https://github.com/user-attachments/assets/13ceb170-84a8-49be-9b61-39e7506d6a5c)
+![카카오테크 - Tuning 아키텍처-Docker - 아키텍처](https://github.com/user-attachments/assets/985ede1e-64e4-44fa-bc26-b56c3d14406c)
 
 **CI/CD 다이어그램**
 
@@ -249,7 +249,7 @@ Docker 기반 배포는 더 이상 선택이 아닌, **서비스 신뢰성과 �
 
 Dockerfile
 
-```docker
+```dockerfile
 # 1단계: 빌드
 FROM node:18-alpine AS builder
 
@@ -327,7 +327,7 @@ networks:
 
 Dockerfile
 
-```docker
+```dockerfile
 # 1. Java 17 기반 이미지 사용
 FROM eclipse-temurin:17-jdk-alpine as builder
 
@@ -392,7 +392,7 @@ services:
 
 Dockerfile
 
-```docker
+```dockerfile
 FROM python:3.10-slim
 
 # 기본 디렉토리 생성
@@ -412,7 +412,7 @@ CMD ["uvicorn", "app:app", "--host", "0.0.0.0", "--port", "8000"]
 
 docker-compose.ai.yaml
 
-```bash
+```yaml
 version: "3.8"
 
 services:
@@ -444,14 +444,14 @@ volumes:
 
 ## 6. Docker 기술 요소 요약
 
-|구성 요소|베이스 이미지|컨테이너 수|주요 포트|역할|
-|---|---|---|---|---|
-|Nginx|`nginx:1.25-alpine`|EC2 당 1개|80|정적 파일 서빙, 리버스 프록시|
-|Next.js|`node:18-alpine`|EC2 당 1개|3000|클라이언트 UI 및 SSR|
-|Spring Boot|`eclipse-temurin:17-jdk-alpine`|EC2 당 1개|8080|API 서버|
-|FastAPI|`python:3.10-slim`|인스턴스 당 1개|8000|AI API 서버 + 추론 모델|
-|MySQL|`mysql:8.0`|EC2 당 1개|3306|사용자 및 메시지 저장|
-|Redis|`redis:7.0-alpine`|EC2 당 1개|6379|Pub/Sub 및 캐시|
+| 구성 요소       | 베이스 이미지                         | 컨테이너 수    | 주요 포트 | 역할                |
+| ----------- | ------------------------------- | --------- | ----- | ----------------- |
+| Nginx       | `nginx:1.25-alpine`             | EC2 당 1개  | 80    | 정적 파일 서빙, 리버스 프록시 |
+| Next.js     | `node:18-alpine`                | EC2 당 1개  | 3000  | 클라이언트 UI 및 SSR    |
+| Spring Boot | `eclipse-temurin:17-jdk-alpine` | EC2 당 1개  | 8080  | API 서버            |
+| FastAPI     | `python:3.10-slim`              | 인스턴스 당 1개 | 8000  | AI API 서버 + 추론 모델 |
+| MySQL       | `mysql:8.0`                     | EC2 당 1개  | 3306  | 사용자 및 메시지 저장      |
+| Redis       | `redis:7.0-alpine`              | EC2 당 1개  | 6379  | Pub/Sub 및 캐시      |
 
 ## 7. 전체 환경 변수 목록
 
@@ -475,7 +475,7 @@ volumes:
 
 ### AI (fastAPI + ai model)
 
-||||
+| | | |
 |---|---|---|
 |환경변수|설명|예시|
 |`API_HOST`|FastAPI가 바인딩할 호스트 <br>|`0.0.0.0`|
