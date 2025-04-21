@@ -183,7 +183,7 @@ services→core/privacy_manager | 함수 호출<br>텍스트 / 객체 | • 개�
 
 **기존 모듈화 구조의 대응 방식**
 
-- 유사도 계산 및 필터링 로직은 `embedding_service.py` 또는 `matching_service.py`에서 수행
+- 유사도 계산 및 필터링 로직은 `embedding_service.py` 또는 `tuning_service.py`에서 수행
 - 입력 스키마(`embedding_schema.py`), API 구조(`embedding_router.py`),
 임베딩 생성 로직(`embedding_controller.py`, `sbert_model.py`)은 변경 없이 그대로 유지
 - 추천 방식만 독립적으로 개선 가능
@@ -249,7 +249,7 @@ API 포맷 변경 | `*controller.py`에만 영향 | UI 대응 속도 증가
 **기존 구조의 대응 방식**
 
 - 응답 구조 변경은 `cleanbot_controller.py`에서 추가하면 되며
-- 핵심 분류 로직(`cleanbot_service.py`)이나 모델 서버(`cleanbot_model.py`)는 변경 불필요
+- 핵심 분류 로직(`cleanbot_service.py`)이나 모델 서버(`kcelectra_loader.py`)는 변경 불필요
 
 **영향 범위**
 
