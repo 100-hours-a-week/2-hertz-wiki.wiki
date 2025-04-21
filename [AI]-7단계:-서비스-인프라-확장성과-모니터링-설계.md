@@ -6,16 +6,16 @@
 * [5. 서비스의 향후 성장 및 운영에 대한 기여 전망](#서비스의-향후-성장-및-운영에-대한-기여-전망)
 
 ## 확장성을 고려한 배포 아키텍처 다이어그램
-### 현재 인프라 요약
+
+(다이어그램 위치)
 
 기능 | 모델 | 인프라 | 서빙 방식
 -- | -- | -- | --
-유저 추천 매칭 | ko-sbert-nli | GCP e2-standard-4 × 1,SSD 50GB, ChromaDB | Docker + FastAPI
-채팅 클린봇 | KcELECTRA | GCP e2-standard-4 × 1, SSD 30GB| Docker + FastAPI
-리포트 생성 | Qwen2.5-7B | NVIDIA L4 32GB, CUDA 12.1 | GPU VM 
+유저 추천 매칭 | `ko-sbert-nli` | GCP e2-standard-4 × 1, SSD 50GB, ChromaDB | Docker + FastAPI
+튜닝 리포트 생성 | `Qwen2.5-7B` | NVIDIA L4 32GB, CUDA 12.1 | GPU VM
+채팅 클린봇 | `KcELECTRA` | GCP e2-standard-4 × 1, SSD 30GB | Docker + FastAPI
 
-
-**목표: 서비스 기능별로 독립적 확장 가능, 장애 격리, 비용 최적화**
+**설계 목표**: 서비스 기능별로 독립 확장 가능하도록 구성하여 장애 격리 및 비용 효율성 확보
 
 ## 사용한 인프라 기술 및 서비스 명세
 
@@ -49,7 +49,9 @@ ChromaDB 상태 | 벡터 검색 Latency, Index Size, 쿼리 수 | Prometheus Exp
 Queue 상태 (선택) | 리포트 요청 큐 길이, 처리 시간 | Celery Exporter + Redis | Grafana
 
 
-→ 기능별 Grafana 대시보드를 구성하여 실시간 모니터링 + 경고 알림 가능
+**→ 기능별 Grafana 대시보드를 구성하여 실시간 모니터링 + 경고 알림 가능**
+
+### 수집 방식 요약
 
 계층 | 수집 방식
 -- | --
@@ -62,13 +64,13 @@ Redis/Celery 큐 | celery-exporter, redis_exporter 연동
 
 ## 간이 부하 테스트/시뮬레이션 결과
 ### 간이 부하 시뮬레이션 결과
-### 📍 테스트 환경: 1분간 RPS 증가 부하 테스트
+#### 📍 테스트 환경: 1분간 RPS 증가 부하 테스트
 
 기능 | 인스턴스 스펙 | 동시 요청 수 | 평균 응답 시간 | 자원 사용률 | 요약 결과
 -- | -- | -- | -- | -- | --
-채팅 클린봇 | e2-medium (2vCPU) | 50 RPS | 120~250ms | CPU 65% | 안정적 처리
 유저 추천 매칭 | e2-standard-4 | 30 RPS | 200~350ms | CPU 70% | Chroma 쿼리 부하 주의
 튜닝 리포트 생성 | L4 GPU | 5 RPS | 2.8~4.2s | GPU 85% | 병렬 제한 → 큐 처리 필수
+채팅 클린봇 | e2-medium (2vCPU) | 50 RPS | 120~250ms | CPU 65% | 안정적 처리
 
 
 ## 서비스의 향후 성장 및 운영에 대한 기여 전망
