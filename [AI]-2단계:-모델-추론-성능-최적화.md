@@ -33,8 +33,13 @@ ChromaDB 저장/조회 지연 | 10ms 미만
 ### 2. 성능 병목 요소 및 원인 분석
 
 **① SBERT 모델 인코딩 - CPU에서 평균 50~150ms 소요 → 사용자 수 많아질 경우 처리 지연 가능성**<br>
-<img width="809" alt="Image" src="https://github.com/user-attachments/assets/4919a3fa-1736-4bd5-bcda-0efa06778794" /><br>
-**② 유사도 계산 (cosine_similarity) - 전체 유저 수가 늘어나면 계산 복잡도 O(n²) 증가 위험**<br>
+<img width="809" alt="Image" src="https://github.com/user-attachments/assets/4919a3fa-1736-4bd5-bcda-0efa06778794" />
+
+<br>
+
+**② 코사인 유사 계산 (cosine_similarity) - 단순한 유사도 기반으로 계산으로 매칭 적합성이 현실적으로 떨어질 우려**
+<br>
+
 ```python
 sims = cosine_similarity([embedding], all_embeddings)[0]
         similarities = {
@@ -66,9 +71,10 @@ for idx, user_id in enumerate(ids):
 
 영역 | 최적화 기법 | 기대 효과
 -- | -- | --
-유사도 계산 |  유사도 즉시 계산 → 배치 업데이트 방식 전환 또는<br> 회원 등록 - 임베딩 저장 후 추천요청 시 유사도 계산 방식 적용| 처리 지연 감소 및 서버 부하 분산 
+유사도 계산 |  유사도 즉시 계산 → 배치 업데이트 방식 전환 | 처리 지연 감소 및 서버 부하 분산 
 튜닝(매칭 성능) | 코사인 유사도 기반으로만 계산 → 상호 보완적인 부분, 비슷해야 맞는 부분 등 나누어 튜닝 스코어 계산 | 매칭 확률 향상 및 사용자 만족도 상승 
 저장 최적화 | ChromaDB persist 구조 유지 + 컬렉션/쿼리 정제 | 조회 성능 안정화 및 데이터 정합성 유지 
+FastAPI | Uvicorn Worker 구조 | 병렬 요청 처리로 지연 시간 감소
 
 ### 4. 최적화 적용 후 기대 성능 지표
 
@@ -101,7 +107,7 @@ for idx, user_id in enumerate(ids):
 
 ### 2. 성능 병목 요소 및 원인 분석
 
-**① 예측 확률의 미세한 차이**
+**① 예측 확률의 미세한 차이 - class 구분 판단에 대한 정확성 부족**
 
 <img width="889" alt="Image" src="https://github.com/user-attachments/assets/2272634e-ba58-402f-98c8-9969e861cab6" /><br>
 
@@ -110,7 +116,7 @@ for idx, user_id in enumerate(ids):
 - fine-tuning 미적용 상태, class 구분 기준 부족 예측 확률 편차 매우 작음
 <br>
 
-**② CPU 추론 부하**
+**② CPU 추론 부하 - 내부에서 길이 계산 및 alignment 연산이 반복되어 효율이 떨어질 가능성**
 ```python
     inputs = tokenizer(text, return_tensors="pt", truncation=True, padding=True)
     inputs = {k: v.to(device) for k, v in inputs.items()}
@@ -121,11 +127,12 @@ for idx, user_id in enumerate(ids):
 
 
 **③ 처리량 향상 한계**
-- for 루프로 문장을 하나씩 추론 → 처리량(TPS) 제한
 
 - 병렬화 안 됨 → 처리량이 문장 수에 비례해서 증가
+- model(input)을 문장마다 실행하면 GPU context switch 비용과 batching 미사용으로 인해 TPS가 낮아짐
 
 **④ latency 편차**
+
 - 초기 모델 로딩 이후 warm-up 영향 가능성 있음 
 - PyTorch의 lazy initialization 또는 JIT 컴파일 영향
 
@@ -147,6 +154,7 @@ for idx, user_id in enumerate(ids):
   - CPU 기반에서 30~40% 처리 속도 향상 예상
 
 **④ latency 편차 최소화**
+
 ```python 
 @app.on_event("startup")
 def warm_up_model():
