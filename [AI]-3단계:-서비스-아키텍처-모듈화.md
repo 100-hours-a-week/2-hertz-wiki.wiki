@@ -95,7 +95,7 @@ flowchart TD
     A[Router: endpoints] --> |함수 호출|B[Controller: controllers]
     B --> |함수 호출|C[Service: services]
     C --> |REST API|E[models]
-    C --> |Redis/SQL 함수 호출|F[Core: prompt_templates, database, cache, privacy_manager]
+    C --> |함수 호출|F[Core: prompt_templates, database, cache, privacy_manager]
     B --> G[Schemas: Pydantic]
 ```
 
