@@ -167,7 +167,8 @@ CI 도입을 통해 기존 Big Bang 배포 방식에서 발생하던 문제를 �
 ![카카오테크 - Tuning 아키텍처-빅뱅배포 - CI 파이프라인](https://github.com/user-attachments/assets/01739fa7-e032-45eb-9ee2-313b58fb1d16)
 
 #### 5.2 브랜치 전략
-![카카오테크 - Tuning 아키텍처-Git Branch 전략](https://github.com/user-attachments/assets/33427f45-b9d0-4bd7-ab51-37a3f0918257)
+![Git Branch 전략](https://github.com/user-attachments/assets/bc7fc2ab-904d-4f77-b0ef-1f3903e736a9)
+
 
 ---
 ### 6. 스크립트
