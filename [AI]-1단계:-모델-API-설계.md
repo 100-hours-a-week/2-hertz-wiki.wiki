@@ -151,31 +151,9 @@ class ErrorResponse(BaseModel):
 ## API 역할 및 연동 관계
 
 > API 역할 및 연동 관계 다이어그램
+<img width="753" alt="스크린샷 2025-04-22 20 23 39" src="https://github.com/user-attachments/assets/bbdd8b54-bee8-4562-9b48-8c5de0a669bf" />
 
-```mermaid
-graph TD
-A[User] --> B[Frontend]
-B --> A
-B --> C[Backend]
-C --> B
-C --> |"튜닝 요청
-/api/v1/tuning?userId={userId}
-/api/v2/tuning?userId={userId}&category={category} "| F[Tuning API]
-C --> |가입/수정
-/api/v1/users| D[Embedding API]
-C --> |"탈퇴
-/api/v1/users/{userId}"| D
-D --> |코사인 유사도 계산 및 저장| E[ChromaDB]
-F --> |유사도 기반 사용자 조회| E
-E --> |유사도 높은 사용자 정보| F
-F --> |추천 상대방 리스트| C
-C --> |튜닝 유저 정보
-/api/v2/report| G[NEWS API]
-G --> |생성된 튜닝 리포트| C
-C --> |입력 텍스트
-/api/v3/cleanbot| H[Censoring API]
-H --> |검열 여부| C
-```
+
 
 ### 1. Embedding API (`/api/v1/users`)
 - **주요 기능**: 사용자 데이터의 벡터화
