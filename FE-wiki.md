@@ -27,6 +27,9 @@
 <br />
 
 [**💌 기술 스택 선정**](https://github.com/100-hours-a-week/2-hertz-wiki/wiki/%5BFE%5D-%EA%B8%B0%EC%88%A0%EC%8A%A4%ED%83%9D-%EC%84%A0%EC%A0%95)
+<br>
+
+[**📊 유저 플로우 차트 작성**](https://github.com/100-hours-a-week/2-hertz-wiki/wiki/%5BFE%5D-%EC%9C%A0%EC%A0%80-%ED%94%8C%EB%A1%9C%EC%9A%B0-%EC%B0%A8%ED%8A%B8-%EC%9E%91%EC%84%B1)
 
 <br />
 
