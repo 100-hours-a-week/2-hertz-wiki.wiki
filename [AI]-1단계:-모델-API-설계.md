@@ -231,6 +231,7 @@ H --> |검열 여부| C
 
 ## API 호출 및 응답 예시
 
+_참조 : [사용자 정보 관련 ENUM 데이터](https://github.com/100-hours-a-week/2-hertz-wiki/wiki/%EC%82%AC%EC%9A%A9%EC%9E%90-%EC%A0%95%EB%B3%B4-%EA%B4%80%EB%A0%A8-ENUM-%EB%8D%B0%EC%9D%B4%ED%84%B0)_
 ### `/api/v1/users` - POST
 > 유저의 개인정보, 키워드, 관심사를 임베딩 벡터화하기 위한 회원 정보 수집
 #### Request
@@ -238,7 +239,7 @@ H --> |검열 여부| C
 {
     "userId": 1,
     "emailDomain":"kakaotech.com"
-    "gender":"남성",
+    "gender":"남자",
     "ageGroup":"AGE_20S",
     "MBTI": "ESTP",
     "religion": "NON_RELIGIOUS",
@@ -287,7 +288,7 @@ H --> |검열 여부| C
 {
     "userId": 1,
     "emailDomain":"kakaotech.com"
-    "gender":"남성",
+    "gender":"남자",
     "ageGroup":"AGE_20S",
     "MBTI": "ESTP",
     "religion": "NON_RELIGIOUS",
@@ -420,3 +421,10 @@ H --> |검열 여부| C
 | 404 | {FUNCTION_NAME}_NOT_FOUND | 지정 리소스 찾을 수 없음 |
 | 409 | {FUNCTION_NAME}_CONFLICT | 요청 충돌 |
 | 500 | {FUNCTION_NAME}_INTERNAL_SERVER_ERROR | 서버 처리 중 예기치 않은 오류 발생 |
+
+
+| Request Method | URL | FUNCTION_NAME |
+|----------|----------|------|
+|
+|
+|
