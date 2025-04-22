@@ -16,21 +16,21 @@ tuning/
 ├── api/
 │   ├── v1/
 │   │    ├── endpoints/
-│   │    │   ├── user_router.py         # 사용자 관련 엔드포인트
-│   │    │   ├── embedding_router.py    # 임베딩 관련 엔드포인트
-│   │    │   └── tuning_router.py       # 튜닝(매칭) 관련 엔드포인트
+│   │    │   ├── user_router.py            # 사용자 관련 엔드포인트
+│   │    │   ├── embedding_router.py       # 임베딩 관련 엔드포인트
+│   │    │   └── tuning_router.py          # 튜닝(매칭) 관련 엔드포인트
 │   │    └── controllers/
 │   │        ├── user_controller.py
 │   │        ├── embedding_controller.py
 │   │        └── tuning_controller.py
 │   ├── v2/
 │   │    ├── endpoints/
-│   │    │   └── tuning_report_router.py         # 튜닝리포트(뉴스) 생성 관련 엔드포인트
+│   │    │   └── tuning_report_router.py   # 튜닝리포트(뉴스) 생성 관련 엔드포인트
 │   │    └── controllers/
 │   │        └── tuning_report_controller.py
 │   └── v3/
 │        ├── endpoints/
-│        │   └── cleanbot_router.py     # 채팅클린봇 관련 엔드포인트
+│        │   └── cleanbot_router.py        # 채팅클린봇 관련 엔드포인트
 │        └── controllers/
 │            └── cleanbot_controller.py
 │
