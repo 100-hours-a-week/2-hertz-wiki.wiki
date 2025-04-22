@@ -57,7 +57,7 @@ tuning/
 │   ├── user_schema.py                # 사용자 데이터 스키마
 │   ├── embedding_schema.py           # 임베딩 관련 스키마
 │   ├── matching_schema.py            # 매칭 관련 스키마
-│   ├── news_schema.py                # 뉴스 콘텐츠 스키마
+│   ├── tuning_report_schema.py       # 튜닝리포트(뉴스) 관련 스키마
 │   └── cleanbot_schema.py            # 클린봇 관련 스키마
 │
 └── utils/
