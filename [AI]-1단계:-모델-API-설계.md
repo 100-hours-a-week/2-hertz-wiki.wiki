@@ -160,8 +160,7 @@ B --> C[Backend]
 C --> B
 C --> |"튜닝 요청
 /api/v1/tuning?userId={userId}
-/api/v2/tuning?userId={userId}&category={category} 
-"| F[Tuning API]
+/api/v2/tuning?userId={userId}&category={category} "| F[Tuning API]
 C --> |가입/수정
 /api/v1/users| D[Embedding API]
 C --> |"탈퇴
@@ -411,6 +410,20 @@ _참조 : [사용자 정보 관련 ENUM 데이터](https://github.com/100-hours-
 ```
 * `result` : 대화 내용 중 부적절한 내용 포함 여부(True/False)
 
+FUNCTION_NAME 리스트
+
+| Request Method | URL | FUNCTION_NAME(Uppercase only) |
+|----------|----------|------|
+| POST | `/api/v1/users` | EMBEDDING_REGISTER
+| PUT | `/api/v1/users` | EMBEDDING_MODIFY
+| DELETE | `/api/v1/users/{userId}` | EMBEDDING_DELETE
+| GET | `/api/v1/tuning/{userId}` | TUNING
+| GET | `/api/v2/tuning?userId={userId}&category={category}` | TUNING
+| POST | `/api/v3/cleanbot` | CENSORED
+| POST | `/api/v2/report`  | TUNING_REPORT
+
+
+<br>
 응답코드
 
 | 상태 코드 | 메세지 | 설명 |
@@ -421,10 +434,3 @@ _참조 : [사용자 정보 관련 ENUM 데이터](https://github.com/100-hours-
 | 404 | {FUNCTION_NAME}_NOT_FOUND | 지정 리소스 찾을 수 없음 |
 | 409 | {FUNCTION_NAME}_CONFLICT | 요청 충돌 |
 | 500 | {FUNCTION_NAME}_INTERNAL_SERVER_ERROR | 서버 처리 중 예기치 않은 오류 발생 |
-
-
-| Request Method | URL | FUNCTION_NAME |
-|----------|----------|------|
-|
-|
-|
