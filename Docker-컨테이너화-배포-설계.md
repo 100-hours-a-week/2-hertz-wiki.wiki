@@ -144,7 +144,7 @@ Docker는 **애플리케이션 + 실행환경 + 라이브러리**를 통합한 �
     - Nginx: --cpus=0.5, --memory=512m,
 - **백엔드** (Spring Boot+Stomp): t3.medium(2 vCPU / 4GB)
     - cpus=1.5, --memory=3.0g
--  **웹소켓(Socket.IO)**: t3.medium (2 vCPU / 4GB)
+- **웹소켓(Socket.IO)**: t3.medium (2 vCPU / 4GB)
     - cpus=1, --memory=1.5g
 - 운영 환경에서는 **EC2 스펙의 80%를 넘지 않도록** 조정
 
@@ -205,7 +205,7 @@ Docker 기반 배포는 더 이상 선택이 아닌, **서비스 신뢰성과 �
 
 **아키텍처 다이어그램**
 
-![카카오테크 - Tuning 아키텍처-Docker - 아키텍처](https://github.com/user-attachments/assets/985ede1e-64e4-44fa-bc26-b56c3d14406c)
+![Docker - 아키텍처](https://github.com/user-attachments/assets/1907110d-0033-4abb-84c9-a998dd88289a)
 
 **CI/CD 다이어그램**
 
