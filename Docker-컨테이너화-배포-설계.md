@@ -227,7 +227,7 @@ Docker 기반 배포는 더 이상 선택이 아닌, **서비스 신뢰성과 �
 
 **아키텍처 다이어그램**
 
-![image](https://github.com/user-attachments/assets/9a0afeb6-ce5a-4bbf-b647-5b43ca726dfb)fc65)
+![image](https://github.com/user-attachments/assets/9a0afeb6-ce5a-4bbf-b647-5b43ca726dfb)
 
 
 
@@ -497,14 +497,18 @@ volumes:
 
 ## 6. Docker 기술 요소 요약
 
-| 구성 요소       | 베이스 이미지                         | 컨테이너 수    | 주요 포트 | 역할                            |
-| ----------- | ------------------------------- | --------- | ----- | ----------------------------- | |
+| 구성 요소       | 베이스 이미지                         | 컨테이너 수    | 주요 포트 | 역할         |
+| ----------- | ------------------------------- | --------- | ----- | ----------------------------- | 
 | Next.js     | `node:18-alpine`                | EC2 당 1개  | 3000  | 클라이언트 UI 및 SSR                |
 | Spring Boot | `eclipse-temurin:17-jdk-alpine` | EC2 당 1개  | 8080  | API 서버                        |
 | Socket.IO   | `node:18-alpine`                | EC2 당 1개  | 5000  | 실시간 메시지 송수신 처리 (WebSocket 기반) |
 | FastAPI     | `python:3.10-slim`              | 인스턴스 당 1개 | 8000  | AI API 서버 + 추론 모델             |
 | MySQL       | `mysql:8.0`                     | EC2 당 1개  | 3306  | 사용자 및 메시지 저장                  |
 | Redis       | `redis:7.0-alpine`              | EC2 당 1개  | 6379  | Pub/Sub 및 캐시                  |
+|Kafka Broker | `confluentinc/cp-kafka:7.5.0` | EC2 당 3개 | 9092~9094 | 메시지 큐 역할, WebSocket ↔ Backend 연계
+|Zookeeper | `confluentinc/cp-zookeeper:7.5.0` | EC2 당 1개 | 2181 | Kafka 클러스터 메타데이터 저장 및 브로커 관리
+
+
 
 ## 7. 전체 환경 변수 목록
 
@@ -559,6 +563,19 @@ volumes:
 |환경변수|설명|예시|
 |---|---|---|
 |없음|Redis는 별도 환경변수 없이 기본 설정으로 실행 가능|-|
+
+### Kafka
+
+경변수 | 설명 | 예시
+-- | -- | --
+KAFKA_BROKER_ID | 브로커 고유 ID (중복 불가) | 1, 2, 3
+KAFKA_ZOOKEEPER_CONNECT | 연결할 Zookeeper 호스트 목록 | zookeeper:2181
+KAFKA_ADVERTISED_LISTENERS | 외부 클라이언트가 접속할 주소 (컨테이너 외부 노출) | PLAINTEXT://localhost:9092
+KAFKA_LISTENER_SECURITY_PROTOCOL_MAP | 리스너 명칭 → 프로토콜 매핑 | PLAINTEXT:PLAINTEXT
+KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR | Consumer Group 오프셋 저장용 토픽 복제 수 | 1 (테스트) / 3 (운영)
+KAFKA_LOG_RETENTION_HOURS | 메시지 보관 시간 (기본값: 168시간 = 7일) | 168
+KAFKA_MESSAGE_MAX_BYTES | 최대 메시지 크기 (Byte) | 1000000
+
 
 ### 공통 (선택)
 
