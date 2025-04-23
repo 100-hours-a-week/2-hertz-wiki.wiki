@@ -619,13 +619,13 @@ services:
 
 경변수 | 설명 | 예시
 -- | -- | --
-KAFKA_BROKER_ID | 브로커 고유 ID (중복 불가) | 1, 2, 3
-KAFKA_ZOOKEEPER_CONNECT | 연결할 Zookeeper 호스트 목록 | zookeeper:2181
-KAFKA_ADVERTISED_LISTENERS | 외부 클라이언트가 접속할 주소 (컨테이너 외부 노출) | PLAINTEXT://localhost:9092
-KAFKA_LISTENER_SECURITY_PROTOCOL_MAP | 리스너 명칭 → 프로토콜 매핑 | PLAINTEXT:PLAINTEXT
-KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR | Consumer Group 오프셋 저장용 토픽 복제 수 | 1 (테스트) / 3 (운영)
-KAFKA_LOG_RETENTION_HOURS | 메시지 보관 시간 (기본값: 168시간 = 7일) | 168
-KAFKA_MESSAGE_MAX_BYTES | 최대 메시지 크기 (Byte) | 1000000
+`KAFKA_BROKER_ID` | 브로커 고유 ID (중복 불가) | 1, 2, 3
+`KAFKA_ZOOKEEPER_CONNECT` | 연결할 Zookeeper 호스트 목록 | zookeeper:2181
+`KAFKA_ADVERTISED_LISTENERS` | 외부 클라이언트가 접속할 주소 (컨테이너 외부 노출) | PLAINTEXT://localhost:9092
+`KAFKA_LISTENER_SECURITY_PROTOCOL_MAP` | 리스너 명칭 → 프로토콜 매핑 | PLAINTEXT:PLAINTEXT
+`KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR` | Consumer Group 오프셋 저장용 토픽 복제 수 | 1 (테스트) / 3 (운영)
+`KAFKA_LOG_RETENTION_HOURS` | 메시지 보관 시간 (기본값: 168시간 = 7일) | 168
+`KAFKA_MESSAGE_MAX_BYTES` | 최대 메시지 크기 (Byte) | 1000000
 
 
 ### 공통 (선택)
