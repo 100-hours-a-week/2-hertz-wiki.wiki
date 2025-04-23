@@ -1,4 +1,4 @@
-## <img src="https://github.com/user-attachments/assets/4ce674e9-aab7-476a-b6a0-92098bed689d" width="25" /> TUNING (튜닝) 
+## <img src="https://github.com/user-attachments/assets/b0b02de2-57a7-4d65-a993-897680a1561b" width="25" /> TUNING (튜닝) 
 > 매칭된 인연에 대한 이벤트를 속보처럼 전달하는 소셜 디스커버리 서비스 
 
 ##  프로젝트 개요
