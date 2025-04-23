@@ -57,9 +57,9 @@ TUNING은 단순한 사용자 소개를 넘어 지속 가능한 관계 형성과
 | 분류 | 기술 |
 |------|------|
 | Frontend | Ex) React, TypeScript |
-| Backend | Ex) Spring Boot |
+| Backend | Spring Boot(Java), Socket.io |
 | AI/ML | Ex) Python, Pandas, scikit-learn |
-| Database | Ex) MongoDB, SQLite|
+| Database | VectorDB, MySQL, Redis |
 | DevOps | Ex) GitHub Actions, Docker, Nginx, AWS |
 | 기타 | Figma, Notion, Google Docs, Discord|
 
