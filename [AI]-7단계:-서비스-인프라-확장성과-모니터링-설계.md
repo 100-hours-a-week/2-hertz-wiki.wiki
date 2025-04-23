@@ -28,11 +28,8 @@ Availability Zone 분리 | Availability Zone A (PROD), B (DEV) | 이중화 및 �
 API 서버 | FastAPI + Docker 또는 GPU Server | 모델 호출 및 외부 요청을 처리하는 REST API
 AI 모델 서빙 | Python 모델 코드 + FastAPI 라우팅 | ko-sbert, KcELECTRA, Qwen 서빙 로직
 벡터 데이터베이스 | ChromaDB + Docker | 유저 임베딩 저장 및 유사도 기반 검색
-컨테이너화 | Docker (경량 모델 서비스 단위 배포) | 환경 일관성과 이식성 확보
 네트워크 | VPC, Public Subnet | 외부 통신, 내부 격리 구성
 서브넷 구성 | 퍼블릭 서브넷 | FastAPI가 외부 요청을 수신할 수 있도록 구성됨
-보안/통신 | GCP IAM, 방화벽, SSH | 서비스 간 통신 제한 및 접근 제어
-고가용성 전략 | AZ 이중화 | 장애 시 다른 존의 서버로 트래픽 전환 가능성 확보 
 
 
 ## 모니터링 대상 지표 목록 및 수집/시각화 방법
