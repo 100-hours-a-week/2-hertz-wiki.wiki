@@ -494,6 +494,7 @@ volumes:
   chroma_data:
 
 ```
+### kafka
 docker-compose.kafka.yaml
 
 ```yaml
