@@ -138,19 +138,7 @@ WebSocket 서버 | myregistry.io/ws-server:latest | 5000 | REDIS_HOST=redis-serv
 DB (MySQL) | myregistry.io/mysql:1.0.0 | 3306 | MYSQL_ROOT_PASSWORD=<Secret>MYSQL_DATABASE=app | 요청: 512Mi / 500m제한: 1Gi / 1
 Redis | redis:6.2 | 6379 | REDIS_APPENDONLY=yesREDIS_PASSWORD=<Secret> | 요청: 256Mi / 300m제한: 512Mi / 500m
 Zookeeper | confluentinc/cp-zookeeper:7.5.0 | 2181 | ZOO_MY_ID=1ZOO_SERVERS=... | 요청: 200Mi / 200m제한: 500Mi / 500m
-Kafka Broker 1 | confluentinc/cp-kafka:7.5.0 | 9092~3 | KAFKA_BROKER_ID=1KAFKA_ZOOKEEPER_CONNECT=zookeeper:2181 | 요청: 512Mi / 500m제한: 1Gi / 1
-
-#### 서비스
-
-| **구성 요소** | **컨테이너 이미지** | **포트** | **환경 변수** | **리소스 요청/제한** |
-| --- | --- | --- | --- | --- |
-| **프론트엔드** (Next.js) | [myregistry.io/frontend:latest](http://myregistry.io/frontend:latest) | 3000 | NODE_ENV=productionPORT=3000 | 요청: 200Mi / 300m제한: 500Mi / 500m |
-| **백엔드** (Spring Boot) | [myregistry.io/backend:1.0.0](http://myregistry.io/backend:1.0.0) | 8080 | SPRING_PROFILES_ACTIVE=prodDB_HOST=mysql-service | 요청: 512Mi / 500m제한: 1Gi / 1 |
-| **WebSocket 서버** | [myregistry.io/ws-server:latest](http://myregistry.io/ws-server:latest) | 5000 | REDIS_HOST=redis-serviceNODE_ENV=production | 요청: 256Mi / 300m제한: 512Mi / 500m |
-| **DB (MySQL)** | [myregistry.io/mysql:1.0.0](http://myregistry.io/mysql:1.0.0) | 3306 | MYSQL_ROOT_PASSWORD=<Secret>MYSQL_DATABASE=app | 요청: 512Mi / 500m제한: 1Gi / 1 |
-| **Redis** | redis:6.2 | 6379 | REDIS_APPENDONLY=yesREDIS_PASSWORD=<Secret> | 요청: 256Mi / 300m제한: 512Mi / 500m |
-| **Zookeeper** | confluentinc/cp-zookeeper:7.5.0 | 2181 | ZOO_MY_ID=1ZOO_SERVERS=... | 요청: 200Mi / 200m제한: 500Mi / 500m |
-| **Kafka Broker 1** | confluentinc/cp-kafka:7.5.0 | 9092~3 | KAFKA_BROKER_ID=1KAFKA_ZOOKEEPER_CONNECT=zookeeper:2181 | 요청: 512Mi / 500m제한: 1Gi / 1 |
+Kafka Broker 1 | confluentinc/cp-kafka:7.5.0 | 9092~3 | KAFKA_BROKER_ID=1KAFKA_ZOOKEEPER_CONNECT=zookeeper:2181 | 요청: 512Mi / 500m제한: 1Gi / 1 |
 
 #### **복제본 수 및 산정 근거**
 
