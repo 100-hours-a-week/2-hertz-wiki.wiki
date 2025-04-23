@@ -106,10 +106,16 @@ Kubeadm 기반 Kubernetes 오케스트레이션 도입은 서비스 확장성과
 # **오케스트레이션 설계 설명**
 
 ## 1. 클러스터 토폴로지
+## 기본 구성
 
-- Master Node 1대 (4 vCPU, 8GB RAM)
-- **워커 노드**: 초기 4대 (4 vCPU, 8GB RAM, 필요시 확장)
-- **Pod 예상 수**: 약 8~11개 (프론트엔드 1~2, API-Server 2~3,웹소켓 2~3, MySQL 2, Redis 1)
+- **Master Node**: 1대 (4 vCPU, 8GB RAM)
+- **Worker Node**: 초기 4대 (4 vCPU, 8GB RAM, 필요 시 수평 확장)
+- **예상 Pod 수**: 약 8~11개  
+  - 프론트엔드: 1~2개  
+  - 백엔드(API 서버): 2~3개  
+  - WebSocket 서버: 2~3개  
+  - MySQL: 2개  
+  - Redis: 1개  
 
 | **노드 종류** | **수량** | **역할** | **산정 근거** |
 | --- | --- | --- | --- |
@@ -118,12 +124,9 @@ Kubeadm 기반 Kubernetes 오케스트레이션 도입은 서비스 확장성과
 
 |  | **컨테이너 이미지** | **포트** | **환경 변수** | **리소스 요청/제한** | 복제본 수 | 산정 근거 |
 | --- | --- | --- | --- | --- | --- | --- |
-| 프론트엔드 (Next.js) | [myregistry.io/frontend:latest](http://myregistry.io/frontend:latest) | 3000 | NODE_ENV=production
-PORT=3000 | 요청: 200Mi / 300m제한: 500Mi / 500m | 2 | ALB를 통한 가용성 확보 및 사용량 증가 대비 |
-| 백엔드 (Spring Boot) | [myregistry.io/backend:1.0.0](http://myregistry.io/backend:1.0.0) | 8080 | SPRING_PROFILES_ACTIVE=prod
-DB_HOST=mysql-service | 요청: 512Mi / 500m제한: 1Gi / 1 | 3 | 평균 100명 수준의 DAU에서 부하 테스트 결과 기준 |
-| WebSocket 서버 | [myregistry.io/ws-server:latest](http://myregistry.io/ws-server:latest) | 5000 | REDIS_HOST=redis-service
-NODE_ENV=production | 요청: 256Mi / 300m제한: 512Mi / 500m | 2 | Redis Pub/Sub 기반 메시지 동기화, 세션 유지 분산 목적 |
+| 프론트엔드 (Next.js) | [myregistry.io/frontend:latest](http://myregistry.io/frontend:latest) | 3000 | NODE_ENV=production PORT=3000 | 요청: 200Mi / 300m제한: 500Mi / 500m | 2 | ALB를 통한 가용성 확보 및 사용량 증가 대비 |
+| 백엔드 (Spring Boot) | [myregistry.io/backend:1.0.0](http://myregistry.io/backend:1.0.0) | 8080 | SPRING_PROFILES_ACTIVE=prod DB_HOST=mysql-service | 요청: 512Mi / 500m제한: 1Gi / 1 | 3 | 평균 100명 수준의 DAU에서 부하 테스트 결과 기준 |
+| WebSocket 서버 | [myregistry.io/ws-server:latest](http://myregistry.io/ws-server:latest) | 5000 | REDIS_HOST=redis-service NODE_ENV=production | 요청: 256Mi / 300m제한: 512Mi / 500m | 2 | Redis Pub/Sub 기반 메시지 동기화, 세션 유지 분산 목적 |
 | DB (MySQL)| [myregistry.io/mysql:1.0.0](http://myregistry.io/mysql:1.0.0)| 3306| MYSQL_ROOT_PASSWORD=<Secret>MYSQL_DATABASE=app | 요청: 512Mi / 500m제한: 1Gi / 1 | 2 (StatefulSet) | DB는 상태 유지가 중요하여 단일 인스턴스 + PVC로 운영, 장애 시 재스케줄링 보장 |
 | Redis | redis:6.2 | 6379 | REDIS_APPENDONLY=yesREDIS_PASSWORD=<Secret> | 요청: 256Mi / 300m제한: 512Mi / 500m | 1 (StatefulSet) | 세션 및 메시지 캐시 용도로 사용, AOF 옵션으로 데이터 복원 가능, 단일 인스턴스로 관리 |
 ## 2. 클러스터 설정 명세
