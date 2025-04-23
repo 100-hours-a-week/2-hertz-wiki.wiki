@@ -9,6 +9,7 @@
 > - [트러블 슈팅](#트러블-슈팅)
 > - [ERD](#ERD)
 > - [API](#API)
+> - [ENUM](#ENUM)
 > - [배포 환경 및 CI/CD 파이프라인](#배포-환경-및-CI/CD-파이프라인)
 > - [코드 품질 관리 도구](#코드-품질-관리-도구)
 
@@ -123,8 +124,7 @@ deploy |
 
 ## API
 1. [API 설계 원칙 및 방식](https://github.com/100-hours-a-week/2-hertz-wiki/wiki/API-%EC%84%A4%EA%B3%84-%EC%9B%90%EC%B9%99-%EB%B0%8F-%EB%B0%A9%EC%8B%9D)
-2. [API 응답 규격](응답 규격 링크)
-3. [에러 메세지 목록](에러 목록 링크)
+2. [API Spreadsheet](https://docs.google.com/spreadsheets/d/19OiUmoIrlbFr20BKg5lpO1wkBBeqZ8rd7ZEcPmRCkho/edit?gid=0#gid=0)
 
 <br />
 
