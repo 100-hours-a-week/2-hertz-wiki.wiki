@@ -7,13 +7,13 @@
 
 ## 확장성을 고려한 배포 아키텍처 다이어그램
 
-(다이어그램 위치)
+![hertz-아키텍쳐 다이어그램](https://github.com/user-attachments/assets/a3091a3f-3994-4525-b742-ca1e11a769ee)
 
 기능 | 모델 | 인프라 | 서빙 방식
 -- | -- | -- | --
 유저 추천 매칭 | `ko-sbert-nli` | GCP e2-standard-4 × 1, SSD 50GB, ChromaDB | Docker + FastAPI
 튜닝 리포트 생성 | `Qwen2.5-7B` | NVIDIA L4 32GB, CUDA 12.1 | GPU VM
-채팅 클린봇 | `KcELECTRA` | GCP e2-standard-4 × 1, SSD 30GB | Docker + FastAPI
+채팅 클린봇 | `KcELECTRA-small-v2022` | GCP e2-standard-4 × 1, SSD 30GB | Docker + FastAPI
 
 **설계 목표**: 서비스 기능별로 독립 확장 가능하도록 구성하여 장애 격리 및 비용 효율성 확보
 
@@ -22,15 +22,8 @@
 구성 요소 | 사용 기술 / 서비스 | 설명
 -- | -- | --
 클라우드 플랫폼 | Google Cloud Platform (GCP) | 전체 인프라 호스팅 및 네트워크 관리
-Availability Zone 분리 | Availability Zone A (PROD), B (DEV) | 이중화 및 운영/테스트 환경 분리
-컴퓨트 인스턴스 (CPU) | Compute Engine e2-standard-4 | 추천 시스템, 채팅 클린봇 경량 모델 서빙
-컴퓨트 인스턴스 (GPU) | GPU 인스턴스 (L4) | Qwen 대형 LLM 추론 전용
 API 서버 | FastAPI + Docker 또는 GPU Server | 모델 호출 및 외부 요청을 처리하는 REST API
 AI 모델 서빙 | Python 모델 코드 + FastAPI 라우팅 | ko-sbert, KcELECTRA, Qwen 서빙 로직
-벡터 데이터베이스 | ChromaDB + Docker | 유저 임베딩 저장 및 유사도 기반 검색
-네트워크 | VPC, Public Subnet | 외부 통신, 내부 격리 구성
-서브넷 구성 | 퍼블릭 서브넷 | FastAPI가 외부 요청을 수신할 수 있도록 구성됨
-
 
 ## 모니터링 대상 지표 목록 및 수집/시각화 방법
 
