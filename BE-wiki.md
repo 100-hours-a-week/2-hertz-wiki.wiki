@@ -118,7 +118,7 @@ deploy |
 
 ## ERD
 > [ERD Cloud](https://www.erdcloud.com/d/FHYJSh9Ack7XRzqFi)   
-> [테이블 정의서](링크)
+> [테이블 정의서](https://github.com/100-hours-a-week/2-hertz-wiki/wiki/%ED%85%8C%EC%9D%B4%EB%B8%94-%EC%A0%95%EC%9D%98%EC%84%9C)
 
 <br />
 
