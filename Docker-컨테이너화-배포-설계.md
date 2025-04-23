@@ -296,8 +296,8 @@ services:
     restart: always
     environment:
       - PORT=3000
-    expose:
-      - "3000"
+    ports:
+      - "3000:3000"  # 외부에서 바로 접근 가능하도록 매핑
     deploy:
       resources:
         limits:
@@ -306,27 +306,9 @@ services:
     networks:
       - frontend-net
 
-  nginx:
-    image: nginx:alpine
-    container_name: nextjs-nginx
-    depends_on:
-      - nextjs
-    ports:
-      - "80:80"
-    volumes:
-      - ./nginx/nginx.conf:/etc/nginx/conf.d/default.conf
-    deploy:
-      resources:
-        limits:
-          cpus: '0.5'
-          memory: 512m
-    networks:
-      - frontend-net
-
 networks:
   frontend-net:
     driver: bridge
-
 ```
 
 
@@ -493,8 +475,7 @@ volumes:
 ## 6. Docker 기술 요소 요약
 
 | 구성 요소       | 베이스 이미지                         | 컨테이너 수    | 주요 포트 | 역할                            |
-| ----------- | ------------------------------- | --------- | ----- | ----------------------------- |
-| Nginx       | `nginx:1.25-alpine`             | EC2 당 1개  | 80    | 정적 파일 서빙, 리버스 프록시             |
+| ----------- | ------------------------------- | --------- | ----- | ----------------------------- | |
 | Next.js     | `node:18-alpine`                | EC2 당 1개  | 3000  | 클라이언트 UI 및 SSR                |
 | Spring Boot | `eclipse-temurin:17-jdk-alpine` | EC2 당 1개  | 8080  | API 서버                        |
 | Socket.IO   | `node:18-alpine`                | EC2 당 1개  | 5000  | 실시간 메시지 송수신 처리 (WebSocket 기반) |
