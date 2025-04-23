@@ -53,14 +53,15 @@ Docker는 **애플리케이션 + 실행환경 + 라이브러리**를 통합한 �
 
 ## 4. 컨테이너 도입 서비스 범위
 
-|구성 요소|기술 스택|컨테이너화 여부|
-|---|---|---|
-|FE|Next.js + Nginx|✅|
-|BE|Spring Boot ,Web Socket|✅|
-|AI 서버|FastAPI + AI 모델 + chromaDB|✅ (무거운 모델은 제외 ex.이벤트 기사화 모델)|
-|DB|MySQL, Redis (외부 관리)|✅ (추후 RDS로 변경)|
+| 구성 요소 | 기술 스택                      | 컨테이너화 여부                    |
+| ----- | -------------------------- | --------------------------- |
+| FE    | Next.js + Nginx            | ✅                           |
+| BE    | Spring Boot                | ✅                           |
+| 웹소켓   | Socket.IO                  | ✅                           |
+| AI 서버 | FastAPI + AI 모델 + chromaDB | ✅ (무거운 모델 제외 ex.이벤트 기사화 모델) |
+| DB    | MySQL, Redis (외부 관리)       | ✅                           |
 
-> 🔍 DB는 영속성과 백업을 고려하여 EC2 기반 단독 인스턴스 진행, 추후 AWS RDS 형태로 분리 운용 예정
+> 🔍 DB는 영속성과 백업을 고려하여 EC2 기반 단독 인스턴스 진행
 
 ## 5. 배포 절차 비교
 
@@ -121,19 +122,21 @@ Docker는 **애플리케이션 + 실행환경 + 라이브러리**를 통합한 �
 - 배포 시 문제가 발생한 커밋의 태그를 기반으로 즉시 해당 이미지로 롤백 가능
 - 운영 환경에서는 `main-a3f1c2d` 같은 태그를 기준으로 안전하게 이력 관리
 
-### **6.3 컨테이너 네트워크 구성**
+### 6.3 컨테이너 네트워크 구성
 
 - **프론트엔드와 백엔드는 서로 다른 EC2 인스턴스에서 독립적으로 실행**되며, 각 EC2 내에서 컨테이너 간 통신은 bridge 네트워크를 기본 사용함
 - **프론트엔드(Nginx ↔ Next.js)**:
     - 동일 EC2 내에서 두 컨테이너를 실행하며, Nginx가 Next.js의 HTTP 포트를 리버스 프록시
     - 내부 Docker 네트워크에서 nextjs:3000과 같이 서비스 이름 기반 통신 구성
 - **백엔드(Spring Boot)**:
-    - 단일 컨테이너로 실행되며, 외부에서 접근 가능한 8080 포트로 API 요청을 수신
+    - 단일 컨테이너로 실행되며, 내부망에서만 접근 가능한 포트로 API 요청을 수신
+- **웹소켓(Socket.IO)**:
+	- 단일 컨테이너로 별도의 EC2 인스턴스에서 실행되어, 웹소켓 전용 ALB를 통해 외부와 통신
 - **프론트엔드 → 백엔드 통신은 EC2 간 통신으로 구성**
     - 프론트 쪽 Nginx가 백엔드 EC2의 IP:PORT로 직접 API 프록시 요청 수행
     - 보안을 위해 백엔드 EC2의 인바운드 포트는 프론트 EC2의 IP만 허용
 
-### **6.4 리소스 할당 정책 (CPU/Memory)**
+### 6.4 리소스 할당 정책 (CPU/Memory)
 
 - 각 컨테이너는 예상되는 부하와 트래픽 패턴을 기준으로 리소스를 제한 및 예약함
 - **프론트엔드** (Next.js + Nginx): t3.medium(2 vCPU / 4GB)
@@ -141,6 +144,8 @@ Docker는 **애플리케이션 + 실행환경 + 라이브러리**를 통합한 �
     - Nginx: --cpus=0.5, --memory=512m,
 - **백엔드** (Spring Boot+Stomp): t3.medium(2 vCPU / 4GB)
     - cpus=1.5, --memory=3.0g
+-  **웹소켓(Socket.IO)**: t3.medium (2 vCPU / 4GB)
+    - cpus=1, --memory=1.5g
 - 운영 환경에서는 **EC2 스펙의 80%를 넘지 않도록** 조정
 
 ### 6.5 개발 환경과 운영 환경의 컨테이너 활용 차이
@@ -323,6 +328,7 @@ networks:
 
 ```
 
+
 **Backend(Spring Boot)**
 
 Dockerfile
@@ -388,6 +394,47 @@ services:
 
 ```
 
+
+**Socket.IO**
+
+Dockerfile
+
+```dockerfile
+FROM node:18-alpine
+
+WORKDIR /app
+COPY package*.json ./
+RUN npm install
+COPY . .
+
+EXPOSE 5000
+CMD ["node", "server.js"]
+```
+
+docker-compose.websocket.yml
+
+```yaml
+version: "3.8"
+
+services:
+  socket-server:
+    build: .
+    container_name: socket-server
+    ports:
+      - "5000:5000"
+    environment:
+      - PORT=5000
+      - CORS_ORIGIN=https://app.example.com
+      - REDIS_HOST=redis://redis:6379
+    depends_on:
+      - redis
+    deploy:
+      resources:
+        limits:
+          cpus: "1"
+          memory: 1.5g
+```
+
 **AI(Fast API)**
 
 Dockerfile
@@ -444,34 +491,44 @@ volumes:
 
 ## 6. Docker 기술 요소 요약
 
-| 구성 요소       | 베이스 이미지                         | 컨테이너 수    | 주요 포트 | 역할                |
-| ----------- | ------------------------------- | --------- | ----- | ----------------- |
-| Nginx       | `nginx:1.25-alpine`             | EC2 당 1개  | 80    | 정적 파일 서빙, 리버스 프록시 |
-| Next.js     | `node:18-alpine`                | EC2 당 1개  | 3000  | 클라이언트 UI 및 SSR    |
-| Spring Boot | `eclipse-temurin:17-jdk-alpine` | EC2 당 1개  | 8080  | API 서버            |
-| FastAPI     | `python:3.10-slim`              | 인스턴스 당 1개 | 8000  | AI API 서버 + 추론 모델 |
-| MySQL       | `mysql:8.0`                     | EC2 당 1개  | 3306  | 사용자 및 메시지 저장      |
-| Redis       | `redis:7.0-alpine`              | EC2 당 1개  | 6379  | Pub/Sub 및 캐시      |
+| 구성 요소       | 베이스 이미지                         | 컨테이너 수    | 주요 포트 | 역할                            |
+| ----------- | ------------------------------- | --------- | ----- | ----------------------------- |
+| Nginx       | `nginx:1.25-alpine`             | EC2 당 1개  | 80    | 정적 파일 서빙, 리버스 프록시             |
+| Next.js     | `node:18-alpine`                | EC2 당 1개  | 3000  | 클라이언트 UI 및 SSR                |
+| Spring Boot | `eclipse-temurin:17-jdk-alpine` | EC2 당 1개  | 8080  | API 서버                        |
+| Socket.IO   | `node:18-alpine`                | EC2 당 1개  | 5000  | 실시간 메시지 송수신 처리 (WebSocket 기반) |
+| FastAPI     | `python:3.10-slim`              | 인스턴스 당 1개 | 8000  | AI API 서버 + 추론 모델             |
+| MySQL       | `mysql:8.0`                     | EC2 당 1개  | 3306  | 사용자 및 메시지 저장                  |
+| Redis       | `redis:7.0-alpine`              | EC2 당 1개  | 6379  | Pub/Sub 및 캐시                  |
 
 ## 7. 전체 환경 변수 목록
 
 ### Next.js
 
-|환경변수|설명|예시|
-|---|---|---|
-|`NEXT_PUBLIC_API_URL`|브라우저에서 사용할 백엔드 API의 주소|`https://api.example.com`|
-|`NODE_ENV`|환경 구분 (개발/운영)|`production` 또는 `development`|
+| 환경변수                  | 설명                     | 예시                            |
+| --------------------- | ---------------------- | ----------------------------- |
+| `NEXT_PUBLIC_API_URL` | 브라우저에서 사용할 백엔드 API의 주소 | `https://api.example.com`     |
+| `NODE_ENV`            | 환경 구분 (개발/운영)          | `production` 또는 `development` |
 
 ### Spring Boot
 
-|환경변수|설명|예시|
-|---|---|---|
-|`SPRING_DATASOURCE_URL`|MySQL DB 접속 주소 (JDBC 포맷)|`jdbc:mysql://db:3306/appdb`|
-|`SPRING_DATASOURCE_USERNAME`|DB 접속 ID|`appuser`|
-|`SPRING_DATASOURCE_PASSWORD`|DB 접속 비밀번호|`securepassword`|
-|`JWT_SECRET`|JWT 서명 키 (보안 정보)|`super-secret-key`|
-|`REDIS_HOST`|Redis 접속 주소|`redis://redis:6379`|
-|`FAST_API_URL`|AI 서버 URL|`https://api.example.com`|
+| 환경변수                         | 설명                       | 예시                           |
+| ---------------------------- | ------------------------ | ---------------------------- |
+| `SPRING_DATASOURCE_URL`      | MySQL DB 접속 주소 (JDBC 포맷) | `jdbc:mysql://db:3306/appdb` |
+| `SPRING_DATASOURCE_USERNAME` | DB 접속 ID                 | `appuser`                    |
+| `SPRING_DATASOURCE_PASSWORD` | DB 접속 비밀번호               | `securepassword`             |
+| `JWT_SECRET`                 | JWT 서명 키 (보안 정보)         | `super-secret-key`           |
+| `REDIS_HOST`                 | Redis 접속 주소              | `redis://redis:6379`         |
+| `FAST_API_URL`               | AI 서버 URL                | `https://ai-api.example.com` |
+
+### Socket.IO
+
+| 환경변수          | 설명                    | 예시                        |
+| ------------- | --------------------- | ------------------------- |
+| `PORT`        | Socket.IO 서버가 리스닝할 포트 | `5000`                    |
+| `CORS_ORIGIN` | 허용된 CORS Origin 주소    | `https://app.example.com` |
+| `REDIS_HOST`  | Redis Pub/Sub 백엔드 주소  | `redis://redis:6379`      |
+| `NODE_ENV`    | 실행 환경 구분              | `production`              |
 
 ### AI (fastAPI + ai model)
 
@@ -504,4 +561,4 @@ volumes:
 |---|---|---|
 |`TZ`|컨테이너 내부 시간대 설정|`Asia/Seoul`|
 
-> 🛡️ 환경 변수는 모두 Github Secrets을 이용해서 관리할 예정임
+> 환경 변수는 모두 Github Secrets을 이용해서 관리할 예정임
