@@ -9,6 +9,8 @@
 - **프론트엔드**: React 기반 SPA 애플리케이션
 - **백엔드**: Spring Boot 기반 API 서버 + 웹 소켓 서버
 - **AI 서비스**: FastAPI 기반 AI model 서버
+- **DB**: Mysql , Redis (단일 인스턴스)
+- **Kafka**: zookeeper , kafka broker * 3 (단일 인스턴스)
 - **배포 방식**: Docker 컨테이너 + ASG + 로드 밸런서 기반 Blue-Green 배포
 
 이 구성은 초기 서비스 운영에 적합했지만, 서비스 확장에 따라 아래와 같은 한계가 발생하고 있습니다:
@@ -110,25 +112,60 @@ Kubeadm 기반 Kubernetes 오케스트레이션 도입은 서비스 확장성과
 
 - **Master Node**: 1대 (4 vCPU, 8GB RAM)
 - **Worker Node**: 초기 4대 (4 vCPU, 8GB RAM, 필요 시 수평 확장)
-- **예상 Pod 수**: 약 8~11개  
+- **예상 Pod 수**: 약 11~14개  
   - 프론트엔드: 1~2개  
   - 백엔드(API 서버): 2~3개  
   - WebSocket 서버: 2~3개  
   - MySQL: 2개  
   - Redis: 1개  
+  - zookeeper: 1개
+  - kafka broker: 3개
+
 
 | **노드 종류** | **수량** | **역할** | **산정 근거** |
 | --- | --- | --- | --- |
 | Master Node | 1대 | 제어 플레인 (API 서버, 스케줄러 등) | 초기에는 단일 마스터로 운영 비용 최소화. 운영 안정성 확보 후 고가용성 구조(3대) 전환 고려 |
 | Worker Node | 4대 | 서비스 파드 실행 | nginx ingress contoller, ArgoCD를 운용하는 infra 노드와 백엔드, 프론트엔드, WebSocket 서버 등 서비스 관련 리소스를 운용하는 노드를 고려 |
 
-|  | **컨테이너 이미지** | **포트** | **환경 변수** | **리소스 요청/제한** | 복제본 수 | 산정 근거 |
-| --- | --- | --- | --- | --- | --- | --- |
-| 프론트엔드 (Next.js) | [myregistry.io/frontend:latest](http://myregistry.io/frontend:latest) | 3000 | NODE_ENV=production PORT=3000 | 요청: 200Mi / 300m제한: 500Mi / 500m | 2 | ALB를 통한 가용성 확보 및 사용량 증가 대비 |
-| 백엔드 (Spring Boot) | [myregistry.io/backend:1.0.0](http://myregistry.io/backend:1.0.0) | 8080 | SPRING_PROFILES_ACTIVE=prod DB_HOST=mysql-service | 요청: 512Mi / 500m제한: 1Gi / 1 | 3 | 평균 100명 수준의 DAU에서 부하 테스트 결과 기준 |
-| WebSocket 서버 | [myregistry.io/ws-server:latest](http://myregistry.io/ws-server:latest) | 5000 | REDIS_HOST=redis-service NODE_ENV=production | 요청: 256Mi / 300m제한: 512Mi / 500m | 2 | Redis Pub/Sub 기반 메시지 동기화, 세션 유지 분산 목적 |
-| DB (MySQL)| [myregistry.io/mysql:1.0.0](http://myregistry.io/mysql:1.0.0)| 3306| MYSQL_ROOT_PASSWORD=<Secret>MYSQL_DATABASE=app | 요청: 512Mi / 500m제한: 1Gi / 1 | 2 (StatefulSet) | DB는 상태 유지가 중요하여 단일 인스턴스 + PVC로 운영, 장애 시 재스케줄링 보장 |
-| Redis | redis:6.2 | 6379 | REDIS_APPENDONLY=yesREDIS_PASSWORD=<Secret> | 요청: 256Mi / 300m제한: 512Mi / 500m | 1 (StatefulSet) | 세션 및 메시지 캐시 용도로 사용, AOF 옵션으로 데이터 복원 가능, 단일 인스턴스로 관리 |
+
+<h4>서비스</h4>
+
+구성 요소 | 컨테이너 이미지 | 포트 | 환경 변수 | 리소스 요청/제한
+-- | -- | -- | -- | --
+프론트엔드 (Next.js) | myregistry.io/frontend:latest | 3000 | NODE_ENV=productionPORT=3000 | 요청: 200Mi / 300m제한: 500Mi / 500m
+백엔드 (Spring Boot) | myregistry.io/backend:1.0.0 | 8080 | SPRING_PROFILES_ACTIVE=prodDB_HOST=mysql-service | 요청: 512Mi / 500m제한: 1Gi / 1
+WebSocket 서버 | myregistry.io/ws-server:latest | 5000 | REDIS_HOST=redis-serviceNODE_ENV=production | 요청: 256Mi / 300m제한: 512Mi / 500m
+DB (MySQL) | myregistry.io/mysql:1.0.0 | 3306 | MYSQL_ROOT_PASSWORD=<Secret>MYSQL_DATABASE=app | 요청: 512Mi / 500m제한: 1Gi / 1
+Redis | redis:6.2 | 6379 | REDIS_APPENDONLY=yesREDIS_PASSWORD=<Secret> | 요청: 256Mi / 300m제한: 512Mi / 500m
+Zookeeper | confluentinc/cp-zookeeper:7.5.0 | 2181 | ZOO_MY_ID=1ZOO_SERVERS=... | 요청: 200Mi / 200m제한: 500Mi / 500m
+Kafka Broker 1 | confluentinc/cp-kafka:7.5.0 | 9092~3 | KAFKA_BROKER_ID=1KAFKA_ZOOKEEPER_CONNECT=zookeeper:2181 | 요청: 512Mi / 500m제한: 1Gi / 1
+
+#### 서비스
+
+| **구성 요소** | **컨테이너 이미지** | **포트** | **환경 변수** | **리소스 요청/제한** |
+| --- | --- | --- | --- | --- |
+| **프론트엔드** (Next.js) | [myregistry.io/frontend:latest](http://myregistry.io/frontend:latest) | 3000 | NODE_ENV=productionPORT=3000 | 요청: 200Mi / 300m제한: 500Mi / 500m |
+| **백엔드** (Spring Boot) | [myregistry.io/backend:1.0.0](http://myregistry.io/backend:1.0.0) | 8080 | SPRING_PROFILES_ACTIVE=prodDB_HOST=mysql-service | 요청: 512Mi / 500m제한: 1Gi / 1 |
+| **WebSocket 서버** | [myregistry.io/ws-server:latest](http://myregistry.io/ws-server:latest) | 5000 | REDIS_HOST=redis-serviceNODE_ENV=production | 요청: 256Mi / 300m제한: 512Mi / 500m |
+| **DB (MySQL)** | [myregistry.io/mysql:1.0.0](http://myregistry.io/mysql:1.0.0) | 3306 | MYSQL_ROOT_PASSWORD=<Secret>MYSQL_DATABASE=app | 요청: 512Mi / 500m제한: 1Gi / 1 |
+| **Redis** | redis:6.2 | 6379 | REDIS_APPENDONLY=yesREDIS_PASSWORD=<Secret> | 요청: 256Mi / 300m제한: 512Mi / 500m |
+| **Zookeeper** | confluentinc/cp-zookeeper:7.5.0 | 2181 | ZOO_MY_ID=1ZOO_SERVERS=... | 요청: 200Mi / 200m제한: 500Mi / 500m |
+| **Kafka Broker 1** | confluentinc/cp-kafka:7.5.0 | 9092~3 | KAFKA_BROKER_ID=1KAFKA_ZOOKEEPER_CONNECT=zookeeper:2181 | 요청: 512Mi / 500m제한: 1Gi / 1 |
+
+#### **복제본 수 및 산정 근거**
+
+| **구성 요소** | **복제본 수** | **산정 근거** |
+| --- | --- | --- |
+| **프론트엔드** | 2 | ALB를 통한 가용성 확보 및 사용자 증가 대비 |
+| **백엔드** | 3 | 평균 DAU 100명 기준, 안정적 API 응답 처리 |
+| **WebSocket 서버** | 2 | Redis Pub/Sub 기반 실시간 메시지 전달 분산 처리 |
+| **DB (MySQL)** | 2 (StatefulSet) | 상태 유지 및 장애 시 재스케줄링을 위한 이중 구성 |
+| **Redis** | 1 (StatefulSet) | 캐시/세션 전용, 복제 불필요한 단일 인스턴스 |
+| **Zookeeper** | 1 | 테스트 환경 기준, 단일 메타관리 노드 |
+| **Kafka Broker** | 3 | 파티션 분산 + 리더 전환 + 복제본 유지를 위한 최소 권장 수 |
+
+
+
 ## 2. 클러스터 설정 명세
 
 ### 2.1 kubeadm 구축
