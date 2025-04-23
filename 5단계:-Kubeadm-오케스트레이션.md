@@ -124,36 +124,8 @@ PORT=3000 | 요청: 200Mi / 300m제한: 500Mi / 500m | 2 | ALB를 통한 가용�
 DB_HOST=mysql-service | 요청: 512Mi / 500m제한: 1Gi / 1 | 3 | 평균 100명 수준의 DAU에서 부하 테스트 결과 기준 |
 | WebSocket 서버 | [myregistry.io/ws-server:latest](http://myregistry.io/ws-server:latest) | 5000 | REDIS_HOST=redis-service
 NODE_ENV=production | 요청: 256Mi / 300m제한: 512Mi / 500m | 2 | Redis Pub/Sub 기반 메시지 동기화, 세션 유지 분산 목적 |
-| 
-DB (MySQL)
- | 
-[myregistry.io/mysql:1.0.0](http://myregistry.io/mysql:1.0.0)
- | 
-3306
- | 
-MYSQL_ROOT_PASSWORD=<Secret>MYSQL_DATABASE=app
- | 
-요청: 512Mi / 500m제한: 1Gi / 1
- | 
-2 (StatefulSet)
- | 
-DB는 상태 유지가 중요하여 단일 인스턴스 + PVC로 운영, 장애 시 재스케줄링 보장
- |
-| 
-Redis
- | 
-redis:6.2
- | 
-6379
- | 
-REDIS_APPENDONLY=yesREDIS_PASSWORD=<Secret>
- | 
-요청: 256Mi / 300m제한: 512Mi / 500m
- | 
-1 (StatefulSet)
- | 
-세션 및 메시지 캐시 용도로 사용, AOF 옵션으로 데이터 복원 가능, 단일 인스턴스로 관리
- |
+| DB (MySQL)| [myregistry.io/mysql:1.0.0](http://myregistry.io/mysql:1.0.0)| 3306| MYSQL_ROOT_PASSWORD=<Secret>MYSQL_DATABASE=app | 요청: 512Mi / 500m제한: 1Gi / 1 | 2 (StatefulSet) | DB는 상태 유지가 중요하여 단일 인스턴스 + PVC로 운영, 장애 시 재스케줄링 보장 |
+| Redis | redis:6.2 | 6379 | REDIS_APPENDONLY=yesREDIS_PASSWORD=<Secret> | 요청: 256Mi / 300m제한: 512Mi / 500m | 1 (StatefulSet) | 세션 및 메시지 캐시 용도로 사용, AOF 옵션으로 데이터 복원 가능, 단일 인스턴스로 관리 |
 ## 2. 클러스터 설정 명세
 
 ### 2.1 kubeadm 구축
