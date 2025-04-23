@@ -1,8 +1,8 @@
 # Kubeadm 오케스트레이션 도입 배경 및 설계 설명서
 
-# 1. 도입 배경 및 필요성
+## 1. 도입 배경 및 필요성
 
-## 1.1 현재 서비스 인프라 현황
+### 1.1 현재 서비스 인프라 현황
 
 현재 당사의 서비스는 Docker 컨테이너 기반으로 운영되며, AWS Auto Scaling Group(ASG)과 로드 밸런서를 활용한 Blue-Green 배포 방식을 사용하고 있습니다. 서비스 구성 요소는 다음과 같습니다:
 
@@ -15,53 +15,53 @@
 
 이 구성은 초기 서비스 운영에 적합했지만, 서비스 확장에 따라 아래와 같은 한계가 발생하고 있습니다:
 
-## 1.2 기존 인프라의 주요 한계점
+### 1.2 기존 인프라의 주요 한계점
 
-### **1.2.1 테스트 서버 리소스 낭비 및 복잡도 증가**
+#### 1.2.1 테스트 서버 리소스 낭비 및 복잡도 증가
 
 - 수동 절차 증가로 자동화 한계 (한 번에 여러 개의 인스턴스를 올렸다가 내려야 함)
 - 유휴 상태에서도 발생하는 비용
 - 환경 구성/유지의 복잡성
 - 동시 테스트 불가 (PR을 분기별로 병렬 테스트 하기 어려움)
 
-### **1.2.2 Blue-Green 배포 설정의 복잡성 증가**
+#### 1.2.2 Blue-Green 배포 설정의 복잡성 증가
 
 - Docker + ASG에서는 이를 위해 **2개의 Auto Scaling Group, 2개의 Launch Template, 2개의 ELB Target Group**이 필요
 - Blue-Green 구조는 Docker + ASG 환경에서는 **서비스가 아닌 인프라 단위**로 전환이 이뤄지기 때문에 **구성이 매우 무겁고 수동 요소가 많다.**
 
-### 1.2.3 확장성 제약
+#### 1.2.3 확장성 제약
 
 - ASG 기반 VM 단위 스케일링으로 리소스 낭비
 - 서비스별 독립적 확장이 어려움
 - 트래픽 변화에 따른 자원 할당의 유연성 부족
 
-### 1.2.4 서비스 안정성 한계
+#### 1.2.4 서비스 안정성 한계
 
 - 컨테이너 장애 시 자동 복구 체계 부족
 - 단순 헬스체크만으로 상세 진단 어려움
 - 부분 장애 시 전체 VM에 영향 가능성
 
-## 1.3 Kubeadm 도입 필요성 및 기대 효과
+### 1.3 Kubeadm 도입 필요성 및 기대 효과
 
-### 1.3.1 확장성 향상
+#### 1.3.1 확장성 향상
 
 - Pod 단위 스케일링으로 자원 효율성 증가
 - 서비스별 독립 확장 가능
 - 리소스 요청/제한 설정으로 세밀한 자원 제어 가능
 
-### 1.3.2  고가용성 및 안정성 강화
+#### 1.3.2  고가용성 및 안정성 강화
 
 - 장애 발생 시 자동 복구 지원
 - Rolling Update 통한 무중단 배포
 - liveness/readiness probe로 정교한 상태 진단 가능
 
-### **1.3.5 개발/운영 생산성 향상**
+#### 1.3.5 개발/운영 생산성 향상
 
 - 장애 발생 시 이벤트, 로그, 상태 추적이 용이하여 빠른 원인 분석 가능
 - kubeadm 기반 운영 경험은 GKE, EKS 등에도 그대로 적용 가능
 - 테스트 시 네임스페이스 분리와 자원 격리를 통해 안전한 병렬 테스트 가능
 
-### 1.3.4 기존 배포 전략(Blue-Green)에서 Rolling Update로의 전환 필요성
+#### 1.3.4 기존 배포 전략(Blue-Green)에서 Rolling Update로의 전환 필요성
 
 - Docker 환경에서는 Rolling Update를 구현하기 위해 인스턴스의 중지, 재시작, 트래픽 전환 등을 **직접 스크립트로 제어해야 하며**, 이 과정에서 구현 복잡도가 높아지고 **인적 실수의 가능성**이 커짐
 - 반면, Kubernetes는 **Rolling Update 기능을 기본으로 내장**하고 있어, 배포 시 자동으로 **트래픽 분산**, **헬스체크 기반 전환**, **오류 발생 시 자동 롤백** 등이 가능함
@@ -71,9 +71,9 @@
     유지보수 및 확장 측면에서도 유리함
     
 
-# 2. 제약 사항 및 대응 방안
+## 2. 제약 사항 및 대응 방안
 
-## **2.1 스토리지 볼륨 제한**
+### 2.1 스토리지 볼륨 제한
 
 - EKS와 달리 EBS CSI 드라이버를 수동으로 설치/구성 필요
 - PersistentVolume 동적 프로비저닝을 위한 StorageClass 직접 설정
@@ -82,7 +82,7 @@
 - EBS는 단일 노드에서만 접근이 가능
     - nodeSelector를 통해서 DB 파드는 특정 노드에서만 운용되게 설정
 
-## **2.2  구축  및 운영 복잡도**
+### 2.2  구축  및 운영 복잡도
 
 - 각종 부가 서비스 , kubeadm 구축등을 직접 설치/운영 필요
     - Ingress-NGINX, EBS CSI, Calico 등을 Helm Chart로 관리
@@ -90,14 +90,14 @@
     - kubeadm token create --print-join-command 명령을 스크립트화
     - EC2 UserData를 활용해 부팅 시 자동으로 join 실행되도록 설정
 
-## **2.3 노드 자동 조정 없음**
+### 2.3 노드 자동 조정 없음
 
 - 노드 그룹 수동 관리
 - Cluster Autoscaler 수동 설정 필요
 - 부하 대응 어려움 (트래픽 급증 시 즉각적인 노드 확장 어려움)
     - 이후 EKS 전환 고려
 
-# 3. 결론 및 제안
+## 3. 결론 및 제안
 
 Kubeadm 기반 Kubernetes 오케스트레이션 도입은 서비스 확장성과 안정성 요구를 충족하는 현실적 대안입니다. 운영 자동화, 세밀한 리소스 제어, 무중단 배포, 가용성 향상이라는 이점은 단기적 부담을 상쇄할 수 있는 중장기적 가치로 작용합니다.
 
@@ -107,7 +107,11 @@ Kubeadm 기반 Kubernetes 오케스트레이션 도입은 서비스 확장성과
 
 # **오케스트레이션 설계 설명**
 
-## 1. 클러스터 토폴로지
+## 1. 아키텍처
+
+![k8s - 아키텍처](https://github.com/user-attachments/assets/28ae1051-8801-416f-bc5c-978dd9c535d6)
+
+## 2. 클러스터 토폴로지
 ## 기본 구성
 
 - **Master Node**: 1대 (4 vCPU, 8GB RAM)
@@ -154,11 +158,11 @@ Kafka Broker 1 | confluentinc/cp-kafka:7.5.0 | 9092~3 | KAFKA_BROKER_ID=1KAFKA_Z
 
 
 
-## 2. 클러스터 설정 명세
+## 3. 클러스터 설정 명세
 
-### 2.1 kubeadm 구축
+### 3.1 kubeadm 구축
 
-### 2.1.1 kubeadm 설치 및 설정
+#### 3.1.1 kubeadm 설치 및 설정
 
 ```bash
 #스왑 비활성화 (필수)
@@ -182,7 +186,7 @@ sudo apt-get install -y kubelet kubeadm kubectl
 sudo apt-mark hold kubelet kubeadm kubectl
 ```
 
-#### 2.1.2 마스터 노드 초기화
+#### 3.1.2 마스터 노드 초기화
 
 ```bash
 sudo kubeadm init \
@@ -197,7 +201,7 @@ sudo cp -i /etc/kubernetes/admin.conf $HOME/.kube/config
 sudo chown $(id -u):$(id -g) $HOME/.kube/config
 ```
 
-#### 2.1.3 워커 노드 조인
+#### 3.1.3 워커 노드 조인
 
 ```bash
 kubeadm join k8s-master.local:6443 \
@@ -205,7 +209,7 @@ kubeadm join k8s-master.local:6443 \
   --discovery-token-ca-cert-hash sha256:<generated-hash>
 ```
 
-### 2.2 네트워크 구성
+### 3.2 네트워크 구성
 
 - **CNI**: Calico (네트워크 정책, BGP 라우팅 지원)
 - **Service CIDR**: 10.96.0.0/12
@@ -213,13 +217,13 @@ kubeadm join k8s-master.local:6443 \
 - **LoadBalancer**:  클라우드 LB 연동
 - **Ingress : path 기반**
 
-#### 2.2.1 CNI 플러그인 설치(**Calico**)
+#### 3.2.1 CNI 플러그인 설치(**Calico**)
 
 ```bash
 kubectl apply -f https://raw.githubusercontent.com/projectcalico/calico/v3.25.0/manifests/calico.yaml
 ```
 
-#### 2.2.2 로드 밸런서
+#### 3.2.2 로드 밸런서
 
 ```bash
 [사용자 브라우저]
@@ -239,7 +243,7 @@ kubectl apply -f https://raw.githubusercontent.com/projectcalico/calico/v3.25.0/
 Pod A         Pod B          Pod C
 ```
 
-#### 2.2.3 Ingress
+#### 3.2.3 Ingress
 
 ```yaml
 [User (HTTPS)] ──▶ [ALB (443)] ──▶ [Ingress]
@@ -276,9 +280,9 @@ Pod A         Pod B          Pod C
                   number: 80
 ```
 
-### 2.3 배포 구성 (rolling update)
+### 3.3 배포 구성 (rolling update)
 
-#### 2.3.1 Deployment
+#### 3.3.1 Deployment
 
 ```yaml
 apiVersion: apps/v1
@@ -320,7 +324,7 @@ spec:
               memory: "1Gi"                     # 1GB 메모리
 ```
 
-#### 2.3.2 Service
+#### 3.3.2 Service
 
 ```yaml
 apiVersion: v1
@@ -336,7 +340,7 @@ spec:
   type: ClusterIP # ALB에서 target-type: ip 설정 시 이 타입 사용
 ```
 
-#### 2.3.3 HPA
+#### 3.3.3 HPA
 
 ```yaml
 apiVersion: autoscaling/v2          # HPA의 최신 API 버전 (v2: 복수 조건 지원 가능)
@@ -359,9 +363,9 @@ spec:
           averageUtilization: 60   # 평균 CPU 사용률이 60%를 넘으면 스케일 아웃
 ```
 
-### 2.4 운영
+### 3.4 운영
 
-#### 2.4.1 네임스페이스
+#### 3.4.1 네임스페이스
 
 - **운영 환경**과 **개발 환경, 서비스** 별로 분리
     - **{환경}-{서비스종류}**    ex) prod-frontend
@@ -380,7 +384,7 @@ metadata:
   name: dev-backend
 ```
 
-#### 2.4.2 배포 및 롤백 전략
+#### 3.4.2 배포 및 롤백 전략
 
 ```
 #배포
@@ -402,7 +406,7 @@ SyncPolicy.automated.selfHeal: true 에 의해 자동으로 이전 상태로 복
 Git 상의 마지막 정상 manifest 기준으로 자동 롤백 (수동 개입 없이 복원 완료)
 ```
 
-## 3. 마이그레이션 전략
+## 4. 마이그레이션 전략
 
 도커 배포에서 쿠버네티스 pod 배포로 전환하면서 기존의 아키텍처를 마이그레이션 하는 전략이 필요합니다.
 
@@ -425,7 +429,7 @@ Kubernetes 도입에 따른 리스크를 최소화하기 위해, 다음과 같�
     → 마이그레이션 완료 후 기존 VM 기반 구성 요소는 순차적으로 폐기하고, 클러스터 리소스를 재조정 및 최적화합니다.
     
 
-## 4. CI/CD 기반 배포 흐름
+## 5. CI/CD 기반 배포 흐름
 
 ```yaml
 [ Developer Pull Request ]
@@ -449,7 +453,7 @@ Pod 1개씩 교체 + HealthCheck 통과 시 지속
 배포 완료 or 롤백
 ```
 
-# Kubeadm 운영 시나리오
+## 6. Kubeadm 운영 시나리오
 **1. 초기 인프라 설정**
 
 ```
@@ -536,8 +540,4 @@ Pod 1개씩 교체 + HealthCheck 통과 시 지속
 6. ASG 스케일 인 요청 (6 → 3대)
 7. 비어있는 노드들 종료
 ```
-
-# 아키텍처 다이어그램
-
-![image](https://github.com/user-attachments/assets/a36f6299-e436-44ad-8dfa-31ee79f38caf)
 
