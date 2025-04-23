@@ -205,7 +205,8 @@ Docker 기반 배포는 더 이상 선택이 아닌, **서비스 신뢰성과 �
 
 **아키텍처 다이어그램**
 
-![image](https://github.com/user-attachments/assets/a51cc0ea-d25e-403c-a4a4-457bd59fb016)
+![image](https://github.com/user-attachments/assets/74bcaff5-9284-4d91-b19f-c997be71fc65)
+
 
 
 **CI/CD 다이어그램**
