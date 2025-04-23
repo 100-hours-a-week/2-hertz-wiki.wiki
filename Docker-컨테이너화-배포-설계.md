@@ -22,7 +22,7 @@
     
 - **확장 시 어려움**
     
-    새로운 인스턴스 생성 시 동일한 환경을 수동으로 재구성해야 함
+    트래픽이 몰리는 상황에서 새로운 인스턴스 생성 시 동일한 환경을 수동으로 재구성해야 함
     
 - **버전 추적 어려움**
     
@@ -227,8 +227,7 @@ Docker 기반 배포는 더 이상 선택이 아닌, **서비스 신뢰성과 �
 
 **아키텍처 다이어그램**
 
-![image](https://github.com/user-attachments/assets/9a0afeb6-ce5a-4bbf-b647-5b43ca726dfb)
-
+![Docker - 아키텍처](https://github.com/user-attachments/assets/fa31b16a-1bda-4977-882c-d2f4a251c1ec)
 
 
 **CI/CD 다이어그램**
