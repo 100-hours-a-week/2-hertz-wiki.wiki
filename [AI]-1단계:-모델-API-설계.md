@@ -350,7 +350,7 @@ _참조 : [사용자 정보 관련 ENUM 데이터](https://github.com/100-hours-
 }
 ```
 * `category` : 매칭 유형 
-* `userA` & `userB` : 매칭된 두 사람(두 유저를 구분하기 위함. 특정 유저를 가리키는 키 아님)
+* `userA` & `userB` : 매칭된 두 사람(특정 유저를 가리키는 것이 아닌 단순 두 유저 구분)
 
 
 #### Response
