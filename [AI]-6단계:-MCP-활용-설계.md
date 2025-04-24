@@ -14,9 +14,9 @@
 
 ## 서비스 개요
 
-TUNING은 조직 내부 사용자 간의 자연스럽고 부담 없는 소통을 돕는 소셜 매칭 서비스이다.
+Tuning은 조직 내부 사용자 간의 자연스럽고 부담 없는 소통을 돕는 소셜 디스커버리 서비스이다.
 
-본 서비스는 AI 기반으로 다음과 같은 기능을 제공한다:
+Tuning는 다음과 같은 AI 기반 서비스를 제공한다:
 
 - 사용자 관심사 기반 임베딩 벡터화 및 유사도 검색을 통한 매칭
 - 부적절한 내용을 검열하는 대화 모니터링 기능
@@ -69,8 +69,9 @@ flowchart TD
 
 # MCP를 통해 연동한 외부 도구/서비스 목록과 각 연동 목적
 
-> 각 도구는 튜닝 리포트 생성 과정의 특정 측면을 담당하며, MCP 프로토콜을 통해 통합적으로 운영<br>
-> 특히 Sequential Thinking을 통해 체계적인 추론 과정을 수행하고, 다양한 외부 서비스(Google Search, YouTube, Spotify 등)의 최신 정보를 활용하여 풍부하고 시의적절한 튜닝 리포트를 생성
+> 각 도구는 튜닝 리포트 생성 과정을 담당, MCP 프로토콜을 통해 통합적 운영<br>
+> Sequential Thinking을 통해 체계적인 추론 과정을 수행<br>
+> 다양한 외부 서비스(Google Search, YouTube, Spotify 등)의 최신 정보를 활용하여 튜닝 리포트를 생성
 
 도구/서비스 | 연동 목적 | 상세 기능
 -- | -- | --
@@ -86,197 +87,32 @@ Spotify MCP Server | 음악 취향 분석 및 최신 트렌드 통합 | • 사�
 
 # MCP 프로토콜 상 메시지 포맷
 
-### 1. Sequential Thinking 도구 요청/응답
-
-**요청:**
-
+### 요청
+> 예시 : Tavily Search
 ```json
 {
-  "request_id": "seq-456",
-  "tool": "sequential_thinking",
-  "action": "analyze",
-  "parameters": {
-    "user_a_profile": {
-      "MBTI": "ISTJ",
-      "interests": ["DRAWING", "MUSIC", "GAMING"],
-      "personality": ["INTROVERTED", "LOGICAL"]
-    },
-    "user_b_profile": {
-      "MBTI": "ENFP",
-      "interests": ["MUSIC", "OUTDOOR", "PHOTOGRAPHY"],
-      "personality": ["EXTROVERTED", "CREATIVE"]
-    },
-    "analysis_steps": ["common_interests", "personality_compatibility", "conversation_topics", "activity_suggestions"]
+  "jsonrpc": "2.0",
+  "method": "tavily-search",
+  "params": {
+    "keyWord": "대한민국 서울 오늘 날씨",
   },
-  "context": {
-    "category": "FRIEND",
-    "generation_goal": "engaging_tuning_report"
-  }
+  "id": "req-1234"
 }
-
 ```
 
-**응답:**
-
+### 응답
 ```json
 {
-  "request_id": "seq-456",
-  "status": "success",
-  "result": {
-    "data": {
-      "reasoning_steps": [
-        {
-          "step": "common_interests",
-          "analysis": "두 사용자는 'MUSIC'이라는 공통 관심사를 가지고 있습니다. ISTJ 사용자는 논리적이고 체계적인 음악 감상을, ENFP 사용자는 감성적이고 다양한 장르 탐색을 선호할 가능성이 높습니다."
-        },
-        {
-          "step": "personality_compatibility",
-          "analysis": "ISTJ와 ENFP는 상반된 성격 유형이지만, 이론적으로 서로 보완적인 관계를 형성할 수 있습니다. 내향적/외향적, 논리적/감성적 특성이 서로 균형을 이룰 수 있습니다."
-        },
-        {
-          "step": "conversation_topics",
-          "analysis": "음악을 중심으로 한 대화가 자연스러울 것입니다. ISTJ의 게임 관심사와 ENFP의 야외 활동 관심사가 서로에게 새로운 경험을 소개하는 기회가 될 수 있습니다."
-        },
-        {
-          "step": "activity_suggestions",
-          "analysis": "라이브 음악 공연 관람, 음악을 감상하며 진행하는 그림 활동, 야외 사진 촬영 등이 두 사용자가 함께 즐길 수 있는 활동입니다."
-        }
-      ],
-      "conclusion": "상반된 성격 특성을 가졌지만 음악이라는 강한 공통 관심사를 중심으로 흥미로운 대화와 활동을 공유할 수 있는 잠재력이 있는 매칭입니다."
-    },
-    "metadata": {
-      "reasoning_depth": "medium",
-      "confidence": "high",
-      "processing_time": "1.8s"
-    }
-  }
+  "jsonrpc": "2.0",
+  "result": "Title: 오늘의 날씨 - 오전 (2025년 04월 23일) - 국민일보 URL: https://www.kmib.co.kr/article/view.asp?arcid=0028001280 Content: 4월 23일 수요일, 아침 날씨입니다.아침 최저기온은 서울 13.0도, 인천 11.0도, 수원 12.0도, 춘천 10.0도, 강릉 10.0도, 청주 14.0도, 대전 15.0도,...",
+  "id": "req-1234"
 }
-
 ```
 
-### 2. Google Search MCP Server 요청/응답
-
-**요청:**
-
-```json
-{
-  "request_id": "search-123",
-  "tool": "google_search",
-  "action": "search",
-  "parameters": {
-    "query": "최신 음악 트렌드 K-pop 인디 밴드 2025",
-    "num_results": 3,
-    "search_type": "news"
-  },
-  "context": {
-    "related_interests": ["MUSIC", "K-POP", "INDIE"],
-    "purpose": "tuning_report_enrichment"
-  }
-}
-
-```
-
-**응답:**
-
-```json
-{
-  "request_id": "search-123",
-  "status": "success",
-  "result": {
-    "data": {
-      "search_results": [
-        {
-          "title": "2025년 K-인디 신에서 주목해야 할 5개 밴드",
-          "snippet": "올해 음악 시장에서 가장 혁신적인 사운드를 선보이는 신예 인디 밴드들...",
-          "source": "음악저널",
-          "published_date": "2025-04-02"
-        },
-        {
-          "title": "서울 언더그라운드 음악 페스티벌, 다음 달 개최 예정",
-          "snippet": "5월 둘째 주말, 홍대 지역에서 30개 이상의 인디 밴드가 참여하는 대규모 페스티벌이...",
-          "source": "문화뉴스",
-          "published_date": "2025-04-15"
-        },
-        {
-          "title": "스트리밍 시대의 K-인디: 디지털 플랫폼에서 글로벌 팬덤 확장",
-          "snippet": "국내 인디 밴드들이 스포티파이, 유튜브 뮤직을 통해 해외 팬층 확보에 성공...",
-          "source": "테크투데이",
-          "published_date": "2025-03-28"
-        }
-      ],
-      "search_stats": {
-        "total_results": 157000,
-        "search_time": "0.42s"
-      }
-    },
-    "metadata": {
-      "query_expansion": true,
-      "content_freshness": "very_recent"
-    }
-  }
-}
-
-```
-
-### 3. YouTube MCP Server 요청/응답
-
-**요청:**
-
-```json
-{
-  "request_id": "yt-789",
-  "tool": "youtube",
-  "action": "get_trending",
-  "parameters": {
-    "category": "music",
-    "region": "KR",
-    "limit": 2,
-    "keywords": ["indie", "live performance"]
-  },
-  "context": {
-    "user_interests": ["MUSIC", "INDIE"],
-    "purpose": "content_recommendation"
-  }
-}
-
-```
-
-```json
-{
-  "request_id": "yt-789",
-  "status": "success",
-  "result": {
-    "data": {
-      "trending_videos": [
-        {
-          "title": "혁오(HYUKOH) - Full Live Session at Seoul Forest",
-          "channel": "한국인디음악채널",
-          "views": 1250000,
-          "published_date": "2025-04-01",
-          "trending_rank": 3,
-          "description": "봄맞이 특별 공연으로 서울숲에서 진행된 혁오의 어쿠스틱 라이브 세션"
-        },
-        {
-          "title": "새소년 - '여름깃' 라이브 클립",
-          "channel": "인디스테이션",
-          "views": 890000,
-          "published_date": "2025-04-10",
-          "trending_rank": 12,
-          "description": "새앨범 발매 기념 특별 라이브 영상, 봄과 여름 사이의 감성을 담은 퍼포먼스"
-        }
-      ],
-      "trending_topics": ["어쿠스틱 라이브", "봄 콘서트", "인디 페스티벌"]
-    },
-    "metadata": {
-      "data_timestamp": "2025-04-23T08:30:00Z",
-      "category_popularity": "rising"
-    }
-  }
-}
-
-```
 
 <br>
+
+
 
 # 기대효과와 적용상의 어려움 및 극복 방안
 
@@ -304,21 +140,21 @@ Spotify MCP Server | 음악 취향 분석 및 최신 트렌드 통합 | • 사�
 
 ### 1. 초기 개발 비용
 
-**어려움**: MCP 도입을 위한 초기 설계 및 구현에 상당한 리소스 필요
+- **어려움**: MCP 도입을 위한 초기 설계 및 구현에 상당한 리소스 필요
 
-**극복 방안**: 핵심 기능부터 시작하여 점진적으로 확장 및 도입
+- **극복 방안**: 핵심 기능부터 시작하여 점진적으로 확장 및 도입
 
 ### 2. 성능 오버헤드
 
-**어려움**: 추가적인 통신 및 처리 레이어로 인한 성능 저하 가능성
+- **어려움**: 추가적인 통신 및 처리 레이어로 인한 성능 저하 가능성
 
-**극복 방안**: 병렬 처리 가능한 작업의 비동기 실행으로 전체 지연 시간 감소
+- **극복 방안**: 병렬 처리 가능한 작업의 비동기 실행으로 전체 지연 시간 감소
 
 ### 3. 외부 도구 의존성 관리
 
-**어려움**: 다양한 외부 도구와 API에 대한 의존성 관리 복잡성
+- **어려움**: 다양한 외부 도구와 API에 대한 의존성 관리 복잡성
 
-**극복 방안**: 특정 도구 실패 시 대체 전략 구현
+- **극복 방안**: 특정 도구 실패 시 대체 전략 구현
 
 
 <br>
@@ -344,9 +180,7 @@ Spotify MCP Server | 음악 취향 분석 및 최신 트렌드 통합 | • 사�
 
 # 결론 및 정리
 
-TUNING 서비스의 튜닝 리포트 생성 부분에 MCP를 도입함으로써, 현재의 문제점을 해결하고 더 높은 품질의 콘텐츠를 더 효율적으로 생성할 수 있는 기반을 마련할 수 있습니다. 초기 도입 비용과 학습 곡선이라는 도전 과제가 있지만, 장기적인 관점에서 MCP는 콘텐츠 품질 향상, 개발 효율성 증가, 모델 유연성 확보, 프로세스 개선 등 다양한 측면에서 큰 이점을 제공할 것으로 예상됩니다.
+Tuning 서비스의 튜닝 리포트 생성 부분에 MCP를 도입함으로써, 현재의 문제점을 해결하고 더 높은 품질의 콘텐츠를 더 효율적으로 생성할 수 있는 기반을 마련할 수 있다. 초기 도입 비용과 오버헤드, 의존성 등의 도전 과제가 있지만, 장기적인 관점에서 MCP는 콘텐츠 품질 향상, 콘텐츠 유연성 확보, 개인화 서비스 등 다양한 측면에서 큰 이점을 제공할 것으로 예상된다. 단계적 접근 방식, 비동기 처리, 대체 전략 수립 등을 통해 리스크를 최소화하면서 MCP의 이점을 최대한 활용할 수 있다.
 
-특히, 콘텐츠 다양화, 카테고리 확장, 개인화 등 서비스의 장기적 발전 방향을 고려할 때, MCP 도입은 전략적으로 올바른 선택이라고 판단됩니다. 단계적 접근 방식을 통해 도입 위험을 최소화하면서 MCP의 이점을 최대한 활용하는 전략을 추진하는 것이 권장됩니다.
-
-따라서, TUNING 서비스의 **튜닝 리포트 생성 부분에 대한 MCP 도입**을 추진하고, 이를 통해 사용자에게 더 가치 있고 개인화된 콘텐츠 경험을 제공할 것을 제안합니다.
+따라서, Tuning 서비스의 **튜닝 리포트 생성 부분에 대한 MCP 도입**을 추진하고, 이를 통해 사용자에게 더 가치 있고 현실적인 콘텐츠 경험을 제공할 것이다.
 
