@@ -10,7 +10,13 @@
 
 # 전체 서비스 아키텍처
 
-TODO: 추가 예정
+![hertz-아키텍쳐 다이어그램1](https://github.com/user-attachments/assets/a20e325b-2a2e-43f8-a1a3-d920c0d867b1)
+- 각 서비스 특성에 맞는 GCP 인스턴스 배치를 통한 리소스 효율적 구조
+- BE-AI 서버 간 REST API + 비동기 큐 통신
+- Docker를 통한 서비스 격리 및 배포 용이성
+- Queue Message와 Worker를 통한 부하 분산(TODO:검토중)
+- MCP를 통한 LLM의 외부 자원 획득
+
 
 <br>
 
