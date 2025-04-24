@@ -38,8 +38,8 @@
 
 ## 모니터링 대상 지표 목록 및 수집/시각화 방법
 <p align="left">
-<img width="400" alt="grafana prometheus"src="https://github.com/user-attachments/assets/c831e363-e38b-46fb-baaf-a4bf88a5e3e4" />
 <img width="300" alt="gcp" src="https://github.com/user-attachments/assets/f71fc9ef-b8ab-410a-8189-053d92aa43a8" />
+<img width="400" alt="grafana prometheus"src="https://github.com/user-attachments/assets/c831e363-e38b-46fb-baaf-a4bf88a5e3e4" />
 </p>
 
 
