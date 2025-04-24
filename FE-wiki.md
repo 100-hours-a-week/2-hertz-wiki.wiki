@@ -33,6 +33,8 @@
 
 <br />
 
+[Auth / Users 도메인](https://dani1552.notion.site/Auth-Users-1ddc128650698090ba4af04b422e0a85)
+
 ## 컨벤션 룰
 ### 코드 컨벤션 (Prettier & ESLint)
 **네이밍 규칙**
