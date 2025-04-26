@@ -33,6 +33,7 @@
 
 <br />
 
+[프로젝트 도메인 테크스펙](https://dani1552.notion.site/FE-3-1ddc1286506980ad86eac25055ff0dcf)<br />
 [Auth / Users 도메인](https://dani1552.notion.site/Auth-Users-1ddc128650698090ba4af04b422e0a85)
 
 ## 컨벤션 룰
