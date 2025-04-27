@@ -42,7 +42,7 @@ TUNING은 단순한 사용자 소개를 넘어 지속 가능한 관계 형성과
 
 | 이름 | 역할 | 주요 업무 |
 |------------------|------|------------|
-| **김다은 (daisy.kim)** | 프론트엔드 | 대표자 |
+| **김다은 (daisy.kim) 👑** | 프론트엔드, 디자이너 | UI 개발 및 API 연동, 모바일 웹 성능 최적화 |
 | **이채원 (daisy.lee)** | 백엔드 | - |
 | **이윤빈 (alex.lee)** | 백엔드 | - |
 | **이영학 (zero.lee)** | 클라우드 | - |
@@ -56,7 +56,7 @@ TUNING은 단순한 사용자 소개를 넘어 지속 가능한 관계 형성과
 
 | 분류 | 기술 |
 |------|------|
-| Frontend | Ex) React, TypeScript |
+| Frontend | Next.js, TypeScript, TailwindCSS, Zustand, Tanstack Query, Axios, Shadcn/ui, Turbopack, Webpack, Next.js App Router |
 | Backend | Spring Boot(Java), Socket.io |
 | AI/ML | Ex) Python, Pandas, scikit-learn |
 | Database | VectorDB, MySQL, Redis |
