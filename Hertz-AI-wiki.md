@@ -26,10 +26,10 @@
 
 ### [1단계: 모델 API 설계](https://github.com/100-hours-a-week/2-hertz-wiki/wiki/%5BAI%5D-1%EB%8B%A8%EA%B3%84:-%EB%AA%A8%EB%8D%B8-API-%EC%84%A4%EA%B3%84)
 
-- 1. API 엔드포인트 목록 및 기능
-- 2. API 입/출력 명세
-- 3. API 역할 및 연동 관계
-- 4. API 호출 및 응답 예시
+- API 엔드포인트 목록 및 기능
+- API 입/출력 명세
+- API 역할 및 연동 관계
+- API 호출 및 응답 예시
 
 ### [2단계: 모델 추론 성능 최적화](https://github.com/100-hours-a-week/2-hertz-wiki/wiki/%5BAI%5D-2%EB%8B%A8%EA%B3%84:-%EB%AA%A8%EB%8D%B8-%EC%B6%94%EB%A1%A0-%EC%84%B1%EB%8A%A5-%EC%B5%9C%EC%A0%81%ED%99%94)
 
