@@ -1,9 +1,21 @@
-## 🛜 튜닝(Tuning) Frontend Wiki
+## 🛜 튜닝 프론트엔드 위키
 
 
 
-**[프론트엔드 레포지토리](https://github.com/100-hours-a-week/2-hertz-fe)** <br>
-**[Team hertz 레포지토리](https://github.com/100-hours-a-week/2-hertz-wiki)**
+**[👩🏻‍💻 프론트엔드 레포지토리](https://github.com/100-hours-a-week/2-hertz-fe)** <br>
+**[👥 팀 레포지토리](https://github.com/100-hours-a-week/2-hertz-wiki)**
+
+---
+
+### 1) 프론트엔드 설계 과정
+
+[**💌 기술 스택 선정**](https://github.com/100-hours-a-week/2-hertz-wiki/wiki/%5BFE%5D-%EA%B8%B0%EC%88%A0%EC%8A%A4%ED%83%9D-%EC%84%A0%EC%A0%95)
+<br>
+
+[**📊 유저 플로우 차트 작성**](https://github.com/100-hours-a-week/2-hertz-wiki/wiki/%5BFE%5D-%EC%9C%A0%EC%A0%80-%ED%94%8C%EB%A1%9C%EC%9A%B0-%EC%B0%A8%ED%8A%B8-%EC%9E%91%EC%84%B1)
+<br />
+
+[**💾 프로젝트 도메인 테크스펙**](https://github.com/100-hours-a-week/2-hertz-wiki/wiki/%5BFE%5D-%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EB%8F%84%EB%A9%94%EC%9D%B8-%ED%85%8C%ED%81%AC%EC%8A%A4%ED%8E%99-%EC%9E%91%EC%84%B1)
 
 ---
 
@@ -26,15 +38,6 @@
 
 <br />
 
-[**💌 기술 스택 선정**](https://github.com/100-hours-a-week/2-hertz-wiki/wiki/%5BFE%5D-%EA%B8%B0%EC%88%A0%EC%8A%A4%ED%83%9D-%EC%84%A0%EC%A0%95)
-<br>
-
-[**📊 유저 플로우 차트 작성**](https://github.com/100-hours-a-week/2-hertz-wiki/wiki/%5BFE%5D-%EC%9C%A0%EC%A0%80-%ED%94%8C%EB%A1%9C%EC%9A%B0-%EC%B0%A8%ED%8A%B8-%EC%9E%91%EC%84%B1)
-
-<br />
-
-[프로젝트 도메인 테크스펙](https://dani1552.notion.site/FE-3-1ddc1286506980ad86eac25055ff0dcf)<br />
-[Auth / Users 도메인](https://dani1552.notion.site/Auth-Users-1ddc128650698090ba4af04b422e0a85)
 
 ## 컨벤션 룰
 ### 코드 컨벤션 (Prettier & ESLint)
