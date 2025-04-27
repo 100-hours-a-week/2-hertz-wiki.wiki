@@ -1,0 +1,1 @@
+[칸반보드 보러가기](https://github.com/orgs/100-hours-a-week/projects/166?pane=issue&itemId=107543839&issue=100-hours-a-week%7C2-hertz-wiki%7C74)
