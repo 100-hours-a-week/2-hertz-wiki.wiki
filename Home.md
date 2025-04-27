@@ -47,8 +47,8 @@ TUNING은 단순한 사용자 소개를 넘어 지속 가능한 관계 형성과
 | **이윤빈 (alex.lee)** | 백엔드 | - |
 | **이영학 (zero.lee)** | 클라우드 | - |
 | **김동규 (toby.kim)** | 클라우드 | - |
-| **김진경 (khloé.kim)** | 인공지능 | - |
-| **김용현 (noah.kim)** | 인공지능 | - |
+| **김진경 (khloé.kim)** | 인공지능 | 모델 튜닝 및 최적화, 프롬프트 엔지니어링, API 서버 개발 |
+| **김용현 (noah.kim)** | 인공지능 | 모델 튜닝 및 최적화, 프롬프트 엔지니어링, API 서버 개발 |
 
 <br>
 
@@ -57,7 +57,7 @@ TUNING은 단순한 사용자 소개를 넘어 지속 가능한 관계 형성과
 | 분류 | 기술 |
 |------|------|
 | Frontend | Next.js, TypeScript, TailwindCSS, Zustand, Tanstack Query, Axios, Shadcn/ui, Turbopack, Webpack, Next.js App Router |
-| Backend | Spring Boot(Java), Socket.io |
+| Backend | Spring Boot(Java), Socket.io, Fast API |
 | AI/ML | Ex) Python, Pandas, scikit-learn |
 | Database | VectorDB, MySQL, Redis |
 | DevOps | Ex) GitHub Actions, Docker, Nginx, AWS |
@@ -89,3 +89,5 @@ TUNING은 단순한 사용자 소개를 넘어 지속 가능한 관계 형성과
 ## 하위 위키 보기
 - [Frontend Wiki 바로가기](#)
 - [Backend Wiki 바로가기](#)
+- [AI Wiki 바로가기](#)
+- [Cloud Wiki 바로가기](#)
