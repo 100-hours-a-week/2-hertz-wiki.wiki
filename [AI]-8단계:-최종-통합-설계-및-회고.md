@@ -12,7 +12,7 @@
 
 ## 서비스 아키텍처 다이어그램
 
-![hertz-아키텍쳐 다이어그램1](https://github.com/user-attachments/assets/a20e325b-2a2e-43f8-a1a3-d920c0d867b1)
+![hertz-아키텍쳐 다이어그램](https://github.com/user-attachments/assets/8b4d7b0e-7f91-4ab7-a65f-7b1615d11686)
 
 ## 구성요소별 설명
 > 구성요소간 상호연동 및 도입이유와 효과
