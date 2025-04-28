@@ -17,7 +17,7 @@
 기능 | AI 모델 | 역할
 -- | -- | --
 유저 추천 | jhgan/ko-sbert-nli | 유저 성향을 문장 임베딩 후 유사도 기반 추천 수행
-콘텐츠 생성 | Qwen/Qwen2.5-7B-Instruct-1M | 매칭 결과를 뉴스 콘텐츠로 변환 (LangChain 기반 LLM 사용)
+콘텐츠 생성 | Qwen/Qwen2.5-7B-Instruct-1M | 매칭 결과를 뉴스 콘텐츠로 변환 (LLM 활용)
 모더레이션 | beomi/KcELECTRA-small-v2022 | 실시간 채팅 유해 표현 필터링 및 분류 처리
 
 <p>각 모델은 서비스 기능별로 분리되어 배포되며, FastAPI를 기반으로 클라우드 환경에서 효율적으로 운영됩니다.</p>
