@@ -567,3 +567,56 @@ volumeClaimTemplates:
 
 </div>
 </details>
+<br>
+
+
+---
+
+# 📄 AWS 최종 비용 산정 (Kubernetes 기반)
+
+## 1. 비용 산정 기준
+- **일일 활성 사용자 (DAU)**: 약 **150명**
+- **프론트엔드(Next.js) 평균 트래픽**: **500MB~1GB/일**
+- **웹소켓(Socket.IO) 활성 연결 수**: 평균 **100명 동시 접속**
+- **API 호출량**: 약 **10,000~20,000회/일**
+- **Kafka 트래픽**: 소형 메시지 기준, **10GB/월 미만**
+- **DB 트래픽(MySQL/Redis)**: 소형 트래픽, 캐시 중심 구조
+- **GCS 파일 다운로드 트래픽**: 월 **5GB 이내** 예상
+
+
+## 2. 세부 예상 비용
+
+| 그룹             | 리전                | 서비스                          | 설명                       | 구성 요약                                              | 월별 비용 (USD) |
+| :--------------- | :------------------ | :---------------------------- | :----------------------- | :--------------------------------------------------- | :------------ |
+| EBS-DB           | 버지니아(us-east-1)  | Amazon Elastic Block Store (EBS) | DB용 EBS 볼륨                | 100GB gp3, IOPS 3000, Throughput 125MBps, 일일 스냅샷 | 15.25         |
+| ECR-docker       | 버지니아(us-east-1)  | Amazon Elastic Container Registry | Docker 이미지 저장소         | 저장 5GB, Pull 5GB/월                                   | 0.95          |
+| ALB-public       | 버지니아(us-east-1)  | Application Load Balancer        | 프론트엔드 트래픽 수용        | ALB 수 (1)                                            | 19.35         |
+| EC2-worker-node  | 버지니아(us-east-1)  | Amazon EC2                      | K8s 워커 노드 운영 서버         | t3.xlarge (4vCPU/16GB) 3대, 100% 가동                   | 364.416       |
+| WAF              | 버지니아(us-east-1)  | AWS Web Application Firewall    | 웹 공격 방어                  | 웹 ACL 1개, 규칙 5개, 그룹 1개                           | 16.6          |
+| NAT GW           | 버지니아(us-east-1)  | NAT Gateway                     | 워커노드 외부 통신 경로         | NAT Gateway 수 (1)                                    | 32.87         |
+| EKS              | 버지니아(us-east-1)  | Amazon EKS                      | Kubernetes 관리형 컨트롤 플레인  | EKS 클러스터 1개 + Managed Node Group 1개               | 73            |
+
+
+## 3. 리소스 설명
+
+- **EBS-DB**: MySQL, Redis 데이터 저장용 고성능 EBS 볼륨
+- **ECR-docker**: Docker 이미지 저장 및 Pull 용량
+- **ALB-public**: Next.js 프론트엔드용 외부 ALB
+- **EC2-worker-node**: K8s 워커 노드 (t3.xlarge 3대)
+- **WAF**: ALB 앞단에 배치된 웹 공격 방어
+- **NAT GW**: Private Subnet 워커노드의 Outbound 트래픽 처리
+- **EKS**: Kubernetes 컨트롤 플레인 + 관리형 노드 그룹
+
+
+## 4. 총 월 예상 비용
+
+> **총 월 예상 비용: 약 522.386 USD**
+
+(※ EBS 스냅샷, EKS 클러스터 사용료, EC2 3대 온디맨드 기준 모두 포함)
+
+[👉 AWS Pricing Calculator 링크 보기](https://calculator.aws/#/estimate?id=a05b2b43b0a469de2f44900361762f2cfad9dbba)
+
+✅ **참고**
+- 위 가격은 "최소 구성" 기준입니다.
+- 만약 Worker Node에 추가 Pod 배포가 많아져서 리소스가 초과될 경우,  
+  Node 수를 추가해야 하므로 비용이 더 증가할 수 있습니다.
