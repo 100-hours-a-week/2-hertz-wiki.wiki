@@ -9,18 +9,17 @@
 <br><br>
 
 
-
 ## API 엔드포인트 목록 및 기능
 
 엔드포인트 목록 | Method |기능 설명
 -- | -- | --
 /api/v1/users | POST | 회원가입시 벡터 DB 추가
-/api/v1/users | PUT | 회원정보수정시 벡터 DB 수정
-/api/v1/users/{userId} | DELETE | 회원탈퇴시 벡터 DB 삭제
 /api/v1/tuning?userId={userId} | GET | 튜닝 추천
 /api/v2/tuning?userId={userId}&category={category} | GET | 카테고리별 튜닝 추천
 /api/v2/report | POST | 매칭된 두 사용자의 정보를 기반으로 튜닝 리포트를 생성
 /api/v3/cleanbot | POST | 대화 내용 입력시 부적절한 내용 감지
+/api/v3/users | PUT | 회원정보수정시 벡터 DB 수정
+/api/v3/users/{userId} | DELETE | 회원탈퇴시 벡터 DB 삭제
 
 <br>
 
@@ -151,8 +150,8 @@ class ErrorResponse(BaseModel):
 ## API 역할 및 연동 관계
 
 > API 역할 및 연동 관계 다이어그램
-<img width="753" alt="스크린샷 2025-04-22 20 23 39" src="https://github.com/user-attachments/assets/bbdd8b54-bee8-4562-9b48-8c5de0a669bf" />
 
+<img width="635" alt="스크린샷 2025-04-28 22 31 09" src="https://github.com/user-attachments/assets/f32ec8e8-39d6-4658-8eb5-b7cedf235838" />
 
 
 ### 1. Embedding API (`/api/v1/users`)
