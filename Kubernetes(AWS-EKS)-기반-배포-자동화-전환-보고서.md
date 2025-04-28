@@ -43,7 +43,7 @@
     - Pod 단위 스케일 아웃/인으로 과잉 리소스 최소화
     - 트래픽 패턴에 맞춘 비용 효율적 인프라 운영
 
-### **2.EKS 선택 이유**
+## **2.EKS 선택 이유**
 
 - 기존 **kubeadm** 환경에서 사용하던 **Helm**, **ArgoCD** 기반 CI/CD 체계와, **Prometheus**, **Grafana** 모니터링 인프라를 **EKS에서도 그대로 활용**할 수 있습니다.
     
@@ -101,6 +101,21 @@
 | Kafka (Zookeeper + Brokers) | prod-kafka | StatefulSet + PVC | 채팅 메세지 큐 처리 |
 | Monitoring (Prometheus, Grafana) | monitoring | Deployment | Metrics 수집, 대시보드 제공 |
 
+### 1.4 클러스터 특이사항
+
+|리소스 | 특이사항 | 이유|
+|-- | -- | --|
+|MySQL (DB) | Primary/Replica 구분 (Label 기반)StatefulSet + PersistentVolumeClaim(PVC) 구성 | - 읽기/쓰기를 분리하여 부하 분산 및 장애 복구 용이- 데이터 상태| |유지 및 장애 시 안정적인 복구를 위한 스테이트풀 운영|
+|Kafka (Broker) | 서로 다른 노드로 분산 (Pod Anti-Affinity) | 브로커 모두 한 노드에 몰리면 장애 시 전체 파티션 영향|
+|WebSocket 서버 | (선택사항) Sticky Session 고려 시 Node Affinity 적용 | 특정 사용자가 항상 같은 서버로 연결되길 원할 경우|
+|Prometheus / Grafana | 특별한 스케줄링 제약 없음Resource Requests/Limit 명확히 설정 | 모니터링 시스템 과부하 예방|
+|ArgoCD / Ingress Controller | 특별한 제약 없이 일반 워커 노드 배포 가능 | 가벼운 컴포넌트, 일반 워크로드로 분류 가능|
+
+
+
+
+
+<br>
 
 <details>
 <summary> 매니페스트 </summary>
