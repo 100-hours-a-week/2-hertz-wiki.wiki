@@ -227,8 +227,7 @@ Docker 기반 배포는 더 이상 선택이 아닌, **서비스 신뢰성과 �
 
 **아키텍처 다이어그램**
 
-![Docker - 아키텍처](https://github.com/user-attachments/assets/fa31b16a-1bda-4977-882c-d2f4a251c1ec)
-
+![Docker - 아키텍처](https://github.com/user-attachments/assets/5647b06f-aeb3-4f7d-9e37-619a5ea843c4)
 
 **CI/CD 다이어그램**
 
