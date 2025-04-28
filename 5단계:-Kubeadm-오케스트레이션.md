@@ -189,60 +189,63 @@ metadata:
   name: dev-backend
 ```
 
-### 3.2 마이그레이션 전략
+## 3.2 마이그레이션 전략
 
-도커 배포에서 쿠버네티스 pod 배포로 전환하면서 기존의 아키텍처를 마이그레이션 하는 전략이 필요합니다.
+Kubernetes 전환에 따른 리스크를 최소화하기 위해, **점진적이고 단계적인 마이그레이션 전략**을 적용합니다.
 
-Kubernetes 도입에 따른 리스크를 최소화하기 위해, 다음과 같이 **점진적인 전환 전략**을 적용합니다.
+마이그레이션 단계
 
-1. **kubeadm 기반 클러스터 설치**
-    
-    → 마스터/워커 노드 구성, 네트워크/CNI, StorageClass, Ingress 등 기본 인프라 환경을 구축합니다.
-    
-2. **비핵심 서비스부터 마이그레이션**
-    
-    → ArgoCD, Ingress Controller 등 운영성 컴포넌트를 먼저 이관하여, 클러스터 운영 검증을 선행합니다.
-    
-3. **핵심 서비스(데이터베이스→ 백엔드→ 프론트→ 웹소켓) 단계적 이전**
-    
-    → 서비스별로 Helm Chart로 템플릿화하고 Rolling Update 방식으로 순차 배포하며 안정성 확보 후 완전 전환합니다.
-    
+1. **기본 인프라 구축**
+    - kubeadm 기반 클러스터 설치
+    - 마스터/워커 노드 구성, CNI(Network), StorageClass, Ingress 등 기본 환경 설정
+2. **비핵심 서비스 이관**
+    - ArgoCD, Ingress Controller 등 운영성 컴포넌트를 먼저 이전
+    - 클러스터 안정성과 운영 체계를 선검증
+3. **핵심 서비스 단계적 이전**
+    - 데이터베이스 → 백엔드 → 프론트엔드 → 웹소켓 순으로 이관
+    - 각 서비스는 Helm Chart로 템플릿화하여 Rolling Update 방식으로 안정 배포
 4. **기존 환경 폐기 및 최적화**
-    
-    → 마이그레이션 완료 후 기존 VM 기반 구성 요소는 순차적으로 폐기하고, 클러스터 리소스를 재조정 및 최적화합니다.
-    
+    - 마이그레이션 완료 후 기존 VM 기반 인프라 순차 폐기
+    - 클러스터 리소스 구조 최적화 및 비용 절감
 
-## 3.3 CI/CD 기반 배포 흐름
+## 3.3 CI/CD 배포
+
+### 3.3.1. 배포 전략 – Rolling Update 기반 배포 :
+
+**Rolling Update**방식을 사용해 기존 버전 Pod를 하나씩 교체하면서 새 버전을 배포합니다.
 
 ```yaml
-[ Developer Pull Request ]
-        ↓
-[ GitHub Actions CI ]
-        ↓
-Docker Image Build
-        ↓
-Tag (e.g. main-a1b2c3)
-        ↓
-Push to Amazon ECR
-        ↓
-Deploy Trigger (GitHub Actions or ArgoCD)
-        ↓
-kubectl set image ... (Rolling Update)
-        ↓
-Kubernetes Deployment
-        ↓
-Pod 1개씩 교체 + HealthCheck 통과 시 지속
-        ↓
-배포 완료 or 롤백
+spec:
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 25%
+      maxUnavailable: 25%
+```
 
-#롤백
-배포된 리소스가 헬스체크 실패 또는 상태 비정상 (Unhealthy)
-  ↓
-ArgoCD가 Sync 상태 감지 → Git 상태와 클러스터 상태 불일치 판단
-  ↓
-SyncPolicy.automated.selfHeal: true 에 의해 자동으로 이전 상태로 복구
-  ↓
-Git 상의 마지막 정상 manifest 기준으로 자동 롤백 (수동 개입 없이 복원 완료)
+### 3.3.2 롤백 전략 – GitOps 기반 자동 복구 (ArgoCD)
+
+배포 중 새 버전 Pod가 **헬스체크 실패하거나**, **Deployment Progress Deadline**을 초과하면, ArgoCD가 클러스터 상태와 Git 상태를 비교하여 **자동 복구(Self-Heal)** 를 수행합니다. **수동 개입 없이** 마지막 정상 manifest 기준으로 복원됩니다.
+
+### 3.3.3 CI/CD 흐름
+
+```
+[Developer PR 생성]
+        ↓
+[GitHub Actions CI 실행]
+        ↓
+Docker Build → Tagging → Push to ECR
+        ↓
+(Optional) Helm Chart 버전 업데이트
+        ↓
+[ArgoCD Sync 트리거]
+        ↓
+Helm Install/Upgrade
+        ↓
+Rolling Update로 점진적 Pod 교체
+        ↓
+(1) HealthCheck 통과 → 배포 완료
+(2) HealthCheck 실패 → ArgoCD 자동 롤백 (Git 상태로 복구)
 ```
 
 <br>
@@ -251,51 +254,48 @@ Git 상의 마지막 정상 manifest 기준으로 자동 롤백 (수동 개입 �
 
 **1. 초기 인프라 설정**
 
-```
+```diff
 - Control Plane: 1대의 마스터 노드 (수동 관리)
-- Worker Nodes: ASG로 관리 (최소 3, 최대 10대)
+- Worker Nodes: 3대 (EC2 인스턴스 수동 관리)
 - ECR: 애플리케이션 이미지 저장소
-
 ```
 
 **2. 초기 배포 과정**
 
 ```bash
+# 워커 노드 수동 생성
+- EC2 콘솔 또는 CLI를 통해 워커 노드 3대 직접 생성
+- 각 워커 노드에서 kubeadm join 명령어 수동 실행
+- 노드가 클러스터에 등록 완료
 
-#ASG 생성 (초기 워커 노드 3대로 시작)
-- Launch Template v1 사용 (Ubuntu 20.04 + Docker + kubeadm)
-- ASG가 워커 노드 3대 생성
-- UserData 스크립트로 각 노드가 kubeadm join 자동 실행
-- 노드가 클러스터에 자동 등록
-
-#애플리케이션 배포
+# 애플리케이션 배포
 - 이미지: main-backend-app:v1 (ECR)
 - Deployment: replica=5
-- 5개의 Pod가 3개의 워커 노드에 분산 배포
-
+- 5개의 Pod가 3개 워커 노드에 분산 배포
 ```
 
 **3. 운영 중 트래픽 증가 시나리오**
 
 ```
-상황: 튜닝 뉴스로 트래픽 증가
+상황: 튜닝 뉴스로 트래픽 급증
 
 과정:
 1. HPA(Horizontal Pod Autoscaler)가 CPU 사용률 증가 감지
 2. Pod 수가 5 → 15로 증가 시도
-3. 기존 워커 노드 4대로는 리소스 부족
-4. Cluster Autoscaler가 Pending Pod 감지
-5. ASG에 스케일 아웃 요청 (3 → 6대)
-6. ASG가 Launch Template을 사용해 워커 노드 3대 추가
-7. 새 노드들이 클러스터에 자동 참여
-8. Pending Pod들이 새 노드에 스케줄링
-
+3. 기존 워커 노드 리소스 한계 초과
+4. Pending 상태인 Pod 발생 (스케줄링 불가 상태)
+5. 운영자가 수동으로 워커 노드를 추가 생성
+   - EC2 인스턴스 추가 생성
+   - kubeadm join 명령어 수동 실행
+   - 클러스터에 새 노드 등록
+6. Pending Pod들이 새 워커 노드에 스케줄링
 ```
 
 **4. 애플리케이션 업데이트 시나리오**
 
 ```bash
 상황: main-backend-app v1.0 → v1.1 업데이트
+
 과정:
 1. 새 이미지 빌드 및 ECR 푸시
    docker build -t main-backend-app:v1.1 .
@@ -307,40 +307,42 @@ Git 상의 마지막 정상 manifest 기준으로 자동 롤백 (수동 개입 �
 3. 롤링 업데이트 진행
    - 새 Pod 생성 (v1.1)
    - 기존 Pod 종료 (v1.0)
-   - 점진적으로 모든 Pod 교체
-   - ASG와 워커 노드는 변경 없음
-
+   - readinessProbe 헬스체크 통과 후 다음 Pod 교체
+4. 인프라 (노드 수) 변경은 없음
 ```
 
-**6. 장애 복구 시나리오**
+**5. 장애 복구 시나리오**
 
 ```
 상황: 워커 노드 1대 하드웨어 장애
 
 과정:
-1. ASG 헬스체크가 인스턴스 장애 감지
-2. ASG가 자동으로 장애 인스턴스 종료
-3. 대체 인스턴스 자동 생성
-4. 새 인스턴스가 클러스터에 자동 참여
-5. 장애 노드의 Pod들이 건강한 노드로 자동 재스케줄링
-
+1. 운영자가 노드 장애 인지 (kubelet NotReady, EC2 인스턴스 상태 확인)
+2. 장애 노드를 수동으로 삭제
+   - kubectl delete node <노드명>
+   - EC2 콘솔에서 인스턴스 종료
+3. 운영자가 수동으로 새 워커 노드 생성
+   - 새 인스턴스 생성 → kubeadm join 실행
+4. 클러스터에 새 노드 등록
+5. 장애 노드에 있던 Pod들은 다른 정상 노드로 자동 재스케줄링
 ```
 
-**7. 야간 트래픽 감소 시나리오**
+**6. 야간 트래픽 감소 시나리오**
 
-```
+```bash
 상황: 새벽 시간 트래픽 감소
 
 과정:
 1. HPA가 낮은 CPU 사용률 감지
 2. Pod 수 감소 (15 → 5)
-3. Cluster Autoscaler가 노드 사용률 감소 감지
-4. 사용률 낮은 노드 식별
-5. 해당 노드의 Pod들을 다른 노드로 이동 (드레인)
-6. ASG 스케일 인 요청 (6 → 3대)
-7. 비어있는 노드들 종료
-
+3. 기존 워커 노드 리소스 여유 발생
+4. (자동으로 노드 수 축소되지 않음) 
+5. 운영자가 필요 시 과잉 노드를 수동으로 정리
+   - 특정 워커 노드 drain (kubectl drain <노드명> --ignore-daemonsets)
+   - Pod를 다른 노드로 이동 후 노드 삭제
+   - EC2 콘솔에서 인스턴스 종료
 ```
+<br>
 
 <details>
 <summary> 클러스터 설정 명세 </summary>
