@@ -56,6 +56,7 @@
 - 결과적으로, EKS는 **운영 안정성**, **비용 최적화**, **확장성 확보**라는 세 가지 관점 모두에서 우리 서비스에 최적화된 선택입니다.
 
 # Kubernetes 아키텍처 다이어그램
+![카카오테크 - Tuning 아키텍처-EKS](https://github.com/user-attachments/assets/59188b16-427a-46a2-9cf1-cfe53313dd37)
 
 
 # Kubernetes 리소스 명세서
