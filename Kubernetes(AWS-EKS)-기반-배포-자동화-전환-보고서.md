@@ -572,7 +572,7 @@ volumeClaimTemplates:
 
 ---
 
-# 📄 AWS 최종 비용 산정 (Kubernetes 기반)
+# 📄 AWS 최종 비용 산정
 
 ## 1. 비용 산정 기준
 - **일일 활성 사용자 (DAU)**: 약 **150명**
