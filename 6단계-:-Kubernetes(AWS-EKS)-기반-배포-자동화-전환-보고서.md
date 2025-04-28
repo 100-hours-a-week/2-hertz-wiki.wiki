@@ -100,6 +100,11 @@
 | Kafka (Zookeeper + Brokers) | prod-kafka | StatefulSet + PVC | 채팅 메세지 큐 처리 |
 | Monitoring (Prometheus, Grafana) | monitoring | Deployment | Metrics 수집, 대시보드 제공 |
 
+
+<details>
+<summary> 매니페스트 </summary>
+<div markdown="1">
+
 # 2. 매니페스트
 
 ### 2.1 Backend
@@ -542,3 +547,6 @@ volumeClaimTemplates:
         requests:
           storage: 100Gi  # 브로커당 요청할 스토리지 용량 (부하/메시지 크기 따라 조정)
 ```
+
+</div>
+</details>
