@@ -28,4 +28,7 @@
 - Kubeadm 도입 필요성 평가
 - Kubeadm 클러스터 설계
 - 구성도 및 기술 명세
-### [6단계: Kubernetes(AWS ECS or EKS)기반 배포 자동화]
+### [6단계: Kubernetes(AWS ECS or EKS)기반 배포 자동화](https://github.com/100-hours-a-week/2-hertz-wiki/wiki/Kubernetes(AWS-EKS)-%EA%B8%B0%EB%B0%98-%EB%B0%B0%ED%8F%AC-%EC%9E%90%EB%8F%99%ED%99%94-%EC%A0%84%ED%99%98-%EB%B3%B4%EA%B3%A0%EC%84%9C)
+- Managed Kubernetes 도입 필요성 
+- Kubernetes 아키텍처 다이어그램
+- Kubernetes 리소스 명세서
