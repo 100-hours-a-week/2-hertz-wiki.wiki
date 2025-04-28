@@ -626,35 +626,42 @@ services:
 - **DB 트래픽(MySQL/Redis)**: 소형 트래픽, 캐시 중심 구조
 - **GCS 파일 다운로드 트래픽**: 월 **5GB 이내** 예상
 
+
 ## 2. 세부 예상 비용
 
-| 그룹      | 리전                 | 서비스              | 설명                           | 월별 비용 (USD) |
-| :------ | :----------------- | :--------------- | :--------------------------- | :---------- |
-| ALB     | 서울(ap-northeast-2) | ALB-public       | Application Load Balancer    | 19.35       |
-| ALB     | 서울(ap-northeast-2) | ALB-private      | Application Load Balancer    | 17.89       |
-| NAT G/W | 서울(ap-northeast-2) | NAT G/W          | NAT Gateway                  | 43.1        |
-| S3      | 서울(ap-northeast-2) | S3-deploy-script | S3 Standard                  | 0.03        |
-| S3      | 서울(ap-northeast-2) | S3-deploy-script | Data Transfer                | 0           |
-| ECR     | 서울(ap-northeast-2) | ECR-docker       | Elastic Container Registry   | 1.13        |
-| WAF     | 서울(ap-northeast-2) | WAF              | AWS Web Application Firewall | 16.6        |
-| EC2     | 서울(ap-northeast-2) | EC2-frontend     | t3.small (2vCPU/2GB)         | 20.8        |
-| EC2     | 서울(ap-northeast-2) | EC2-backend      | t3.medium (2vCPU/4GB)        | 40.7        |
-| EC2     | 서울(ap-northeast-2) | EC2-websocket    | t3.medium (2vCPU/4GB)        | 40.7        |
-| EC2     | 서울(ap-northeast-2) | EC2-kafka        | t3.medium (2vCPU/4GB)        | 54.33       |
-
-[(비용산정 링크) AWS pricing calculator - Docker 환경](https://calculator.aws/#/estimate?id=46eb2ed967f794951f4a8d4f31deb9af743d1289 "https://calculator.aws/#/estimate?id=46eb2ed967f794951f4a8d4f31deb9af743d1289")
-
-
-### 리소스 설명
-
-- **ALB-public**: 프론트엔드(Next.js) 트래픽 수용
-- **ALB-private**: 프론트 → 백엔드 API 트래픽 수용
-- **NAT Gateway**: 워커 노드 및 백엔드 아웃바운드 트래픽
-- **EC2-frontend/backend/websocket**: Next.js / Spring Boot / Socket.IO 각각 독립 서버
-- **EC2-kafka**: Kafka 브로커와 Zookeeper용 서버
-- **WAF**: 웹 공격 방어를 위한 WAF 적용
-- **S3/ECR**: Deploy Script 및 Docker Image 저장
-- **Data Transfer 비용**: 현재 기준 0 (무료)
+| 그룹                               | 리전                 | 서비스                          | 설명                       | 구성 요약                                            | 월별 비용 (USD) |
+| :------------------------------- | :----------------- | :--------------------------- | :----------------------- | :----------------------------------------------- | :---------- |
+| ALB-public                       | 서울(ap-northeast-2) | Application Load Balancer    | 프론트엔드 트래픽 수용             | ALB 수 (1)                                        | 19.35       |
+| ALB-private                      | 서울(ap-northeast-2) | Application Load Balancer    | 백엔드 API 트래픽 수용           | ALB 수 (1)                                        | 17.89       |
+| NAT G/W                          | 서울(ap-northeast-2) | NAT Gateway                  | 워커노드, 백엔드 아웃바운드          | NAT G/W 수 (1)                                    | 43.1        |
+| S3-deploy-script (Storage)       | 서울(ap-northeast-2) | S3 Standard                  | Deploy Script 저장         | 1GB 스토리지, PUT/COPY/POST/LIST 요청(60), GET 요청(100) | 0.03        |
+| S3-deploy-script (Data Transfer) | 서울(ap-northeast-2) | Data Transfer                | 스크립트 파일 전송 트래픽           | Inbound/Outbound 0TB                             | 0           |
+| ECR-docker                       | 서울(ap-northeast-2) | Elastic Container Registry   | Docker Image 저장          | 저장 5GB, Pull 5GB/월                               | 1.13        |
+| WAF                              | 서울(ap-northeast-2) | AWS Web Application Firewall | 웹 공격 방어                  | 웹 ACL 1개, 규칙 5개, 그룹 1개                           | 16.6        |
+| EC2-frontend                     | 서울(ap-northeast-2) | EC2 (t3.small)               | Next.js 프론트엔드 서버         | 1대, 20GB EBS                                     | 20.8        |
+| EC2-backend                      | 서울(ap-northeast-2) | EC2 (t3.medium)              | Spring Boot 백엔드 서버       | 1대, 30GB EBS                                     | 40.7        |
+| EC2-websocket                    | 서울(ap-northeast-2) | EC2 (t3.medium)              | Socket.IO 웹소켓 서버         | 1대, 30GB EBS                                     | 40.7        |
+| EC2-kafka                        | 서울(ap-northeast-2) | EC2 (t3.medium)              | Kafka 브로커 + Zookeeper 서버 | 1대, 30GB EBS                                     | 40.7        |
+| EC2-DB                           | 서울(ap-northeast-2) | EC2 (t3.medium)              | MySQL + Redis 서버         | 1대, 100GB EBS                                    | 54.33       |
 
 
-## **총 월 예상 비용: 약 254.63 USD
+## 3. 리소스 설명
+
+- **ALB-public**: Next.js(프론트엔드) 트래픽 수용
+- **ALB-private**: 프론트 → 백엔드 API 요청 수용
+- **NAT Gateway**: 워커노드 및 백엔드 서버의 외부 요청 처리
+- **S3-deploy-script**: GitHub Actions용 배포 스크립트 저장
+- **ECR-docker**: Docker 이미지 저장소
+- **WAF**: Application Load Balancer 보안 강화
+- **EC2-frontend**: Next.js 서버 구동
+- **EC2-backend**: Spring Boot API 서버 구동
+- **EC2-websocket**: Socket.IO 기반 WebSocket 서버 구동
+- **EC2-kafka**: Kafka 브로커 및 Zookeeper 구동
+- **EC2-DB**: MySQL, Redis 데이터베이스 서버 구동
+
+
+## 4. 총 월 예상 비용
+
+> **총 월 예상 비용: 약 295.33 USD**
+
+[👉 AWS Pricing Calculator 링크 보기](https://calculator.aws/#/estimate?id=edd7382ee52f1db4c6307227ac254540169993b4)
