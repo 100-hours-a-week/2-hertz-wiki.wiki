@@ -24,7 +24,7 @@
 
 ## 개발 표준 
 - [컨벤션 룰](https://github.com/100-hours-a-week/2-hertz-wiki/wiki/%EC%BB%A8%EB%B2%A4%EC%85%98-%EB%A3%B0)
-- [패키지 구조](링크)
+- [패키지 구조](https://github.com/100-hours-a-week/2-hertz-wiki/wiki/%ED%8C%A8%ED%82%A4%EC%A7%80-%EA%B5%AC%EC%A1%B0)
 - [브랜치 전략](링크)
 - [환경 변수 관리 (.ENV)](링크)
 
