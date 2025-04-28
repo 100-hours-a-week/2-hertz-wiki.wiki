@@ -62,7 +62,7 @@ EKS는 AWS에서 제공하는 Managed Kubernetes 서비스로, 기존 **kubeadm*
 결과적으로, EKS는 **운영 안정성**, **비용 최적화**, **확장성 확보**라는 세 가지 관점 모두에서 우리 서비스에 최적화된 선택입니다.
 따라서 우리는 **Managed Kubernetes** 서비스인 **EKS** 환경으로의 전환을 추진합니다.
 
-# 3. 추가 고려 사항: 모니터링 체계 구축
+## 3. 추가 고려 사항: 모니터링 체계 구축
 
 기존 환경에서는 체계적인 모니터링 시스템이 부재하여, 장애 발생 시 신속한 감지 및 원인 분석에 어려움이 있었습니다.
 
@@ -72,15 +72,15 @@ EKS는 AWS에서 제공하는 Managed Kubernetes 서비스로, 기존 **kubeadm*
 <br>
 
 ---
-# Kubernetes 리소스 명세서
-## Kubernetes 아키텍처 다이어그램
+# 📄 Kubernetes 리소스 명세서
+## 1. Kubernetes 아키텍처 다이어그램
 
 ![카카오테크 - Tuning 아키텍처-EKS (1)](https://github.com/user-attachments/assets/03eb6b58-225e-4e1d-b504-0f2a0444a8c4)
 
 
-## 1. 리소스 상세
+## 2. 리소스 상세
 
-### 1.1 네임스페이스 구조
+### 2.1 네임스페이스 구조
 
 | **Namespace**  | **용도**                                      |
 | -------------- | ------------------------------------------- |
@@ -92,22 +92,21 @@ EKS는 AWS에서 제공하는 Managed Kubernetes 서비스로, 기존 **kubeadm*
 | monitoring     | 모니터링 및 로깅 (Prometheus, Grafana, Loki 등)     |
 | dev            | 개발/테스트용 통합 환경                               |
 
-### 1.2 리소스 특징
+### 2.2 리소스 특징
 
-| **서비스명** | **Deployment 이름** | **초기 Replica 수** | **사용 이미지** | **CPU 요청/제한** | **Memory 요청/제한** |
-| --- | --- | --- | --- | --- | --- |
-| 백엔드(Spring Boot) | backend-app | 2 | [myregistry.io/backend:1.0.0](http://myregistry.io/backend:1.0.0) | 요청: 500m / 제한: 1 | 요청: 512Mi / 제한: 1Gi |
-| 프론트엔드(Next.js) | frontend-app | 1 | [myregistry.io/frontend:latest](http://myregistry.io/frontend:latest) | 요청: 300m / 제한: 500m | 요청: 200Mi / 제한: 500Mi |
-| 웹소켓 서버([Socket.IO](http://socket.io/)) | websocket-app | 2 | [myregistry.io/ws-server:latest](http://myregistry.io/ws-server:latest) | 요청: 300m / 제한: 500m | 요청: 256Mi / 제한: 512Mi |
-| Kafka Zookeeper | zookeeper | 1 | bitnami/zookeeper:latest | 요청: 500m / 제한: 1 | 요청: 512Mi / 제한: 1Gi |
-| Kafka Broker | kafka-broker | 3 | bitnami/kafka:latest | 요청: 1.0 / 제한: 2.0 | 요청: 2Gi / 제한: 2.5Gi |
-| MySQL | mysql-db | 1 | mysql:8.0 | 요청: 500m / 제한: 1 | 요청: 1Gi / 제한: 2Gi |
-| Redis | redis-cache | 1 | redis:7.0-alpine | 요청: 300m / 제한: 500m | 요청: 512Mi / 제한: 1Gi |
-| Prometheus | prometheus | 1 | prom/prometheus:latest | 요청: 500m / 제한: 1 | 요청: 512Mi / 제한: 1Gi |
-| Grafana | grafana | 1 | grafana/grafana:latest | 요청: 300m / 제한: 500m | 요청: 256Mi / 제한: 512Mi |
+| **서비스명**                               | **Deployment 이름** | **초기 Replica 수** | **사용 이미지**                                                              | **CPU 요청/제한**       | **Memory 요청/제한**      |
+| -------------------------------------- | ----------------- | ---------------- | ----------------------------------------------------------------------- | ------------------- | --------------------- |
+| 백엔드(Spring Boot)                       | backend-app       | 2                | [myregistry.io/backend:1.0.0](http://myregistry.io/backend:1.0.0)       | 요청: 500m / 제한: 1    | 요청: 512Mi / 제한: 1Gi   |
+| 프론트엔드(Next.js)                         | frontend-app      | 1                | [myregistry.io/frontend:latest](http://myregistry.io/frontend:latest)   | 요청: 300m / 제한: 500m | 요청: 200Mi / 제한: 500Mi |
+| 웹소켓 서버([Socket.IO](http://socket.io/)) | websocket-app     | 2                | [myregistry.io/ws-server:latest](http://myregistry.io/ws-server:latest) | 요청: 300m / 제한: 500m | 요청: 256Mi / 제한: 512Mi |
+| Kafka Zookeeper                        | zookeeper         | 1                | bitnami/zookeeper:latest                                                | 요청: 500m / 제한: 1    | 요청: 512Mi / 제한: 1Gi   |
+| Kafka Broker                           | kafka-broker      | 3                | bitnami/kafka:latest                                                    | 요청: 1.0 / 제한: 2.0   | 요청: 2Gi / 제한: 2.5Gi   |
+| MySQL                                  | mysql-db          | 1                | mysql:8.0                                                               | 요청: 500m / 제한: 1    | 요청: 1Gi / 제한: 2Gi     |
+| Redis                                  | redis-cache       | 1                | redis:7.0-alpine                                                        | 요청: 300m / 제한: 500m | 요청: 512Mi / 제한: 1Gi   |
+| Prometheus                             | prometheus        | 1                | prom/prometheus:latest                                                  | 요청: 500m / 제한: 1    | 요청: 512Mi / 제한: 1Gi   |
+| Grafana                                | grafana           | 1                | grafana/grafana:latest                                                  | 요청: 300m / 제한: 500m | 요청: 256Mi / 제한: 512Mi |
 
-
-### 1.3 리소스별 요약
+### 2.3 리소스별 요약
 
 | **리소스** | **네임스페이스** | **배포 유형** | **특징** |
 | --- | --- | --- | --- |
@@ -119,7 +118,7 @@ EKS는 AWS에서 제공하는 Managed Kubernetes 서비스로, 기존 **kubeadm*
 | Kafka (Zookeeper + Brokers) | prod-kafka | StatefulSet + PVC | 채팅 메세지 큐 처리 |
 | Monitoring (Prometheus, Grafana) | monitoring | Deployment | Metrics 수집, 대시보드 제공 |
 
-### 1.4 클러스터 특이사항
+### 2.4 클러스터 특이사항
 
 | 리소스                         | 특이사항                                                                     | 이유                                     |     |                                |
 | --------------------------- | ------------------------------------------------------------------------ | -------------------------------------- | --- | ------------------------------ |
