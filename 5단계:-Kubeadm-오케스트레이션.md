@@ -125,7 +125,7 @@ kubeadm 기반 구축은 초기 설치 및 운영 복잡도가 존재하지만, 
 
 ## 1. 아키텍처
 
-![k8s - 아키텍처](https://github.com/user-attachments/assets/64a4ca20-f4fa-474e-afa1-e294d88c3b4f)
+![k8s - 아키텍처](https://github.com/user-attachments/assets/6f5b79ef-c21f-4e01-8960-1bc7f05ee38d)
 
 <br>
 
