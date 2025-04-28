@@ -123,7 +123,7 @@ Kubeadm 기반 Kubernetes 오케스트레이션 도입은 서비스 확장성과
 ## 기본 구성
 
 - **Master Node**: 1대 (4 vCPU, 8GB RAM)
-- **Worker Node**: 초기 4대 (4 vCPU, 8GB RAM, 필요 시 수평 확장)
+- **Worker Node**: 초기 3대 (4 vCPU, 8GB RAM, 필요 시 수평 확장)
 - **예상 Pod 수**: 약 11~14개  
   - 프론트엔드: 1~2개  
   - 백엔드(API 서버): 2~3개  
@@ -137,7 +137,7 @@ Kubeadm 기반 Kubernetes 오케스트레이션 도입은 서비스 확장성과
 | **노드 종류** | **수량** | **역할** | **산정 근거** |
 | --- | --- | --- | --- |
 | Master Node | 1대 | 제어 플레인 (API 서버, 스케줄러 등) | 초기에는 단일 마스터로 운영 비용 최소화. 운영 안정성 확보 후 고가용성 구조(3대) 전환 고려 |
-| Worker Node | 4대 | 서비스 파드 실행 | nginx ingress contoller, ArgoCD를 운용하는 infra 노드와 백엔드, 프론트엔드, WebSocket 서버 등 서비스 관련 리소스를 운용하는 노드를 고려 |
+| Worker Node | 3대 | 서비스 파드 실행 | nginx ingress contoller, ArgoCD를 운용하는 infra 노드와 백엔드, 프론트엔드, WebSocket 서버 등 서비스 관련 리소스를 운용하는 노드를 고려 |
 
 
 <h4>서비스</h4>
