@@ -1,4 +1,4 @@
-# 🏷️ Git 브랜치 전략
+# 🏗️ 브랜치 아키텍처
 ![435912811-bc7fc2ab-904d-4f77-b0ef-1f3903e736a9](https://github.com/user-attachments/assets/8996a546-3453-4a3d-b0e5-dace8374991d)
 
 
