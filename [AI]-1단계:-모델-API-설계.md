@@ -257,48 +257,6 @@ _참조 : [사용자 정보 관련 ENUM 데이터](https://github.com/100-hours-
 }
 ```
 
-### `/api/v1/users` - PUT
-> 유저의 개인정보, 키워드, 관심사에 변경사항이 있을시 임베딩 벡터 재계산을 위한 회원 정보 수집
-#### Request
-```
-{
-    "userId": 1,
-    "emailDomain":"kakaotech.com"
-    "gender":"남자",
-    "ageGroup":"AGE_20S",
-    "MBTI": "ESTP",
-    "religion": "NON_RELIGIOUS",
-    "smoking": "NO_SMOKING",
-    "drinking": "SOMETIMES",
-    "personality": [ "KIND", "INTROVERTED" ],
-    "preferredPeople": [ "NICE_VOICE", "DOESNT_SWEAR", "PASSIONATE" ],
-    "currentInterests": [ "BAKING", "DRAWING", "PLANT_PARENTING"],
-    "favoriteFoods": [ "FRUIT", "WESTERN", "STREET_FOOD" ],
-    "likedSports": [ "BOWLING", "BILLIARDS", "YOGA" ],
-    "pets": [ "FISH", "HAMSTER", "RABBIT" ],
-    "selfDevelopment": [ "READING", "STUDYING", "CAFE_STUDY" ],
-    "hobbies": [ "GAMING", "MUSIC" ]
-}
-```
-
-#### Response
-```
-{
-    "code" : "EMBEDDING_MODIFY_SUCCESS",
-    "data" : null
-}
-```
-
-### `/api/v1/users/{user_id}` - DELETE
-> 유저가 회원탈퇴시 임베딩 벡터를 삭제
-#### Response
-```
-{
-    "code" : "EMBEDDING_DELETE_SUCCESS",
-    "data" : null
-}
-```
-
 ### `/api/v1/tuning?userId={userId}`, `/api/v2/tuning?userId={userId}&category={category}` - GET
 > 유저가 매칭 추천을 원할시 같은 조직 내 유저 중 매칭점수가 높은 순으로 정렬하여 결과 반환
 #### Response
@@ -387,21 +345,64 @@ _참조 : [사용자 정보 관련 ENUM 데이터](https://github.com/100-hours-
 ```
 * `result` : 대화 내용 중 부적절한 내용 포함 여부(True/False)
 
-FUNCTION_NAME 리스트
+### `/api/v3/users` - PUT
+> 유저의 개인정보, 키워드, 관심사에 변경사항이 있을시 임베딩 벡터 재계산을 위한 회원 정보 수집
+#### Request
+```
+{
+    "userId": 1,
+    "emailDomain":"kakaotech.com"
+    "gender":"남자",
+    "ageGroup":"AGE_20S",
+    "MBTI": "ESTP",
+    "religion": "NON_RELIGIOUS",
+    "smoking": "NO_SMOKING",
+    "drinking": "SOMETIMES",
+    "personality": [ "KIND", "INTROVERTED" ],
+    "preferredPeople": [ "NICE_VOICE", "DOESNT_SWEAR", "PASSIONATE" ],
+    "currentInterests": [ "BAKING", "DRAWING", "PLANT_PARENTING"],
+    "favoriteFoods": [ "FRUIT", "WESTERN", "STREET_FOOD" ],
+    "likedSports": [ "BOWLING", "BILLIARDS", "YOGA" ],
+    "pets": [ "FISH", "HAMSTER", "RABBIT" ],
+    "selfDevelopment": [ "READING", "STUDYING", "CAFE_STUDY" ],
+    "hobbies": [ "GAMING", "MUSIC" ]
+}
+```
+
+#### Response
+```
+{
+    "code" : "EMBEDDING_MODIFY_SUCCESS",
+    "data" : null
+}
+```
+
+### `/api/v3/users/{user_id}` - DELETE
+> 유저가 회원탈퇴시 임베딩 벡터를 삭제
+#### Response
+```
+{
+    "code" : "EMBEDDING_DELETE_SUCCESS",
+    "data" : null
+}
+```
+
+#### FUNCTION_NAME 리스트
 
 | Request Method | URL | FUNCTION_NAME(Uppercase only) |
 |----------|----------|------|
 | POST | `/api/v1/users` | EMBEDDING_REGISTER
-| PUT | `/api/v1/users` | EMBEDDING_MODIFY
-| DELETE | `/api/v1/users/{userId}` | EMBEDDING_DELETE
 | GET | `/api/v1/tuning/{userId}` | TUNING
 | GET | `/api/v2/tuning?userId={userId}&category={category}` | TUNING
 | POST | `/api/v3/cleanbot` | CENSORED
 | POST | `/api/v2/report`  | TUNING_REPORT
+| PUT | `/api/v3/users` | EMBEDDING_MODIFY
+| DELETE | `/api/v3/users/{userId}` | EMBEDDING_DELETE
 
 
 <br>
-응답코드
+
+#### 응답코드
 
 | 상태 코드 | 메세지 | 설명 |
 |----------|----------|------|
