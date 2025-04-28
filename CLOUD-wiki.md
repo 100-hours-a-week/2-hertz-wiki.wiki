@@ -28,3 +28,4 @@
 - Kubeadm 도입 필요성 평가
 - Kubeadm 클러스터 설계
 - 구성도 및 기술 명세
+### [6단계: Kubernetes(AWS ECS or EKS)기반 배포 자동화]
