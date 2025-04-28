@@ -115,6 +115,68 @@
 
 
 
+<br>
+
+<html>
+<body>
+<!--StartFragment--><h1>📄 로깅 및 모니터링 시스템 구성</h1>
+<ul>
+<li>클러스터 및 애플리케이션의 상태를 <strong>실시간으로 모니터링</strong></li>
+<li>장애 발생 시 <strong>신속한 탐지 및 분석</strong></li>
+<li>서비스 운영 안정성 확보</li>
+<li>slow query 추적,  성능 개선</li>
+</ul>
+<h3>시스템 구성</h3>
+
+구성 요소 | 설명
+-- | --
+Prometheus | 클러스터 및 서비스의 메트릭 데이터 수집
+Grafana | Prometheus에 수집된 메트릭을 대시보드로 시각화
+Logging Stack | 애플리케이션 및 시스템 로그 수집 (추후 Loki, EFK 등 고려 가능)
+Senrty(선택적) | 애플리케이션의 에러, 예외, 퍼포먼스 이슈를 실시간으로 추적
+AlertManger + Discord | Prometheus Alert를 수신하고 알림을 전송
+
+<html>
+<body>
+<!--StartFragment--><h3>Prometheus 구성</h3>
+<ul>
+<li>클러스터 노드, Pod, Deployment, 네트워크, 스토리지 등 다양한 <strong>Metrics 수집</strong></li>
+<li>Exporter(Prometheus Node Exporter, Kube State Metrics 등)를 통해 데이터 수집</li>
+</ul>
+<h3>Grafana 구성</h3>
+<ul>
+<li>Prometheus에서 수집한 메트릭을 <strong>대시보드로 시각화</strong></li>
+<li>알람(Alerts)을 생성하여 운영자에게 문제를 알림</li>
+</ul>
+<h3>운영 전략</h3>
+
+항목 | 전략
+-- | --
+메트릭 수집 주기 최적화 | 스크래핑 주기 및 메트릭 보존 기간 조정으로 스토리지 사용량 최적화
+Alerting Rule 구성 | CPU 사용률 초과, 메모리 사용률 초과, 노드 다운 등 주요 이벤트에 대해 알람 설정
+대시보드 표준화 | Node, Pod, Application 별로 주요 대시보드를 사전 구성하여 모니터링 일관성 확보
+로그 데이터 보존 | 초기에는 로그 7일 보존 정책을 적용하고, 트래픽 및 규제 요건에 따라 확장 계획 수립
+Slow Query 추적 및 대응 | DB Slow Query 로깅 활성화 후 Loki(또는 PMM)로 수집 및 분석, 느린 쿼리 발생 시 알람 및 개선 조치 수행
+
+
+<!-- notionvc: ce933cea-d7d1-4a7c-ac96-822e8aefa975 --><!--EndFragment-->
+</body>
+</html>
+
+<pre><code class="language-bash">Kubernetes Cluster
+    ↓
+[ Prometheus ] — 수집된 메트릭 기반 Alert 생성
+    ↓
+[ Alertmanager ] — 알림 룰 평가
+    ↓
+[ Discord Webhook ] — 운영팀 실시간 알람 전송
+</code></pre>
+<p>✅ Prometheus는 메트릭을 수집하고,</p>
+<p>✅ Alertmanager가 임계치를 초과한 경고를 감지한 뒤,</p>
+<p>✅ Discord Webhook을 통해 운영팀에게 바로 알림을 전달합니다.</p>
+<!-- notionvc: 47fd32d8-c7ab-4d7a-9bd7-6c9ac7c5adf9 --><!--EndFragment-->
+</body>
+</html>
 
 <br>
 
