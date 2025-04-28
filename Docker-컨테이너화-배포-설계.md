@@ -195,7 +195,7 @@ Docker는 실행 환경까지 통째로 패키징해 어디서든 동일한 환�
 부하 수준 | “부드러운 부하”로 정상 작동
 
 
-### 6.4.2 인스턴스 부하 테스트 - kafka
+### 6.4.2 인스턴스 부하 테스트 - Backend
 
 `wrk -t8 -c100 -d30s http://localhost:9411/api/v2/spans -s post-spans.lua`
 - **옵션**
