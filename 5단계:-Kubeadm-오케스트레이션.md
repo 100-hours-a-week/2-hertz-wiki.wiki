@@ -596,3 +596,56 @@ spec:
 
 </div>
 </details>
+<br>
+
+---
+
+# 📄 AWS 최종 비용 산정 (Kubernetes 기반 - 서울 리전)
+
+## 1. 비용 산정 기준
+- **일일 활성 사용자 (DAU)**: 약 **150명**
+- **프론트엔드(Next.js) 평균 트래픽**: **500MB~1GB/일**
+- **웹소켓(Socket.IO) 활성 연결 수**: 평균 **100명 동시 접속**
+- **API 호출량**: 약 **10,000~20,000회/일**
+- **Kafka 트래픽**: 소형 메시지 기준, **10GB/월 미만**
+- **DB 트래픽(MySQL/Redis)**: 소형 트래픽, 캐시 중심 구조
+- **GCS 파일 다운로드 트래픽**: 월 **5GB 이내** 예상
+
+
+## 2. 세부 예상 비용
+
+| 그룹               | 리전                  | 서비스                          | 설명                       | 구성 요약                                              | 월별 비용 (USD) |
+| :----------------- | :-------------------- | :---------------------------- | :----------------------- | :--------------------------------------------------- | :------------ |
+| EBS-DB             | 서울(ap-northeast-2)   | Amazon Elastic Block Store (EBS) | DB용 EBS 볼륨               | 100GB gp3, IOPS 3000, Throughput 125MBps, 일일 스냅샷 | 16.37         |
+| ECR-docker         | 서울(ap-northeast-2)   | Amazon Elastic Container Registry | Docker 이미지 저장소        | 저장 5GB, Pull 5GB/월                                   | 1.13          |
+| ALB-public         | 서울(ap-northeast-2)   | Application Load Balancer        | 프론트엔드 트래픽 수용       | ALB 수 (1)                                            | 19.35         |
+| EC2-master-node    | 서울(ap-northeast-2)   | Amazon EC2                       | K8s 마스터 노드 서버         | t3.large (2vCPU/8GB), 40GB EBS                         | 83.07         |
+| EC2-worker-node    | 서울(ap-northeast-2)   | Amazon EC2                       | K8s 워커 노드 운영 서버       | t3.xlarge (4vCPU/16GB) 3대, 100% 가동                   | 455.52        |
+| WAF                | 서울(ap-northeast-2)   | AWS Web Application Firewall     | 웹 공격 방어                 | 웹 ACL 1개, 규칙 5개, 그룹 1개                           | 16.6          |
+| NAT GW             | 서울(ap-northeast-2)   | NAT Gateway                      | 워커노드 외부 통신 경로       | NAT Gateway 수 (1)                                    | 43.1          |
+
+
+## 3. 리소스 설명
+
+- **EBS-DB**: MySQL, Redis 데이터 저장용 고성능 EBS 볼륨
+- **ECR-docker**: Docker 이미지 저장 및 Pull 용량
+- **ALB-public**: Next.js 프론트엔드 트래픽 수용용 ALB
+- **EC2-master-node**: Kubernetes 컨트롤 플레인 서버 (t3.large)
+- **EC2-worker-node**: Kubernetes 워커 노드 (t3.xlarge 3대)
+- **WAF**: 웹 공격 방어용 AWS WAF 적용
+- **NAT GW**: Private Subnet 워커노드의 외부 트래픽 경로
+
+
+## 4. 총 월 예상 비용
+
+> **총 월 예상 비용: 약 635.14 USD**
+
+(※ EBS 스냅샷 저장 비용, EKS 관리 비용 제외. 온디맨드 100% 가동 기준)
+
+[👉 AWS Pricing Calculator 링크 보기](https://calculator.aws/#/estimate?id=2162e7aa551c061fb2e08d07d07f63a4cf674d17)
+
+
+✅ **참고**
+- 해당 구성은 "최소 필요 리소스" 기준입니다.
+- 트래픽 급증, 워크로드 확장 시 Worker Node 추가 및 비용 증가 가능성이 있습니다.
+- 향후 필요 시 **Cluster Autoscaler** 또는 **Managed Node Group(EKS)**로 확장 전환 계획.
