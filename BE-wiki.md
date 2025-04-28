@@ -25,7 +25,7 @@
 ## 개발 표준 
 - [컨벤션 룰](https://github.com/100-hours-a-week/2-hertz-wiki/wiki/%EC%BB%A8%EB%B2%A4%EC%85%98-%EB%A3%B0)
 - [패키지 구조](https://github.com/100-hours-a-week/2-hertz-wiki/wiki/%ED%8C%A8%ED%82%A4%EC%A7%80-%EA%B5%AC%EC%A1%B0)
-- [브랜치 전략](링크)
+- [Git 브랜치 전략](https://github.com/100-hours-a-week/2-hertz-wiki/wiki/Git-%EB%B8%8C%EB%9E%9C%EC%B9%98-%EC%A0%84%EB%9E%B5)
 - [환경 변수 관리 (.ENV)](링크)
 
 <br />
