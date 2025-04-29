@@ -138,11 +138,11 @@ EKS는 AWS에서 제공하는 Managed Kubernetes 서비스로, 기존 **kubeadm*
 | **Prometheus / Grafana** | 특별한 스케줄링 제약 없음, 다만 **Resource Requests/Limit** 명확히 설정 | 모니터링 시스템 과부하 예방 |
 | **ArgoCD / Ingress Controller** | 특별한 제약 없이 일반 워커 노드 배포 가능 | 가벼운 컴포넌트, 일반 워크로드 |
 
+# 2. 매니페스트
+
 <details>
 <summary> 매니페스트 </summary>
 <div markdown="1">
-
-# 2. 매니페스트
 
 ### 2.1 Backend
 **deployment**
