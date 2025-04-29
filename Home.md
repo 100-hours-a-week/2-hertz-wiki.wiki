@@ -78,6 +78,7 @@ TUNING은 단순한 사용자 소개를 넘어 지속 가능한 관계 형성과
 
 ## 규칙
 [커밋 컨벤션](https://github.com/100-hours-a-week/2-hertz-wiki/wiki/%EC%BB%A4%EB%B0%8B-%EC%BB%A8%EB%B2%A4%EC%85%98)
+<br>
 
 ## 아키텍처 구조
 > (이미지 혹은 도식 첨부)
