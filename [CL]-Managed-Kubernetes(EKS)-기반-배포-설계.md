@@ -86,7 +86,7 @@ EKS는 AWS에서 제공하는 Managed Kubernetes 서비스로, 기존 **kubeadm*
 | -------------- | ------------------------------------------- |
 | prod-backend   | 운영용 백엔드 서버 (Spring Boot API)                |
 | prod-frontend  | 운영용 프론트엔드 서버 (Next.js)                      |
-| prod-websocket | 운영용 웹소켓 서버 ([Socket.IO](http://socket.io/)) |
+| prod-websocket | 운영용 웹소켓 서버 (Socket.IO) |
 | prod-db        | **MySQL + Redis** 클러스터 (DB/캐시 전용)           |
 | prod-kafka     | Kafka 클러스터 (zookeeper + kafka broker)       |
 | monitoring     | 모니터링 및 로깅 (Prometheus, Grafana, Loki 등)     |
@@ -96,9 +96,9 @@ EKS는 AWS에서 제공하는 Managed Kubernetes 서비스로, 기존 **kubeadm*
 
 | **서비스명**                               | **Deployment 이름** | **초기 Replica 수** | **사용 이미지**                                                              | **CPU 요청/제한**       | **Memory 요청/제한**      |
 | -------------------------------------- | ----------------- | ---------------- | ----------------------------------------------------------------------- | ------------------- | --------------------- |
-| 백엔드(Spring Boot)                       | backend-app       | 2                | [myregistry.io/backend:1.0.0](http://myregistry.io/backend:1.0.0)       | 요청: 500m / 제한: 1    | 요청: 512Mi / 제한: 1Gi   |
-| 프론트엔드(Next.js)                         | frontend-app      | 1                | [myregistry.io/frontend:latest](http://myregistry.io/frontend:latest)   | 요청: 300m / 제한: 500m | 요청: 200Mi / 제한: 500Mi |
-| 웹소켓 서버([Socket.IO](http://socket.io/)) | websocket-app     | 2                | [myregistry.io/ws-server:latest](http://myregistry.io/ws-server:latest) | 요청: 300m / 제한: 500m | 요청: 256Mi / 제한: 512Mi |
+| 백엔드(Spring Boot)                       | backend-app       | 2                | myregistry.io/backend:1.0.0      | 요청: 500m / 제한: 1    | 요청: 512Mi / 제한: 1Gi   |
+| 프론트엔드(Next.js)                         | frontend-app      | 1                | myregistry.io/frontend:latest   | 요청: 300m / 제한: 500m | 요청: 200Mi / 제한: 500Mi |
+| 웹소켓 서버(Socket.IO) | websocket-app     | 2                | myregistry.io/ws-server:latest | 요청: 300m / 제한: 500m | 요청: 256Mi / 제한: 512Mi |
 | Kafka Zookeeper                        | zookeeper         | 1                | bitnami/zookeeper:latest                                                | 요청: 500m / 제한: 1    | 요청: 512Mi / 제한: 1Gi   |
 | Kafka Broker                           | kafka-broker      | 3                | bitnami/kafka:latest                                                    | 요청: 1.0 / 제한: 2.0   | 요청: 2Gi / 제한: 2.5Gi   |
 | MySQL                                  | mysql-db          | 1                | mysql:8.0                                                               | 요청: 500m / 제한: 1    | 요청: 1Gi / 제한: 2Gi     |
@@ -119,14 +119,14 @@ EKS는 AWS에서 제공하는 Managed Kubernetes 서비스로, 기존 **kubeadm*
 | Monitoring (Prometheus, Grafana) | monitoring | Deployment | Metrics 수집, 대시보드 제공 |
 
 ### 2.4 클러스터 특이사항
-
-| 리소스                         | 특이사항                                                                     | 이유                                     |     |                                |
-| --------------------------- | ------------------------------------------------------------------------ | -------------------------------------- | --- | ------------------------------ |
-| MySQL (DB)                  | Primary/Replica 구분 (Label 기반)StatefulSet + PersistentVolumeClaim(PVC) 구성 | - 읽기/쓰기를 분리하여 부하 분산 및 장애 복구 용이- 데이터 상태 |     | 유지 및 장애 시 안정적인 복구를 위한 스테이트풀 운영 |
-| Kafka (Broker)              | 서로 다른 노드로 분산 (Pod Anti-Affinity)                                         | 브로커 모두 한 노드에 몰리면 장애 시 전체 파티션 영향        |     |                                |
-| WebSocket 서버                | (선택사항) Sticky Session 고려 시 Node Affinity 적용                              | 특정 사용자가 항상 같은 서버로 연결되길 원할 경우           |     |                                |
-| Prometheus / Grafana        | 특별한 스케줄링 제약 없음Resource Requests/Limit 명확히 설정                             | 모니터링 시스템 과부하 예방                        |     |                                |
-| ArgoCD / Ingress Controller | 특별한 제약 없이 일반 워커 노드 배포 가능                                                 | 가벼운 컴포넌트, 일반 워크로드로 분류 가능               |     |                                |
+| 리소스 | 특이사항 | 이유 |
+| --- | --- | --- |
+| **MySQL (DB)** | Primary/Replica 구분 (Label 기반),  StatefulSet + PersistentVolumeClaim(PVC) 구성 | 읽기/쓰기를 분리하여 부하 분산 및 장애 복구가 용이, 
+ 데이터 상태 유지 및 장애 시 안정적인 복구를 위한 스테이트풀 운영 |
+| **Kafka (Broker)** | 서로 다른 노드로 분산 (Pod Anti-Affinity) | 브로커 모두 한 노드에 몰리면 장애 시 전체 파티션 영향 |
+| **WebSocket 서버** | (선택사항) Sticky Session 고려 시 Node Affinity 적용 | 특정 사용자가 항상 같은 서버로 연결되길 원할 경우 |
+| **Prometheus / Grafana** | 특별한 스케줄링 제약 없음, 다만 **Resource Requests/Limit** 명확히 설정 | 모니터링 시스템 과부하 예방 |
+| **ArgoCD / Ingress Controller** | 특별한 제약 없이 일반 워커 노드 배포 가능 | 가벼운 컴포넌트, 일반 워크로드 |
 
 <details>
 <summary> 매니페스트 </summary>
