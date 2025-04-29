@@ -121,8 +121,7 @@ EKS는 AWS에서 제공하는 Managed Kubernetes 서비스로, 기존 **kubeadm*
 ### 2.4 클러스터 특이사항
 | 리소스 | 특이사항 | 이유 |
 | --- | --- | --- |
-| **MySQL (DB)** | Primary/Replica 구분 (Label 기반),  StatefulSet + PersistentVolumeClaim(PVC) 구성 | 읽기/쓰기를 분리하여 부하 분산 및 장애 복구가 용이, 
- 데이터 상태 유지 및 장애 시 안정적인 복구를 위한 스테이트풀 운영 |
+| **MySQL (DB)** | Primary/Replica 구분 (Label 기반),  StatefulSet + PersistentVolumeClaim(PVC) 구성 | 읽기/쓰기를 분리하여 부하 분산 및 장애 복구가 용이, 데이터 상태 유지 및 장애 시 안정적인 복구를 위한 스테이트풀 운영 |
 | **Kafka (Broker)** | 서로 다른 노드로 분산 (Pod Anti-Affinity) | 브로커 모두 한 노드에 몰리면 장애 시 전체 파티션 영향 |
 | **WebSocket 서버** | (선택사항) Sticky Session 고려 시 Node Affinity 적용 | 특정 사용자가 항상 같은 서버로 연결되길 원할 경우 |
 | **Prometheus / Grafana** | 특별한 스케줄링 제약 없음, 다만 **Resource Requests/Limit** 명확히 설정 | 모니터링 시스템 과부하 예방 |
