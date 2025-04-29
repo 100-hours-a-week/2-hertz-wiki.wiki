@@ -649,3 +649,37 @@ spec:
 - 해당 구성은 "최소 필요 리소스" 기준입니다.
 - 트래픽 급증, 워크로드 확장 시 Worker Node 추가 및 비용 증가 가능성이 있습니다.
 - 향후 필요 시 **Cluster Autoscaler** 또는 **Managed Node Group(EKS)**로 확장 전환 계획.
+
+<br>
+
+---
+# 📄 GCP 최종 비용 산정
+
+## 1. 비용 산정 기준
+
+- GCP 리소스는 모두 **서울 리전(asia-northeast3)** 에 배치합니다.
+- GCE 인스턴스는 월 730시간을 기준으로 고려했습니다.
+- GPU 서버는 월 90시간만 사용하여, 비용 최적화를 고려했습니다.
+
+## 2. 세부 예상 비용
+
+| 그룹               | 리전                   | 서비스          | 설명                             | 구성 요약                                  | 월별 비용 (USD) |
+| :----------------- | :--------------------- | :------------- | :----------------------------- | :-------------------------------------- | :------------ |
+| GCE-ai-embeded     | 서울(asia-northeast3)    | Compute Engine | AI 임베딩 서버 (CPU Only)          | e2-standard-4, 4vCPU, 16GB RAM, 50GB 디스크 | 132.01        |
+| GPU-ai (NVIDIA L4) | 서울(asia-northeast3)    | Cloud GPU      | AI Inference용 GPU 서버 (90시간 사용) | g2-standard-4, 4vCPU, 16GB RAM, L4 GPU 0.1개 | 81.69         |
+| GCE-ai-moderation  | 서울(asia-northeast3)    | Compute Engine | Moderation 서버 (채팅 클린봇 서버)     | e2-standard-2, 2vCPU, 8GB RAM, 10GB 디스크   | 64.05         |
+
+## 3. 리소스 설명
+
+- **GCE-ai-embeded**: 사용자 추천, 검색 임베딩 서비스용 CPU 서버
+- **GPU-ai (NVIDIA L4)**: 대형 LLM 기반 인퍼런스 처리용 GPU 서버 (90시간/월 가동)
+- **GCE-ai-moderation**: 채팅 Moderation(클린봇) 처리용 경량 AI 서버
+
+## 4. 총 월 예상 비용
+
+> **총 월 예상 비용: 약 277.76 USD**
+
+(※ GCP 온디맨드 기준, 별도 할인 프로그램 적용 없음)
+
+[👉 GCP Calculator 링크 보기](https://cloud.google.com/products/calculator/estimate-preview/CiQ5MjViZjEyOC01NjdhLTQzYjUtOGQ2My0wNmM3OTNjNmNkMWUQAQ==?hl=ko)
+
