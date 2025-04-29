@@ -52,6 +52,19 @@
 - IAM, VPC, 보안 그룹 등 AWS 인프라 보안 체계와 Kubernetes 리소스 접근 제어가 통합 관리됩니다.
 - 인증/인가 관리(예: IRSA, OIDC 통합)도 용이해져, 서비스 안정성이 향상됩니다.
 
+<br>
+
+### 1.4 배포 전략 비교
+
+| **항목** | **kubeadm** | **EKS** |
+| --- | --- | --- |
+| 컨트롤 플레인 관리 | 직접 (수동) | AWS 관리 (자동) |
+| Rolling Update | Deployment/StatefulSet rollingUpdate 수동 튜닝 | 동일, 하지만 안정성 강화됨 |
+| 롤백 방법 | ArgoCD/Helm 직접 수동 조작 | ArgoCD UI + Helm 자동화 지원 |
+| 장애 대응 | 마스터/etcd 다운 직접 복구 | 컨트롤 플레인은 AWS가 복구 |
+| Pod 헬스체크 기반 자동화 | 제한적 | ALB/TargetGroup 헬스체크와 통합 가능 |
+<br>
+
 ## 2. EKS 선택 이유 및 결론
 
 EKS는 AWS에서 제공하는 Managed Kubernetes 서비스로, 기존 **kubeadm** 환경에서 사용하던 **Helm**, **ArgoCD** 기반 CI/CD 체계를 그대로 활용할 수 있습니다.
@@ -61,6 +74,7 @@ EKS는 AWS에서 제공하는 Managed Kubernetes 서비스로, 기존 **kubeadm*
     
 결과적으로, EKS는 **운영 안정성**, **비용 최적화**, **확장성 확보**라는 세 가지 관점 모두에서 우리 서비스에 최적화된 선택입니다.
 따라서 우리는 **Managed Kubernetes** 서비스인 **EKS** 환경으로의 전환을 추진합니다.
+<br>
 
 ## 3. 추가 고려 사항: 모니터링 체계 구축
 
