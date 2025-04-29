@@ -1,26 +1,25 @@
 # 👾 Hertz Backend Wiki
-[↗️ Backend Repository](https://github.com/100-hours-a-week/2-hertz-be)
+↗️ [Backend Repository](https://github.com/100-hours-a-week/2-hertz-be)
 
-<br />
 
 ## 목차
-> 🔸 [개발 일정](#🔸-개발-일정)   
-> 🔸 [개발 표준](#🔸-개발-표준)   
-> 🔸 [트러블 슈팅](#🔸-트러블-슈팅)   
-> 🔸 [문서](#🔸-문서)   
-> 🔸 [배포 환경 및 CI/CD 파이프라인](#🔸-배포-환경-및-CI/CD-파이프라인)   
-> 🔸 [코드 품질 관리 도구](#🔸-코드-품질-관리-도구)   
+> - [개발 일정](#개발-일정)   
+> - [개발 표준](#개발-표준)   
+> - [트러블 슈팅](#트러블-슈팅)   
+> - [문서](#문서)   
+> - [배포 환경 및 CI/CD 파이프라인](#배포-환경-및-CI/CD-파이프라인)   
+> - [코드 품질 관리 도구](#코드-품질-관리-도구)   
 
 ---
 
-### 🔸 개발 일정
+## 개발 일정
 | 기간 | 주요 작업 |
 |------|-------------|
 | 25.04.28 ~ 25.05.11 | 개발 환경 세팅, 인증 로직 구축, 1차 API 개발을 포함한 1차 MVP 개발 및 첫 프로덕트 릴리즈 |
 
 <br />
 
-### 🔸 개발 표준 
+## 개발 표준 
 1. [컨벤션 룰](https://github.com/100-hours-a-week/2-hertz-wiki/wiki/%EC%BB%A8%EB%B2%A4%EC%85%98-%EB%A3%B0)
 2. [패키지 구조](https://github.com/100-hours-a-week/2-hertz-wiki/wiki/%ED%8C%A8%ED%82%A4%EC%A7%80-%EA%B5%AC%EC%A1%B0)
 3. [Git 브랜치 전략](https://github.com/100-hours-a-week/2-hertz-wiki/wiki/Git-%EB%B8%8C%EB%9E%9C%EC%B9%98-%EC%A0%84%EB%9E%B5)
@@ -28,31 +27,31 @@
 
 <br />
 
-### 🔸 트러블 슈팅
+## 트러블 슈팅
 - [트러블 슈팅 제목](링크)
 
 <br />
 
-### 🔸 문서
-#### ERD 설계서
+## 문서
+### ERD 설계서
 - [ERD Cloud](https://www.erdcloud.com/d/FHYJSh9Ack7XRzqFi)   
 - [테이블 정의서](https://github.com/100-hours-a-week/2-hertz-wiki/wiki/%ED%85%8C%EC%9D%B4%EB%B8%94-%EC%A0%95%EC%9D%98%EC%84%9C)
 
-#### API 명세서
+### API 명세서
 - [API 설계 원칙 및 방식](https://github.com/100-hours-a-week/2-hertz-wiki/wiki/API-%EC%84%A4%EA%B3%84-%EC%9B%90%EC%B9%99-%EB%B0%8F-%EB%B0%A9%EC%8B%9D)
 - [API Spreadsheet](https://docs.google.com/spreadsheets/d/19OiUmoIrlbFr20BKg5lpO1wkBBeqZ8rd7ZEcPmRCkho/edit?gid=0#gid=0)
 
-#### ENUM 관련 문서
+### ENUM 관련 문서
 - [사용자 정보 관련 ENUM 데이터](https://github.com/100-hours-a-week/2-hertz-wiki/wiki/%EC%82%AC%EC%9A%A9%EC%9E%90-%EC%A0%95%EB%B3%B4-%EA%B4%80%EB%A0%A8-ENUM-%EB%8D%B0%EC%9D%B4%ED%84%B0)
 
 <br />
  
-### 🔸 배포 환경 및 CI/CD 파이프라인
+## 배포 환경 및 CI/CD 파이프라인
 > 관련 구성 및 파이프라인 설명 작성
 
 <br />
 
-### 🔸 코드 품질 관리 도구
+## 코드 품질 관리 도구
 > 예시
 
 | 도구 | 역할 | 목적 |
