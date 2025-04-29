@@ -60,7 +60,6 @@
 | --- | --- | --- |
 | 컨트롤 플레인 관리 | 직접 (수동) | AWS 관리 (자동) |
 | Rolling Update | Deployment/StatefulSet rollingUpdate 수동 튜닝 | 동일, 하지만 안정성 강화됨 |
-| 롤백 방법 | ArgoCD/Helm 직접 수동 조작 | ArgoCD UI + Helm 자동화 지원 |
 | 장애 대응 | 마스터/etcd 다운 직접 복구 | 컨트롤 플레인은 AWS가 복구 |
 | Pod 헬스체크 기반 자동화 | 제한적 | ALB/TargetGroup 헬스체크와 통합 가능 |
 <br>
