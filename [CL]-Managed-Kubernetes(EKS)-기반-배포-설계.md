@@ -139,6 +139,9 @@ EKS는 AWS에서 제공하는 Managed Kubernetes 서비스로, 기존 **kubeadm*
 | **ArgoCD / Ingress Controller** | 특별한 제약 없이 일반 워커 노드 배포 가능 | 가벼운 컴포넌트, 일반 워크로드 |
 
 ## 3. 매니페스트
+본 프로젝트는 Helm Chart와 ArgoCD를 기반으로 Kubernetes 리소스를 선언적으로 관리하고 있습니다. 
+Helm Chart를 통해 각 서비스별 구성 요소(Deployment, StatefulSet, HPA, Service, Ingress 등)를 템플릿화하고, 
+ArgoCD를 통해 Git 기반 자동 배포 및 롤백 환경을 구성하였습니다.
 
 <details>
 <summary> 매니페스트 </summary>
