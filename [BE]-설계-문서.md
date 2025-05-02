@@ -5,6 +5,7 @@
 ### 2단계 (API 설계)
 > - [API 명세서](https://docs.google.com/spreadsheets/d/19OiUmoIrlbFr20BKg5lpO1wkBBeqZ8rd7ZEcPmRCkho/edit?gid=0#gid=0)
 > - [Best Practice 정리](https://stone-colt-16a.notion.site/2-REST-API-Best-Practice-1da5dacefd1d80d7b60bef41a0d2b34f)
+> - [API ](https://github.com/100-hours-a-week/2-hertz-wiki/wiki/API-%EC%84%A4%EA%B3%84-%EC%9B%90%EC%B9%99-%EB%B0%8F-%EB%B0%A9%EC%8B%9D)
 
 ### 3단계 (기술 검토 및 선정)
 > - [기술 검토 및 선정](https://github.com/100-hours-a-week/2-hertz-wiki/wiki/%EA%B8%B0%EC%88%A0-%EA%B2%80%ED%86%A0-%EB%B0%8F-%EC%84%A0%EC%A0%95)
