@@ -7,7 +7,7 @@
 > - [Best Practice 정리](https://stone-colt-16a.notion.site/2-REST-API-Best-Practice-1da5dacefd1d80d7b60bef41a0d2b34f)
 
 ### 3단계 (기술 검토 및 선정)
-> - [기술 검토 및 선정](https://stone-colt-16a.notion.site/2-BE-3-1dc5dacefd1d80678eaee39891ab9bfd)
+> - [기술 검토 및 선정](https://github.com/100-hours-a-week/2-hertz-wiki/wiki/%EA%B8%B0%EC%88%A0-%EA%B2%80%ED%86%A0-%EB%B0%8F-%EC%84%A0%EC%A0%95)
 
 ### 4단계 (프로젝트 도메인별 테크스펙 작성)
 > - [사용자 도메인](https://stone-colt-16a.notion.site/1dd5dacefd1d803490a6d7802c12d363)
