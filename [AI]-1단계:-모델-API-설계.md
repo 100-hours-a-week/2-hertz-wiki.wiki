@@ -392,7 +392,7 @@ _참조 : [사용자 정보 관련 ENUM 데이터](https://github.com/100-hours-
 | Request Method | URL | FUNCTION_NAME(Uppercase only) |
 |----------|----------|------|
 | POST | `/api/v1/users` | EMBEDDING_REGISTER
-| GET | `/api/v1/tuning/{userId}` | TUNING
+| GET | `/api/v1/tuning?userId={userId}` | TUNING
 | GET | `/api/v2/tuning?userId={userId}&category={category}` | TUNING
 | POST | `/api/v3/cleanbot` | CENSORED
 | POST | `/api/v2/report`  | TUNING_REPORT
