@@ -256,9 +256,9 @@ server {
 
 | 서비스   | 배포 스크립트        | PM2 프로세스 관리 파일        |
 | ----- | -------------- | --------------------- |
-| 프론트엔드 | `fe_deploy.sh` | `ecosystem.config.js` |
-| 백엔드   | `be_deploy.sh` | `ecosystem.config.js` |
-| AI 서버 | `ai_deploy.sh` | `ecosystem.config.js` |
+| 프론트엔드 | [fe_deploy.sh](https://github.com/100-hours-a-week/2-hertz-wiki/wiki/BigBang-%EB%B0%B0%ED%8F%AC-%EC%8A%A4%ED%81%AC%EB%A6%BD%ED%8A%B8(*_deploy.sh)#1-frontend-nextjs) | [ecosystem.config.js [Monolithic]](https://github.com/100-hours-a-week/2-hertz-wiki/wiki/BigBang-%EB%B0%B0%ED%8F%AC-%EC%8A%A4%ED%81%AC%EB%A6%BD%ED%8A%B8(*_deploy.sh)#1-spring-boot--nextjs) |
+| 백엔드   | [be_deploy.sh](https://github.com/100-hours-a-week/2-hertz-wiki/wiki/BigBang-%EB%B0%B0%ED%8F%AC-%EC%8A%A4%ED%81%AC%EB%A6%BD%ED%8A%B8(*_deploy.sh)#2-backend-spring-boot) | - |
+| AI 서버 | [ai_deploy.sh](https://github.com/100-hours-a-week/2-hertz-wiki/wiki/BigBang-%EB%B0%B0%ED%8F%AC-%EC%8A%A4%ED%81%AC%EB%A6%BD%ED%8A%B8(*_deploy.sh)#3-ai-fastapi-pm2) | [ecosystem.config.js [AI]](https://github.com/100-hours-a-week/2-hertz-wiki/wiki/BigBang-%EB%B0%B0%ED%8F%AC-%EC%8A%A4%ED%81%AC%EB%A6%BD%ED%8A%B8(*_deploy.sh)#2-fastapi--chromadb) |
 
 > 배포 성공 여부는 각 애플리케이션의 Health Check API를 통해서 확인 후, Discord Webhook을 통한 알림으로 처리됨
 
@@ -277,13 +277,6 @@ server {
 - 향후 QA 및 운영 안정성을 확보하기 어려움
 
 이러한 점을 고려하여, **개발과 운영을 분리하여 독립적인 배포 및 검증이 가능한 이중 환경 구성**으로 전략을 수정하였습니다.
-
-#### 개발 환경 Compute Instance 구성
-
-| **구성 항목**     | **초기 설계**     | **조정 후 사양**   | **조정 사유**              |
-| ------------- | ------------- | ------------- | ---------------------- |
-| Monolithic 서버 | e2-standard-4 | e2-medium     | 테스트 트래픽 기준으로 충분한 성능 확보 |
-| AI 서버         | e2-standard-4 | e2-standard-2 | 낮은 추론 빈도 및 오프라인 처리 구조  |
 
 ### 6.2 소스 배포 방식 개선 (FTP → Git 기반)
 
