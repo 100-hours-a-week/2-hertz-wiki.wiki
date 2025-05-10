@@ -256,9 +256,9 @@ server {
 
 | 서비스   | 배포 스크립트        | PM2 프로세스 관리 파일        |
 | ----- | -------------- | --------------------- |
-| 프론트엔드 | [fe_deploy.sh](https://github.com/100-hours-a-week/2-hertz-wiki/wiki/BigBang-%EB%B0%B0%ED%8F%AC-%EC%8A%A4%ED%81%AC%EB%A6%BD%ED%8A%B8(*_deploy.sh)#1-frontend-nextjs) | [ecosystem.config.js [Monolithic]](https://github.com/100-hours-a-week/2-hertz-wiki/wiki/BigBang-%EB%B0%B0%ED%8F%AC-%EC%8A%A4%ED%81%AC%EB%A6%BD%ED%8A%B8(*_deploy.sh)#1-spring-boot--nextjs) |
-| 백엔드   | [be_deploy.sh](https://github.com/100-hours-a-week/2-hertz-wiki/wiki/BigBang-%EB%B0%B0%ED%8F%AC-%EC%8A%A4%ED%81%AC%EB%A6%BD%ED%8A%B8(*_deploy.sh)#2-backend-spring-boot) | - |
-| AI 서버 | [ai_deploy.sh](https://github.com/100-hours-a-week/2-hertz-wiki/wiki/BigBang-%EB%B0%B0%ED%8F%AC-%EC%8A%A4%ED%81%AC%EB%A6%BD%ED%8A%B8(*_deploy.sh)#3-ai-fastapi-pm2) | [ecosystem.config.js [AI]](https://github.com/100-hours-a-week/2-hertz-wiki/wiki/BigBang-%EB%B0%B0%ED%8F%AC-%EC%8A%A4%ED%81%AC%EB%A6%BD%ED%8A%B8(*_deploy.sh)#2-fastapi--chromadb) |
+| 프론트엔드 | 🔗 [fe_deploy.sh](https://github.com/100-hours-a-week/2-hertz-wiki/wiki/BigBang-%EB%B0%B0%ED%8F%AC-%EC%8A%A4%ED%81%AC%EB%A6%BD%ED%8A%B8(*_deploy.sh)#1-frontend-nextjs) | 🔗 [ecosystem.config.js [Monolithic]](https://github.com/100-hours-a-week/2-hertz-wiki/wiki/BigBang-%EB%B0%B0%ED%8F%AC-%EC%8A%A4%ED%81%AC%EB%A6%BD%ED%8A%B8(*_deploy.sh)#1-spring-boot--nextjs) |
+| 백엔드   | 🔗 [be_deploy.sh](https://github.com/100-hours-a-week/2-hertz-wiki/wiki/BigBang-%EB%B0%B0%ED%8F%AC-%EC%8A%A4%ED%81%AC%EB%A6%BD%ED%8A%B8(*_deploy.sh)#2-backend-spring-boot) | - |
+| AI 서버 | 🔗 [ai_deploy.sh](https://github.com/100-hours-a-week/2-hertz-wiki/wiki/BigBang-%EB%B0%B0%ED%8F%AC-%EC%8A%A4%ED%81%AC%EB%A6%BD%ED%8A%B8(*_deploy.sh)#3-ai-fastapi-pm2) | 🔗 [ecosystem.config.js [AI]](https://github.com/100-hours-a-week/2-hertz-wiki/wiki/BigBang-%EB%B0%B0%ED%8F%AC-%EC%8A%A4%ED%81%AC%EB%A6%BD%ED%8A%B8(*_deploy.sh)#2-fastapi--chromadb) |
 
 > 배포 성공 여부는 각 애플리케이션의 Health Check API를 통해서 확인 후, Discord Webhook을 통한 알림으로 처리됨
 
