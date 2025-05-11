@@ -53,8 +53,8 @@
 
 | 역할         | 용도             | 머신 타입         | OS               | 디스크  |
 | ---------- | -------------- | ------------- | ---------------- | ---- |
-| App Server | WEB + WAS + DB | e2-standard-2 | Ubuntu 22.04 LTS | 50GB |
-| AI Server  | AI 모델 서비스      | e2-standard-4 | Ubuntu 22.04 LTS | 50GB |
+| App Server | WEB + WAS + DB | e2-standard-2 | Ubuntu 22.04 LTS | 80GB |
+| AI Server  | AI 모델 서비스      | e2-standard-4 | Ubuntu 22.04 LTS | 80GB |
 
 #### Development 환경 (프로젝트: `Tuning-DEV-01`)
 
