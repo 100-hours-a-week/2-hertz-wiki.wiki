@@ -49,9 +49,12 @@ tuning/
 ├── core/
 │   ├── prompt_templates/
 │   │   └── tuning_report_prompt.py   # 뉴스 생성 프롬프트 템플릿
-│   ├── database.py                   # 데이터베이스 설정
+│   ├── cache.py                      # 캐싱 메커니즘
+│   ├── embedding.py               # embedding 관리
+│   ├── enum_process.py               # enum 변환 관리
+│   ├── matching_score.py             # 매칭 스코어 계산 관리
 │   ├── privacy_manager.py            # 개인정보 보호 관리
-│   └── cache.py                      # 캐싱 메커니즘
+│   └── vector_database.py            # 벡터 데이터베이스 설정
 │
 ├── schemas/
 │   ├── user_schema.py                # 사용자 데이터 스키마
