@@ -32,20 +32,64 @@ TUNING은 Next.js 15 App Router 기반의 모바일 특화 웹 애플리케이�
 
 ### 1) 프론트엔드 설계 과정
 
-[**💌 기술 스택 선정**](https://github.com/100-hours-a-week/2-hertz-wiki/wiki/%5BFE%5D-%EA%B8%B0%EC%88%A0%EC%8A%A4%ED%83%9D-%EC%84%A0%EC%A0%95)
-<br>
+### [**1. 기술 스택 선정**](https://github.com/100-hours-a-week/2-hertz-wiki/wiki/%5BFE%5D-%EA%B8%B0%EC%88%A0%EC%8A%A4%ED%83%9D-%EC%84%A0%EC%A0%95)
 
-[**📊 유저 플로우 차트 작성**](https://github.com/100-hours-a-week/2-hertz-wiki/wiki/%5BFE%5D-%EC%9C%A0%EC%A0%80-%ED%94%8C%EB%A1%9C%EC%9A%B0-%EC%B0%A8%ED%8A%B8-%EC%9E%91%EC%84%B1)
-<br />
+### [**2. 유저 플로우 차트 작성**](https://github.com/100-hours-a-week/2-hertz-wiki/wiki/%5BFE%5D-%EC%9C%A0%EC%A0%80-%ED%94%8C%EB%A1%9C%EC%9A%B0-%EC%B0%A8%ED%8A%B8-%EC%9E%91%EC%84%B1)
 
-[**💾 프로젝트 도메인 테크스펙**](https://github.com/100-hours-a-week/2-hertz-wiki/wiki/%5BFE%5D-%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EB%8F%84%EB%A9%94%EC%9D%B8-%ED%85%8C%ED%81%AC%EC%8A%A4%ED%8E%99-%EC%9E%91%EC%84%B1)
+### [**3. 프로젝트 도메인 테크스펙**](https://github.com/100-hours-a-week/2-hertz-wiki/wiki/%5BFE%5D-%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EB%8F%84%EB%A9%94%EC%9D%B8-%ED%85%8C%ED%81%AC%EC%8A%A4%ED%8E%99-%EC%9E%91%EC%84%B1)
 
 ---
 
 ### 2) 개발 일정
 | 기간 | 주요 작업 | 이슈 |
 |------|-------------|----|
-| 25.04.28 ~ 25.05.09 | 개발 환경 세팅 / UI 구현 및 1차 MVP 개발 / 첫 프로덕트 릴리즈 | [개발환경 세팅](https://github.com/100-hours-a-week/2-hertz-fe/issues/2#issue-3024689732)|
+| 25.04.28 ~ 25.05.18 | 개발 환경 세팅 / UI 구현 및 v1 MVP 개발 / 첫 프로덕트 릴리즈 | [개발환경 세팅](https://github.com/100-hours-a-week/2-hertz-fe/issues/2#issue-3024689732)|
+| 25.05.19 ~ 25.06.05 | v2 기능 구현 개발 | |
+
+---
+
+### 📁 폴더 구조 개요
+- `app/` - 라우팅, SSR 처리, layout.tsx 기반 구조
+- `components/` - 공통 UI 컴포넌트
+- `features/` - 도메인별 로직 
+- `lib/api/` - API 모듈 및 wrapper
+- `lib/utils/` - 유틸 함수, Enum 매핑 등
+
+---
+
+### **💬 Git 브랜치 전략**
+
+|**브랜치**|**역할**|
+|---|---|
+|main|운영 기준 브랜치|
+|dev|기능 개발 통합 브랜치|
+
+|**브랜치 타입**|**네이밍 패턴**|
+|---|---|
+|기능 추가|feature/#이슈번호|
+|버그 수정|bug/#이슈번호|
+|리팩토링|refactor/#이슈번호|
+
+---
+
+### 💬 커밋 컨벤션
+[커밋 컨벤션 룰](https://github.com/100-hours-a-week/2-hertz-wiki/wiki/%EC%BB%A4%EB%B0%8B-%EC%BB%A8%EB%B2%A4%EC%85%98)
+
+|**태그 (타입)**|**의미**|**예시**|
+|---|---|---|
+|feat|✨ 새로운 기능 추가|feat: 로그인 페이지 구현|
+|fix|🛠️ 버그 수정|fix: 회원가입 오류 수정|
+|docs|📝 문서, 주석, README 수정|docs: API 명세 문서 업데이트|
+|style|🎨 코드 포맷팅 (기능 변화 없음)|style: prettier 적용 및 코드 정리|
+|refactor|♻️ 코드 리팩토링 (기능 변화 없음)|refactor: 로그인 로직 리팩토링|
+|perf|⚡ 성능 개선|perf: 이미지 lazy loading 적용|
+|test|✅ 테스트 코드 추가/수정|test: 유닛 테스트 케이스 추가|
+|chore|🔧 빌드/배포/환경설정 수정|chore: eslint 설정 추가|
+|revert|⏪ 이전 커밋 되돌리기|revert: "feat: 로그인 기능 추가"|
+
+---
+
+
 
 
 ## 목차
