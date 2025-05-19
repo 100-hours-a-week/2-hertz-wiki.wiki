@@ -15,11 +15,11 @@
 -- | -- | --
 /api/v1/users | POST | 회원가입시 벡터 DB 추가
 /api/v1/tuning?userId={userId} | GET | 튜닝 추천
-/api/v2/tuning?userId={userId}&category={category} | GET | 카테고리별 튜닝 추천
+/api/v2/users/{userId} | DELETE | 회원탈퇴시 벡터 DB 삭제
 /api/v2/report | POST | 매칭된 두 사용자의 정보를 기반으로 튜닝 리포트를 생성
+/api/v2/tuning?userId={userId}&category={category} | GET | 카테고리별 튜닝 추천
 /api/v3/cleanbot | POST | 대화 내용 입력시 부적절한 내용 감지
 /api/v3/users | PUT | 회원정보수정시 벡터 DB 수정
-/api/v3/users/{userId} | DELETE | 회원탈퇴시 벡터 DB 삭제
 
 <br>
 
@@ -151,7 +151,7 @@ class ErrorResponse(BaseModel):
 
 > API 역할 및 연동 관계 다이어그램
 
-<img width="635" alt="스크린샷 2025-04-28 22 31 09" src="https://github.com/user-attachments/assets/f32ec8e8-39d6-4658-8eb5-b7cedf235838" />
+<img width="733" alt="스크린샷 2025-05-19 22 47 48" src="https://github.com/user-attachments/assets/13d3781d-cfb2-454f-bc86-7b7c204dd8fd" />
 
 
 ### 1. Embedding API (`/api/v1/users`)
@@ -270,6 +270,15 @@ _참조 : [사용자 정보 관련 ENUM 데이터](https://github.com/100-hours-
 ```
 * `userIdList` : 매칭점수가 높은 순으로 최대 100명까지의 리스트
 
+### `/api/v2/users/{user_id}` - DELETE
+> 유저가 회원탈퇴시 임베딩 벡터를 삭제
+#### Response
+```
+{
+    "code" : "EMBEDDING_DELETE_SUCCESS",
+    "data" : null
+}
+```
 ### `/api/v2/report` - POST
 > 매칭된 두 유저의 정보로부터 튜닝 리포트를 생성
 #### Request
@@ -377,15 +386,6 @@ _참조 : [사용자 정보 관련 ENUM 데이터](https://github.com/100-hours-
 }
 ```
 
-### `/api/v3/users/{user_id}` - DELETE
-> 유저가 회원탈퇴시 임베딩 벡터를 삭제
-#### Response
-```
-{
-    "code" : "EMBEDDING_DELETE_SUCCESS",
-    "data" : null
-}
-```
 
 #### FUNCTION_NAME 리스트
 
@@ -393,11 +393,11 @@ _참조 : [사용자 정보 관련 ENUM 데이터](https://github.com/100-hours-
 |----------|----------|------|
 | POST | `/api/v1/users` | EMBEDDING_REGISTER
 | GET | `/api/v1/tuning?userId={userId}` | TUNING
+| DELETE | `/api/v2/users/{userId}` | EMBEDDING_DELETE
+| POST | `/api/v2/report`  | TUNING_REPORT
 | GET | `/api/v2/tuning?userId={userId}&category={category}` | TUNING
 | POST | `/api/v3/cleanbot` | CENSORED
-| POST | `/api/v2/report`  | TUNING_REPORT
 | PUT | `/api/v3/users` | EMBEDDING_MODIFY
-| DELETE | `/api/v3/users/{userId}` | EMBEDDING_DELETE
 
 
 <br>
