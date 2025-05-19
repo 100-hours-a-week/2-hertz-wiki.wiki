@@ -15,9 +15,9 @@
 -- | -- | --
 /api/v1/users | POST | 회원가입시 벡터 DB 추가
 /api/v1/tuning?userId={userId} | GET | 튜닝 추천
-/api/v2/users/{userId} | DELETE | 회원탈퇴시 벡터 DB 삭제
 /api/v2/report | POST | 매칭된 두 사용자의 정보를 기반으로 튜닝 리포트를 생성
-/api/v2/tuning?userId={userId}&category={category} | GET | 카테고리별 튜닝 추천
+/api/v2/users/{userId} | DELETE | 회원탈퇴시 벡터 DB 삭제
+/api/v3/tuning?userId={userId}&category={category} | GET | 카테고리별 튜닝 추천
 /api/v3/cleanbot | POST | 대화 내용 입력시 부적절한 내용 감지
 /api/v3/users | PUT | 회원정보수정시 벡터 DB 수정
 
@@ -102,6 +102,8 @@ class TuningReport(BaseModel):
 # 채팅 클린봇
 class CensoringChat(BaseModel):
     text: str
+
+
 ```
 
 ### 공통출력스키마
@@ -116,15 +118,16 @@ class TuningResponse(BaseModel):
     code: str
     data: Dict[List[int]]
 
+# 튜닝 리포트
+class TuningReportResponse(BaseModel):
+    code: str
+    data: Dict[str, str]
+
 # 채팅 클린봇
 class CensoringChatResponse(BaseModel):
     code: str
     data: Dict[bool]
 
-# 튜닝 리포트
-class TuningReportResponse(BaseModel):
-    code: str
-    data: Dict[str, str]
 ```
 
 ### 예외응답스키마
@@ -162,7 +165,18 @@ class ErrorResponse(BaseModel):
 - **ChromaDB 연동**: 
   - 생성된 벡터 데이터 저장
 
-### 2. Tuning API (`/api/v2/tuning?userId={userId}&category={category}`)
+
+### 2. News API (`/api/v2/report`)
+- **주요 기능**: 매칭 결과 콘텐츠 생성
+- **핵심 역할**:
+  - 매칭된 사용자 정보 기반 뉴스 형식 리포트 생성
+  - 매일 특정시간대에 튜닝 리포트 제공
+- **연동 특징**:
+  - Tuning API의 매칭 결과 활용
+  - 흥미로운 매칭 스토리 콘텐츠화
+
+
+### 3. Tuning API (`/api/v3/tuning?userId={userId}&category={category}`)
 - **주요 기능**: 관심사 기반 카테고리별 유사한 사용자 매칭 프로세스
 - **핵심 역할**:
   - 유사도 기반 매칭 알고리즘 구현
@@ -172,15 +186,6 @@ class ErrorResponse(BaseModel):
   - 사용자 간 최적의 매칭 후보 조회
 - _**`/api/v1/tuning?userId={userId}` 버전**: 카테고리 분류 미적용된 사용자 매칭 프로세스_
 
-
-### 3. News API (`/api/v2/report`)
-- **주요 기능**: 매칭 결과 콘텐츠 생성
-- **핵심 역할**:
-  - 매칭된 사용자 정보 기반 뉴스 형식 리포트 생성
-  - 매일 특정시간대에 튜닝 리포트 제공
-- **연동 특징**:
-  - Tuning API의 매칭 결과 활용
-  - 흥미로운 매칭 스토리 콘텐츠화
 
 ### 4. Censoring API (`/api/v3/cleanbot`)
 - **주요 기능**: 대화 내용 필터링
@@ -208,6 +213,8 @@ class ErrorResponse(BaseModel):
 ## API 호출 및 응답 예시
 
 _참조 : [사용자 정보 관련 ENUM 데이터](https://github.com/100-hours-a-week/2-hertz-wiki/wiki/%EC%82%AC%EC%9A%A9%EC%9E%90-%EC%A0%95%EB%B3%B4-%EA%B4%80%EB%A0%A8-ENUM-%EB%8D%B0%EC%9D%B4%ED%84%B0)_
+
+
 ### `/api/v1/users` - POST
 > 유저의 개인정보, 키워드, 관심사를 임베딩 벡터화하기 위한 회원 정보 수집
 #### Request
@@ -257,7 +264,7 @@ _참조 : [사용자 정보 관련 ENUM 데이터](https://github.com/100-hours-
 }
 ```
 
-### `/api/v1/tuning?userId={userId}`, `/api/v2/tuning?userId={userId}&category={category}` - GET
+### `/api/v1/tuning?userId={userId}`, `/api/v3/tuning?userId={userId}&category={category}` - GET
 > 유저가 매칭 추천을 원할시 같은 조직 내 유저 중 매칭점수가 높은 순으로 정렬하여 결과 반환
 #### Response
 ```
@@ -270,15 +277,6 @@ _참조 : [사용자 정보 관련 ENUM 데이터](https://github.com/100-hours-
 ```
 * `userIdList` : 매칭점수가 높은 순으로 최대 100명까지의 리스트
 
-### `/api/v2/users/{user_id}` - DELETE
-> 유저가 회원탈퇴시 임베딩 벡터를 삭제
-#### Response
-```
-{
-    "code" : "EMBEDDING_DELETE_SUCCESS",
-    "data" : null
-}
-```
 ### `/api/v2/report` - POST
 > 매칭된 두 유저의 정보로부터 튜닝 리포트를 생성
 #### Request
@@ -332,6 +330,15 @@ _참조 : [사용자 정보 관련 ENUM 데이터](https://github.com/100-hours-
 * `title` : 생성된 튜닝 리포트의 제목
 * `content`: 생성된 튜닝 리포트의 내용(마크다운 형식)
 
+### `/api/v2/users/{user_id}` - DELETE
+> 유저가 회원탈퇴시 임베딩 벡터를 삭제
+#### Response
+```
+{
+    "code" : "EMBEDDING_DELETE_SUCCESS",
+    "data" : null
+}
+```
 
 ### `/api/v3/cleanbot` - POST
 > 대화 내용 입력시 부적절한 내용 감지
@@ -395,7 +402,7 @@ _참조 : [사용자 정보 관련 ENUM 데이터](https://github.com/100-hours-
 | GET | `/api/v1/tuning?userId={userId}` | TUNING
 | DELETE | `/api/v2/users/{userId}` | EMBEDDING_DELETE
 | POST | `/api/v2/report`  | TUNING_REPORT
-| GET | `/api/v2/tuning?userId={userId}&category={category}` | TUNING
+| GET | `/api/v3/tuning?userId={userId}&category={category}` | TUNING
 | POST | `/api/v3/cleanbot` | CENSORED
 | PUT | `/api/v3/users` | EMBEDDING_MODIFY
 
