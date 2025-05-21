@@ -12,61 +12,95 @@
 
 ```
 tuning/
-├── main.py
-├── api/
-│   ├── v1/
-│   │    ├── endpoints/
-│   │    │   ├── user_router.py            # 사용자 관련 엔드포인트
-│   │    │   ├── embedding_router.py       # 임베딩 관련 엔드포인트
-│   │    │   └── tuning_router.py          # 튜닝(매칭) 관련 엔드포인트
-│   │    └── controllers/
-│   │        ├── user_controller.py
-│   │        ├── embedding_controller.py
-│   │        └── tuning_controller.py
-│   ├── v2/
-│   │    ├── endpoints/
-│   │    │   └── tuning_report_router.py   # 튜닝리포트(뉴스) 생성 관련 엔드포인트
-│   │    └── controllers/
-│   │        └── tuning_report_controller.py
-│   └── v3/
-│        ├── endpoints/
-│        │   └── cleanbot_router.py        # 채팅클린봇 관련 엔드포인트
-│        └── controllers/
-│            └── cleanbot_controller.py
+├── README.md
 │
-├── services/
-│   ├── user_service.py               # 사용자 관리 서비스
-│   ├── embedding_service.py          # 임베딩 벡터 생성 서비스
-│   ├── tuning_service.py             # 매칭 알고리즘 서비스
-│   ├── tuning_report_service.py      # 뉴스 콘텐츠 생성 서비스
-│   └── cleanbot_service.py           # 대화 모니터링 서비스
+├── app-report     # 튜닝리포트(뉴스)
+│   ├── api
+│   │   ├── controllers
+│   │   │   └── tuning_report_controller.py
+│   │   └── endpoints
+│   │       └── tuning_report_router.py
+│   ├── core
+│   │   ├── enum_process.py
+│   │   └── prompt_templates
+│   │       └── tuning_report_prompt.py
+│   ├── main.py
+│   ├── models
+│   │   └── qwen_loader.py
+│   ├── schemas
+│   │   └── tuning_schema.py
+│   ├── services
+│   │   └── tuning_report_service.py
+│   └── utils
+│       ├── error_handler.py
+│       └── logger.py
 │
-├── models/
-│   ├── sbert_loader.py               # 임베딩 모델 로드
-│   ├── qwen_loader.py                # 튜닝리포트(뉴스) 생성 모델 로드
-│   └── kcelectra_loader.py           # 채팅클린봇 모델 로드
+└── app-tuning     # 튜닝(매칭) 
+│   ├── api
+│   │   ├── controllers
+│   │   │   ├── tuning_controller.py
+│   │   │   └── user_controller.py
+│   │   └── endpoints
+│   │       ├── health_router.py
+│   │       ├── monitoring_router.py
+│   │       ├── tuning_router.py
+│   │       └── user_router.py
+│   ├── core
+│   │   ├──  vector_database
+│   │   │   ├── __init__.py
+│   │   │   ├── client.py
+│   │   │   ├── collections.py
+│   │   │   ├── user_ops.py
+│   │   │   └── similarity_ops.py
+│   │   ├── embedding.py
+│   │   ├── enum_process.py
+│   │   ├── matching_score.py
+│   │   ├── matching_score_optimized.py
+│   │   └── vector_database.py
+│   ├── main.py
+│   ├── models
+│   │   └── sbert_loader.py
+│   ├── requirements-dev.txt
+│   ├── requirements.txt
+│   ├── schemas
+│   │   ├── embedding_schema.py
+│   │   ├── tuning_schema.py
+│   │   └── user_schema.py
+│   ├── services
+│   │   ├── tuning_service.py
+│   │   └── user_service.py
+│   └── utils
+│       ├── error_handler.py
+│       └── logger.py
 │
-├── core/
-│   ├── prompt_templates/
-│   │   └── tuning_report_prompt.py   # 뉴스 생성 프롬프트 템플릿
-│   ├── cache.py                      # 캐싱 메커니즘
-│   ├── embedding.py                  # embedding 관리
-│   ├── enum_process.py               # enum 변환 관리
-│   ├── matching_score.py             # 매칭 스코어 계산 관리
-│   ├── privacy_manager.py            # 개인정보 보호 관리
-│   └── vector_database.py            # 벡터 데이터베이스 설정
-│
-├── schemas/
-│   ├── user_schema.py                # 사용자 데이터 스키마
-│   ├── embedding_schema.py           # 임베딩 관련 스키마
-│   ├── matching_schema.py            # 매칭 관련 스키마
-│   ├── tuning_report_schema.py       # 튜닝리포트(뉴스) 관련 스키마
-│   └── cleanbot_schema.py            # 클린봇 관련 스키마
-│
-└── utils/
-    ├── logger.py                     # 로깅 유틸리티
-    ├── error_handler.py              # 에러 핸들링
-    └── privacy_validator.py          # 개인정보 검증 유틸리티
+└── app-moderation     # 채팅클린봇
+    ├── api
+    │   ├── controllers
+    │   │   ├── report_router.py
+    │   │   └── moderation_controller.py
+    │   └── endpoints
+    │       ├── health_router.py
+    │       ├── monitoring_router.py
+    │       ├── report_router.py
+    │       └── moderation_router.py
+    ├── core
+    │   ├── report.py
+    │   ├── moderation.py
+    │   └── validation.py
+    ├── main.py
+    ├── models
+    │   └── koelectra_loader.py
+    ├── requirements-dev.txt
+    ├── requirements.txt
+    ├── schemas
+    │   ├── report_schema.py
+    │   └── moderation_schema.py
+    ├── services
+    │   ├── report_service.py
+    │   └── moderation_service.py
+    └── utils
+        ├── error_handler.py
+        └── logger.py
 ```
 
 <br>
