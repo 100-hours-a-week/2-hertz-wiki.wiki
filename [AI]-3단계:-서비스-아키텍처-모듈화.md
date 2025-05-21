@@ -50,8 +50,8 @@ tuning/
 │   │   │   ├── __init__.py
 │   │   │   ├── client.py
 │   │   │   ├── collections.py
-│   │   │   ├── user_ops.py
-│   │   │   └── similarity_ops.py
+│   │   │   ├── user_repository.py
+│   │   │   └── similarity_repository.py
 │   │   ├── embedding.py
 │   │   ├── enum_process.py
 │   │   ├── matching_score.py
