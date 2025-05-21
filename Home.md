@@ -58,9 +58,10 @@ TUNING은 단순한 사용자 소개를 넘어 지속 가능한 관계 형성과
 |------|------|
 | Frontend | Next.js, TypeScript, TailwindCSS, Zustand, Tanstack Query, Axios, Shadcn/ui, Turbopack, Webpack, Next.js App Router |
 | Backend | Spring Boot(Java), Socket.io, Fast API |
-| AI/ML | Ex) Python, Pandas, scikit-learn |
+| AI/ML | Python, Numpy, scikit-learn |
 | Database | VectorDB, MySQL, Redis |
-| DevOps | Ex) GitHub Actions, Docker, Nginx, AWS |
+| DevOps | GitHub Actions, Docker, k8s, Nginx, AWS, GCP |
+| Monitoring | Prometheus, Grafana, Signoz |
 | 기타 | Figma, Notion, Google Docs, Discord|
 
 <br>
@@ -69,10 +70,12 @@ TUNING은 단순한 사용자 소개를 넘어 지속 가능한 관계 형성과
 
 | 기간 | 주요 작업 |
 |------|-----------|
-| 03/31 ~ MM/DD | 기획 |
-| MM/DD ~ MM/DD | 디자인 |
-| MM/DD ~ MM/DD | 개발 |
-| MM/DD ~ MM/DD | 테스팅 및 배포 |
+| 03/31 ~ 04/11 | 기획 |
+| 04/14 ~ 04/25 | 디자인 |
+| 04/28 ~ 05/11 | MVP 개발 |
+| 05/12 -> 05/19 | v1 배포 |
+| 05/19 ~ MM/DD | 1v 유지보수 & v2 개발 |
+
 
 <br>
 
