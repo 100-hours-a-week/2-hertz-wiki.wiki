@@ -23,3 +23,10 @@ TUNING 서비스는 AWS와 GCP 클라우드를 혼합하여, 비용 최적화와
 | 🔗 **[5단계: Kubeadm 오케스트레이션 설계](https://github.com/100-hours-a-week/2-hertz-wiki/wiki/%5BCL%5D-Kubeadm-%EC%98%A4%EC%BC%80%EC%8A%A4%ED%8A%B8%EB%A0%88%EC%9D%B4%EC%85%98-%EB%B0%B0%ED%8F%AC-%EC%84%A4%EA%B3%84)**<br> 📄 Kubeadm 오케스트레이션 도입 배경 및 설계 설명서<br> 📄 오케스트레이션 설계 명세<br> 📄 AWS 최종 비용 산정<br> 📄 GCP 최종 비용 산정 | -                                                                                                                                                                                       | -                                                                                                                                                                                         |
 | 🔗🔹 **[6단계: Managed Kubernetes(EKS) 설계](https://github.com/100-hours-a-week/2-hertz-wiki/wiki/%5BCL%5D-Managed-Kubernetes(EKS)-%EA%B8%B0%EB%B0%98-%EB%B0%B0%ED%8F%AC-%EC%84%A4%EA%B3%84)**<br> 📄 Managed Kubernetes 도입 배경 및 설계 설명서<br> 📄 Kubernetes 리소스 명세서<br> 📄 AWS 최종 비용 산정<br> 📄 GCP 최종 비용 산정            | -                                                                                                                                                                                       | -                                                                                                                                                                                         |
 
+---
+
+## 🔔 비용알림 설정
+
+🔗 [GCP 비용알림 Discord 봇 (With. Cloud Run & Pub/Sub)](https://github.com/DDongu/discord-GCP-billing-notification-bot)
+
+🔗 [AWS 비용알림 Discord 봇 (With. Lambda & Amazon EventBridge Scheduler)](https://github.com/DDongu/discord-AWS-billing-notification-bot)
