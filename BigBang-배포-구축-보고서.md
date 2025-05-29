@@ -81,7 +81,7 @@
 | -------------- | -------------------------- | ------------------------------- |
 | OS             | Ubuntu 22.04               | LTS 버전 운영체제                     |
 | Node.js        | 22.x                       | 프론트엔드 빌드 및 pm2 실행용 런타임          |
-| npm            | 10.x                       | Node.js 패키지 매니저                 |
+| pnpm            | 10.x                       | Node.js 패키지 매니저                 |
 | Java (OpenJDK) | 21 (Ubuntu OpenJDK 21.0.7) | Spring Boot 기반 백엔드 애플리케이션 실행 환경 |
 | Nginx          | 최신 (apt 패키지 기준)            | 리버스 프록시 및 SSL 처리                |
 | Spring Boot    | JAR 실행 (내장 톰캣)             | 백엔드 API 서버                      |
