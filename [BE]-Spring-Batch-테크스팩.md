@@ -112,5 +112,4 @@ public JobExecutionListener jobLoggerListener() {
 </ul>
 </li>
 </ul>
-<hr>
 <!-- notionvc: d153c5c8-f687-4ed7-b4de-6a90b1cacedf -->
