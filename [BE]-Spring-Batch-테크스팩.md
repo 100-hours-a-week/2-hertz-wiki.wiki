@@ -80,7 +80,7 @@
 </code></pre>
 </li>
 <li>
-`JobExecutionListener` 또는 `StepExecutionListener` 사용
+JobExecutionListener 또는 StepExecutionListener 사용
 <ul>
 <li>전체 Job의 성공/실패 여부를 한 번에 볼 수 있음</li>
 </ul>
