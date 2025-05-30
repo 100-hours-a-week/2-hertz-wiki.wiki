@@ -44,14 +44,12 @@
 <li>
 <p>Spring Batch 설계 구성</p>
 
-구성 요소 | 이름 | 설명
+구성<br>요소 | 이름 | 설명
 -- | -- | --
-Job | TuningReportVisibilityUpdateJob | 하나의 배치 작업 단위
-이 Job은 일정 주기로 실행되며, 공개되지 않은 튜닝 리포트를 찾아서 공개 처리함 |   |  
-Step | updateVisibilityStep | Job 내부에서 실제 작업이 수행되는 단위 단계
-한 Step은 Reader → Processor → Writer 순서로 구성됨 |   |  
-Reader | JpaPagingItemReader<TuningReport>  또는 JdbcPagingItemReader | DB에서 아직 공개되지 않은 리포트를 일정 개수씩 조회함
-
+**Job** | `TuningReportVisibilityUpdateJob` | 하나의 배치 작업 단위<br>이 Job은 일정 주기로 실행되며, 공개되지 않은 튜닝 리포트를 찾아서 공개 처리함 |
+**Step** | `updateVisibilityStep` | Job 내부에서 실제 작업이 수행되는 단위 단계<br>한 Step은 Reader → Processor → Writer 순서로 구성됨 | 
+**Reader** | `JpaPagingItemReader<TuningReport>`  또는 `JdbcPagingItemReader` | DB에서 아직 공개되지 않은 리포트를 일정 개수씩 조회함<br>조회 조건 : `is_visible = false` | 
+**Writer** | `ItemWriter<TuningReport>`  또는 `JpaItemWriter` | 읽어온 리포트들의 `is_visible` 값을 `true`로 변경함<br>배치 작업 종료 후 알림 서비스를 호출해 사용자에게 리포트가 공개되었다는<br> 메시지를 보냄 | 
 
 <ul>
 <li>각 파일에 하나의 역할만 부여하여 단일 책임</li>
@@ -82,7 +80,7 @@ Reader | JpaPagingItemReader<TuningReport>  또는 JdbcPagingItemReader | DB에
 </code></pre>
 </li>
 <li>
-<p>JobExecutionListener 또는 StepExecutionListener 사용</p>
+`JobExecutionListener` 또는 `StepExecutionListener` 사용
 <ul>
 <li>전체 Job의 성공/실패 여부를 한 번에 볼 수 있음</li>
 </ul>
@@ -101,14 +99,13 @@ public JobExecutionListener jobLoggerListener() {
 }
 </code></pre>
 </li>
-<li>
-<p>예외 종류</p>
-<ul>
-<li>알림 전송 실패 : NotificationSendException 후 skip()</li>
-<li>DB 저장 중 충돌 : OptimisticLockingFailureException → retry()로 감싸기</li>
-<li>Runtime Error : 로그 남기고 skipLimit 이내로 처리 (전체 Job이 멈추지 않도록 함)</li>
-</ul>
-</li>
+
+- 예외 종류
+  - 알림 전송 실패 : `NotificationSendException` 후 `skip()`
+  - DB 저장 중 충돌 : `OptimisticLockingFailureException` → `retry()`로 감싸기
+  - Runtime Error : 로그 남기고 `skipLimit` 이내로 처리 (전체 Job이 멈추지 않도록 함)
+
+
 </ul>
 </li>
 </ul>
