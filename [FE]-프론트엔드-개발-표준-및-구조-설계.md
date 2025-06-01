@@ -33,39 +33,39 @@
 <li>
 <p><strong>모바일 퍼스트 접근</strong></p>
 <ul>
-<li>웹 기반 사이트이지만 전체 사용자 경험의 중심이 모바일 환경이므로, <strong>Tailwind CSS</strong>의 기본 breakpoints(sm, md, lg, xl, 2xl)를 활용하여 <strong>모바일 우선 설계</strong>를 기본으로 한다</li>
-<li>웹 화면에서는 430px을 기본으로 한 반응형 모바일 레이아웃을 우선 구성하고, 이후 모바일 기기부터 데스크탑까지 점진적으로 확장하는 방식으로 구현한다</li>
+<li>웹 기반 사이트이지만 전체 사용자 경험의 중심이 모바일 환경이므로, <strong>Tailwind CSS</strong>의 기본 breakpoints(sm, md, lg, xl, 2xl)를 활용하여 <strong>모바일 우선 설계</strong>를 기본으로 한다.</li>
+<li>웹 화면에서는 430px을 기본으로 한 반응형 모바일 레이아웃을 우선 구성하고, 이후 모바일 기기부터 데스크탑까지 점진적으로 확장하는 방식으로 구현한다.</li>
 </ul>
 </li>
 <li>
 <p><strong>UX 중심 레이아웃 구성</strong></p>
 <ul>
-<li>핵심 콘텐츠(프로필 카드, 채팅창 등)는 <strong>flex</strong>와 <strong>grid</strong>를 적절히 조합하여 <strong>중앙 정렬</strong>, <strong>비율 기반 정렬</strong>, <strong>스크롤 가능 영역 분리</strong>를 통해 유연하게 구성한다</li>
-<li>키보드가 올라올 때에도 버튼이나 입력창이 가려지지 않도록 <code>safe-area-inset</code>과 <code>scrollIntoView()</code>등을 고려한 설계를 적용한다</li>
+<li>핵심 콘텐츠(프로필 카드, 채팅창 등)는 <strong>flex</strong>와 <strong>grid</strong>를 적절히 조합하여 <strong>중앙 정렬</strong>, <strong>비율 기반 정렬</strong>, <strong>스크롤 가능 영역 분리</strong>를 통해 유연하게 구성한다.</li>
+<li>키보드가 올라올 때에도 버튼이나 입력창이 가려지지 않도록 <code>safe-area-inset</code>과 <code>scrollIntoView()</code>등을 고려한 설계를 적용한다.</li>
 </ul>
 </li>
 <li>
 <p><strong>iOS 및 브라우저 호환 대응</strong></p>
 <ul>
-<li>iOS의 입력 시 확대되는 현상을 방지하기 위해 <code>&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no&quot;&gt;</code> 설정한다</li>
-<li>Safari, Chrome 등 다양한 모바일 브라우저에서도 일관된 스타일을 제공하기 위해 <strong>노치 영역 고려 (env(safe-area-inset-*))</strong>, 버튼 크기 확대, 폰트 크기 최소화 기준 등을 명확히 설정한다</li>
+<li>iOS의 입력 시 확대되는 현상을 방지하기 위해 <code>&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no&quot;&gt;</code> 설정한다.</li>
+<li>Safari, Chrome 등 다양한 모바일 브라우저에서도 일관된 스타일을 제공하기 위해 <strong>노치 영역 고려 (env(safe-area-inset-*))</strong>, 버튼 크기 확대, 폰트 크기 최소화 기준 등을 명확히 설정한다.</li>
 </ul>
 </li>
 <li>
 <p><strong>모바일 터치 인터랙션 최적화</strong></p>
 <ul>
-<li>버튼 및 클릭 가능한 영역은 최소 48px 이상으로 구성하여 <strong>터치 정확도</strong>를 높이고, hover 대신 active, focus-visible 스타일 중심으로 피드백을 제공한다</li>
-<li>빠르게 반응하는 <strong>로딩 스피너</strong>, <strong>토스트 피드백</strong>, <strong>로딩 스켈레톤</strong> 등을 통해 저사양 기기에서도 원활한 UX를 제공한다</li>
+<li>버튼 및 클릭 가능한 영역은 최소 48px 이상으로 구성하여 <strong>터치 정확도</strong>를 높이고, hover 대신 active, focus-visible 스타일 중심으로 피드백을 제공한다.</li>
+<li>빠르게 반응하는 <strong>로딩 스피너</strong>, <strong>토스트 피드백</strong>, <strong>로딩 스켈레톤</strong> 등을 통해 저사양 기기에서도 원활한 UX를 제공한다.</li>
 </ul>
 </li>
 </ul>
 <hr>
 <h2><strong>🧹 Lint 및 Formatting</strong></h2>
 <blockquote>
-<p><strong>코드 스타일의 일관성은 협업의 기본이자 유지보수성과 가독성의 핵심이기 때문에,</strong> ESLint, Prettier, lint-staged, husky를 조합하여 코드 품질과 일관성을 자동으로 보장하도록 제한을 적용한다</p>
+<p><strong>코드 스타일의 일관성은 협업의 기본이자 유지보수성과 가독성의 핵심이기 때문에,</strong> ESLint, Prettier, lint-staged, husky를 조합하여 코드 품질과 일관성을 자동으로 보장하도록 제한을 적용한다.</p>
 </blockquote>
 <h3><strong>1) Prettier: 코드 포맷팅 자동화</strong></h3>
-<p>코드를 저장할 때 자동 포맷팅되며, <code>tailwind-merge</code>, <code>prettier-plugin-tailwindcss</code>를 함께 사용하여 <strong>Tailwind 클래스 자동 정렬</strong>까지 처리한다</p>
+<p>코드를 저장할 때 자동 포맷팅되며, <code>tailwind-merge</code>, <code>prettier-plugin-tailwindcss</code>를 함께 사용하여 <strong>Tailwind 클래스 자동 정렬</strong>까지 처리한다.</p>
 <pre><code class="language-jsx">// .prettierrc
 {
   &quot;semi&quot;: true,                         // 세미콜론 사용
@@ -86,8 +86,8 @@
 <h3><strong>2) ESLint: 코드 품질 검사 및 버그 예방</strong></h3>
 <ul>
 <li>Next.js의 권장 설정(<code>next/core-web-vitals</code>, <code>next/typescript</code>)에 <code>@typescript-eslint</code>, <code>prettier</code> 플러그인을 조합하여 사용한다</li>
-<li><strong>불필요한 콘솔 로그</strong>, <strong>사용되지 않는 변수</strong> 등을 사전에 감지하여 실수를 줄인다</li>
-<li><code>eslint.config.mjs</code>는 <strong>Next.js v15+ 환경에 맞춘 Flat Config 방식</strong>으로 작성되어 있으며, TypeScript와 Prettier, React 관련 권장 규칙이 포함되어 있다</li>
+<li><strong>불필요한 콘솔 로그</strong>, <strong>사용되지 않는 변수</strong> 등을 사전에 감지하여 실수를 줄인다.</li>
+<li><code>eslint.config.mjs</code>는 <strong>Next.js v15+ 환경에 맞춘 Flat Config 방식</strong>으로 작성되어 있으며, TypeScript와 Prettier, React 관련 권장 규칙이 포함되어 있다.</li>
 </ul>
 <pre><code class="language-jsx">// eslint.config.mjs
 const eslintConfig = [
@@ -109,8 +109,8 @@ const eslintConfig = [
 </code></pre>
 <h3><strong>3) 자동화: 커밋 전 코드 검사 &amp; 포맷</strong></h3>
 <ul>
-<li><code>husky</code>와 <code>lint-staged</code>를 사용하여 커밋 전 아래 작업들이 자동 실행됩니다</li>
-<li>v1부터 배포되는 프로젝트 특성상 머지 후 CI/CD에서 배포를 실패하여 롤백을 하는 경우가 발생한 적이 있었는데, 실수로 스타일을 맞추지 않거나 ESLint 오류가 난 코드를 커밋하지 않도록 <strong>사전에 방지한다</strong></li>
+<li><code>husky</code>와 <code>lint-staged</code>를 사용하여 커밋 전 아래 작업들이 자동 실행된다.</li>
+<li>v1부터 배포되는 프로젝트 특성상 머지 후 CI/CD에서 배포를 실패하여 롤백을 하는 경우가 발생한 적이 있었는데, 실수로 스타일을 맞추지 않거나 ESLint 오류가 난 코드를 커밋하지 않도록 <strong>사전에 방지한다.</strong></li>
 </ul>
 <pre><code class="language-jsx">// lint-staged 설정 예시 (package.json 내부에 추가)
 &quot;lint-staged&quot;: {
@@ -129,8 +129,8 @@ const eslintConfig = [
 📖</p>
 <h3>기대 효과</h3>
 <ul>
-<li><code>Prettier</code> 설정뿐만 아니라 <code>eslint.config.mjs</code>를 직접 구성해보며 <strong>Next.js 최신 버전의 Flat Config 방식을 학습</strong>하고 적용하는 경험</li>
-<li>Husky와 lint-staged의 CI-like 자동화를 도입하면서, <strong>코드 리뷰 품질 향상 → 로직 중심 리뷰</strong>로 연결되도록 흐름을 개선한다
+<li><code>Prettier</code> 설정뿐만 아니라 <code>eslint.config.mjs</code>를 직접 구성해보며 <strong>Next.js 최신 버전의 Flat Config 방식을 학습</strong>하고 적용하는 경험한다.</li>
+<li>Husky와 lint-staged의 CI-like 자동화를 도입하면서, <strong>코드 리뷰 품질 향상 → 로직 중심 리뷰</strong>로 연결되도록 흐름을 개선한다.
 &lt;/aside&gt;</li>
 </ul>
 <hr>
@@ -148,11 +148,11 @@ const eslintConfig = [
 디렉토리 | kebab-case | user-profile/, channel-room/
 
 
-<p><strong>Chrome 기반 브라우저에 최적화</strong>되어 있으며, 핵심 기능은 WebKit 기반 브라우저(Safari)에서도 동일하게 동작하도록 검증한다</p>
+<p><strong>Chrome 기반 브라우저에 최적화</strong>되어 있으며, 핵심 기능은 WebKit 기반 브라우저(Safari)에서도 동일하게 동작하도록 검증한다.</p>
 <hr>
 <h3><strong>📱 실제 테스트 환경</strong></h3>
 <ul>
-<li>크로스 브라우징 테스트는 주기적으로 다음 환경에서 수행한다
+<li>크로스 브라우징 테스트는 주기적으로 다음 환경에서 수행한다.
 <ul>
 <li><strong>macOS + Chrome / Safari 최신</strong></li>
 <li><strong>Windows + Chrome / Edge</strong></li>
@@ -165,7 +165,7 @@ const eslintConfig = [
 <h2><strong>🔧 Polyfill 전략</strong></h2>
 <p><a href="https://toss.tech/article/smart-polyfills">https://toss.tech/article/smart-polyfills</a></p>
 <blockquote>
-<p>우리 프로젝트는 <strong>모바일 우선</strong>, <strong>최신 브라우저 중심(Chrome, Safari, Edge Chromium 등)</strong> 환경을 기본으로 하며, <strong>성능 최적화를 위해 필요한 Polyfill만 조건부로 적용한다</strong></p>
+<p>우리 프로젝트는 <strong>모바일 우선</strong>, <strong>최신 브라우저 중심(Chrome, Safari, Edge Chromium 등)</strong> 환경을 기본으로 하며, <strong>성능 최적화를 위해 필요한 Polyfill만 조건부로 적용한다.</strong></p>
 </blockquote>
 <h3><strong>1) 기본 전략: 최신 브라우저 + SWC 의존</strong></h3>
 <ul>
@@ -174,10 +174,10 @@ const eslintConfig = [
 </ul>
 <h3><strong>2) 필요할 경우 수동 Polyfill 적용</strong></h3>
 <ul>
-<li>구형 Safari나 Android WebView에서 오류가 발생할 경우, 직접 필요한 모듈만 import하여 대응한다</li>
-<li>최신 문법은 Next.js와 SWC가 자동으로 처리하며, 필요한 경우 직접 core-js, whatwg-fetch 등의 모듈을 import하여 대응한다</li>
+<li>구형 Safari나 Android WebView에서 오류가 발생할 경우, 직접 필요한 모듈만 import하여 대응한다.</li>
+<li>최신 문법은 Next.js와 SWC가 자동으로 처리하며, 필요한 경우 직접 core-js, whatwg-fetch 등의 모듈을 import하여 대응한다.</li>
 </ul>
-<pre><code class="language-jsx">// 예: Array.prototype.at 구버전 대응
+<pre><code class="language-jsx">// ex) Array.prototype.at 구버전 대응
 if (!Array.prototype.at) {
   Array.prototype.at = function (index) {
     return index &lt; 0 ? this[this.length + index] : this[index];
@@ -339,31 +339,31 @@ test('로그인 성공 후 메인 화면으로 이동한다', async ({ page }) =
 ## **📱 반응형 디자인 지원 전략**
 
 - **모바일 퍼스트 접근**
-    - 웹 기반 사이트이지만 전체 사용자 경험의 중심이 모바일 환경이므로, **Tailwind CSS**의 기본 breakpoints(sm, md, lg, xl, 2xl)를 활용하여 **모바일 우선 설계**를 기본으로 한다
-    - 웹 화면에서는 430px을 기본으로 한 반응형 모바일 레이아웃을 우선 구성하고, 이후 모바일 기기부터 데스크탑까지 점진적으로 확장하는 방식으로 구현한다
+    - 웹 기반 사이트이지만 전체 사용자 경험의 중심이 모바일 환경이므로, **Tailwind CSS**의 기본 breakpoints(sm, md, lg, xl, 2xl)를 활용하여 **모바일 우선 설계**를 기본으로 한다.
+    - 웹 화면에서는 430px을 기본으로 한 반응형 모바일 레이아웃을 우선 구성하고, 이후 모바일 기기부터 데스크탑까지 점진적으로 확장하는 방식으로 구현한다.
     
 - **UX 중심 레이아웃 구성**
-    - 핵심 콘텐츠(프로필 카드, 채팅창 등)는 **flex**와 **grid**를 적절히 조합하여 **중앙 정렬**, **비율 기반 정렬**, **스크롤 가능 영역 분리**를 통해 유연하게 구성한다
-    - 키보드가 올라올 때에도 버튼이나 입력창이 가려지지 않도록 `safe-area-inset`과 `scrollIntoView()`등을 고려한 설계를 적용한다
+    - 핵심 콘텐츠(프로필 카드, 채팅창 등)는 **flex**와 **grid**를 적절히 조합하여 **중앙 정렬**, **비율 기반 정렬**, **스크롤 가능 영역 분리**를 통해 유연하게 구성한다.
+    - 키보드가 올라올 때에도 버튼이나 입력창이 가려지지 않도록 `safe-area-inset`과 `scrollIntoView()`등을 고려한 설계를 적용한다.
     
 - **iOS 및 브라우저 호환 대응**
-    - iOS의 입력 시 확대되는 현상을 방지하기 위해 `<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">` 설정한다
-    - Safari, Chrome 등 다양한 모바일 브라우저에서도 일관된 스타일을 제공하기 위해 **노치 영역 고려 (env(safe-area-inset-*))**, 버튼 크기 확대, 폰트 크기 최소화 기준 등을 명확히 설정한다
+    - iOS의 입력 시 확대되는 현상을 방지하기 위해 `<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">` 설정한다.
+    - Safari, Chrome 등 다양한 모바일 브라우저에서도 일관된 스타일을 제공하기 위해 **노치 영역 고려 (env(safe-area-inset-*))**, 버튼 크기 확대, 폰트 크기 최소화 기준 등을 명확히 설정한다.
     
 - **모바일 터치 인터랙션 최적화**
-    - 버튼 및 클릭 가능한 영역은 최소 48px 이상으로 구성하여 **터치 정확도**를 높이고, hover 대신 active, focus-visible 스타일 중심으로 피드백을 제공한다
-    - 빠르게 반응하는 **로딩 스피너**, **토스트 피드백**, **로딩 스켈레톤** 등을 통해 저사양 기기에서도 원활한 UX를 제공한다
+    - 버튼 및 클릭 가능한 영역은 최소 48px 이상으로 구성하여 **터치 정확도**를 높이고, hover 대신 active, focus-visible 스타일 중심으로 피드백을 제공한다.
+    - 빠르게 반응하는 **로딩 스피너**, **토스트 피드백**, **로딩 스켈레톤** 등을 통해 저사양 기기에서도 원활한 UX를 제공한다.
 
 ---
 
 ## **🧹 Lint 및 Formatting**
 
-> **코드 스타일의 일관성은 협업의 기본이자 유지보수성과 가독성의 핵심이기 때문에,** ESLint, Prettier, lint-staged, husky를 조합하여 코드 품질과 일관성을 자동으로 보장하도록 제한을 적용한다
+> **코드 스타일의 일관성은 협업의 기본이자 유지보수성과 가독성의 핵심이기 때문에,** ESLint, Prettier, lint-staged, husky를 조합하여 코드 품질과 일관성을 자동으로 보장하도록 제한을 적용한다.
 > 
 
 ### **1) Prettier: 코드 포맷팅 자동화**
 
-코드를 저장할 때 자동 포맷팅되며, `tailwind-merge`, `prettier-plugin-tailwindcss`를 함께 사용하여 **Tailwind 클래스 자동 정렬**까지 처리한다
+코드를 저장할 때 자동 포맷팅되며, `tailwind-merge`, `prettier-plugin-tailwindcss`를 함께 사용하여 **Tailwind 클래스 자동 정렬**까지 처리한다.
 
 ```jsx
 // .prettierrc
@@ -389,9 +389,9 @@ test('로그인 성공 후 메인 화면으로 이동한다', async ({ page }) =
 
 ### **2) ESLint: 코드 품질 검사 및 버그 예방**
 
-- Next.js의 권장 설정(`next/core-web-vitals`, `next/typescript`)에 `@typescript-eslint`, `prettier` 플러그인을 조합하여 사용한다
-- **불필요한 콘솔 로그**, **사용되지 않는 변수** 등을 사전에 감지하여 실수를 줄인다
-- `eslint.config.mjs`는 **Next.js v15+ 환경에 맞춘 Flat Config 방식**으로 작성되어 있으며, TypeScript와 Prettier, React 관련 권장 규칙이 포함되어 있다
+- Next.js의 권장 설정(`next/core-web-vitals`, `next/typescript`)에 `@typescript-eslint`, `prettier` 플러그인을 조합하여 사용한다.
+- **불필요한 콘솔 로그**, **사용되지 않는 변수** 등을 사전에 감지하여 실수를 줄인다.
+- `eslint.config.mjs`는 **Next.js v15+ 환경에 맞춘 Flat Config 방식**으로 작성되어 있으며, TypeScript와 Prettier, React 관련 권장 규칙이 포함되어 있다.
 
 ```jsx
 // eslint.config.mjs
@@ -415,8 +415,8 @@ const eslintConfig = [
 
 ### **3) 자동화: 커밋 전 코드 검사 & 포맷**
 
-- `husky`와 `lint-staged`를 사용하여 커밋 전 아래 작업들이 자동 실행됩니다
-- v1부터 배포되는 프로젝트 특성상 머지 후 CI/CD에서 배포를 실패하여 롤백을 하는 경우가 발생한 적이 있었는데, 실수로 스타일을 맞추지 않거나 ESLint 오류가 난 코드를 커밋하지 않도록 **사전에 방지한다**
+- `husky`와 `lint-staged`를 사용하여 커밋 전 아래 작업들이 자동 실행된다.
+- v1부터 배포되는 프로젝트 특성상 머지 후 CI/CD에서 배포를 실패하여 롤백을 하는 경우가 발생한 적이 있었는데, 실수로 스타일을 맞추지 않거나 ESLint 오류가 난 코드를 커밋하지 않도록 **사전에 방지한다.**
 
 ```jsx
 // lint-staged 설정 예시 (package.json 내부에 추가)
@@ -438,8 +438,8 @@ const eslintConfig = [
 
 ### 📖 기대 효과
 
-- `Prettier` 설정뿐만 아니라 `eslint.config.mjs`를 직접 구성해보며 **Next.js 최신 버전의 Flat Config 방식을 학습**하고 적용하는 경험
-- Husky와 lint-staged의 CI-like 자동화를 도입하면서, **코드 리뷰 품질 향상 → 로직 중심 리뷰**로 연결되도록 흐름을 개선한다
+- `Prettier` 설정뿐만 아니라 `eslint.config.mjs`를 직접 구성해보며 **Next.js 최신 버전의 Flat Config 방식을 학습**하고 적용하는 경험을 한다.
+- Husky와 lint-staged의 CI-like 자동화를 도입하면서, **코드 리뷰 품질 향상 → 로직 중심 리뷰**로 연결되도록 흐름을 개선한다.
 </aside>
 
 ---
@@ -543,7 +543,7 @@ export interface User {
 
 ## **🌍 지원 브라우저 범위**
 
-> 우리 프로젝트는 **모바일 사용자 중심의 서비스**로서, 다양한 브라우저 환경에서도 안정적으로 작동할 수 있도록 아래와 같은 범위를 지원한다
+> 우리 프로젝트는 **모바일 사용자 중심의 서비스**로서, 다양한 브라우저 환경에서도 안정적으로 작동할 수 있도록 아래와 같은 범위를 지원한다.
 > 
 
 | **플랫폼** | **브라우저** | **최소 지원 버전** |
@@ -554,13 +554,13 @@ export interface User {
 | Android | Chrome (WebView 포함) | Android 9 이상 |
 | iOS | Safari (기본 브라우저) | iOS 14 이상 |
 
-**Chrome 기반 브라우저에 최적화**되어 있으며, 핵심 기능은 WebKit 기반 브라우저(Safari)에서도 동일하게 동작하도록 검증한다
+**Chrome 기반 브라우저에 최적화**되어 있으며, 핵심 기능은 WebKit 기반 브라우저(Safari)에서도 동일하게 동작하도록 검증한다.
 
 ---
 
 ### **📱 실제 테스트 환경**
 
-- 크로스 브라우징 테스트는 주기적으로 다음 환경에서 수행한다
+- 크로스 브라우징 테스트는 주기적으로 다음 환경에서 수행한다.
     - **macOS + Chrome / Safari 최신**
     - **Windows + Chrome / Edge**
     - **iPhone 13 (iOS 15) + Safari**
@@ -572,7 +572,7 @@ export interface User {
 
 https://toss.tech/article/smart-polyfills
 
-> 우리 프로젝트는 **모바일 우선**, **최신 브라우저 중심(Chrome, Safari, Edge Chromium 등)** 환경을 기본으로 하며, **성능 최적화를 위해 필요한 Polyfill만 조건부로 적용한다**
+> 우리 프로젝트는 **모바일 우선**, **최신 브라우저 중심(Chrome, Safari, Edge Chromium 등)** 환경을 기본으로 하며, **성능 최적화를 위해 필요한 Polyfill만 조건부로 적용한다.**
 > 
 
 ### **1) 기본 전략: 최신 브라우저 + SWC 의존**
@@ -582,8 +582,8 @@ https://toss.tech/article/smart-polyfills
 
 ### **2) 필요할 경우 수동 Polyfill 적용**
 
-- 구형 Safari나 Android WebView에서 오류가 발생할 경우, 직접 필요한 모듈만 import하여 대응한다
-- 최신 문법은 Next.js와 SWC가 자동으로 처리하며, 필요한 경우 직접 core-js, whatwg-fetch 등의 모듈을 import하여 대응한다
+- 구형 Safari나 Android WebView에서 오류가 발생할 경우, 직접 필요한 모듈만 import하여 대응한다.
+- 최신 문법은 Next.js와 SWC가 자동으로 처리하며, 필요한 경우 직접 core-js, whatwg-fetch 등의 모듈을 import하여 대응한다.
 
 ```jsx
 // 예: Array.prototype.at 구버전 대응
