@@ -1,3 +1,5 @@
+[**노션에서 확인하기**](https://bow-paneer-a5c.notion.site/FE-4-200085e8cfb580c4a266d324f60ba522)
+
 <h2>📚 폴더 구조</h2>
 <pre><code class="language-markdown">├── public                           # 정적 파일 (이미지, 아이콘, 서비스 워커 등)
 │   ├── icons                        # 아이콘 이미지
