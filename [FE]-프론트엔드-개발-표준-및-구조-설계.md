@@ -432,9 +432,9 @@ const eslintConfig = [
 ```
 
 <aside>
-📖
 
-### 기대 효과
+
+### 📖 기대 효과
 
 - `Prettier` 설정뿐만 아니라 `eslint.config.mjs`를 직접 구성해보며 **Next.js 최신 버전의 Flat Config 방식을 학습**하고 적용하는 경험
 - Husky와 lint-staged의 CI-like 자동화를 도입하면서, **코드 리뷰 품질 향상 → 로직 중심 리뷰**로 연결되도록 흐름을 개선한다
