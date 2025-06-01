@@ -38,6 +38,9 @@ TUNING은 Next.js 15 App Router 기반의 모바일 특화 웹 애플리케이�
 
 ### [**3. 프로젝트 도메인 테크스펙**](https://github.com/100-hours-a-week/2-hertz-wiki/wiki/%5BFE%5D-%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EB%8F%84%EB%A9%94%EC%9D%B8-%ED%85%8C%ED%81%AC%EC%8A%A4%ED%8E%99-%EC%9E%91%EC%84%B1)
 
+### [**4. 프론트엔드 개발 표준 및 구조 설계**](https://github.com/100-hours-a-week/2-hertz-wiki/wiki/%5BFE%5D-%ED%94%84%EB%A1%A0%ED%8A%B8%EC%97%94%EB%93%9C-%EA%B0%9C%EB%B0%9C-%ED%91%9C%EC%A4%80-%EB%B0%8F-%EA%B5%AC%EC%A1%B0-%EC%84%A4%EA%B3%84)
+
+
 ---
 
 ### 2) 개발 일정
