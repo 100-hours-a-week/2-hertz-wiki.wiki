@@ -262,6 +262,4 @@ ESTJ, ESFJ, ENFJ, ENTJ, UNKNOWN
 |--------------|------------|
 | LOVE      | 커플      |
 | FRIEND      | 친구       |
-| STUDY      | 스터디       |
-| CLUB      | 동아리       |
 | MEAL_FRIEND  | 밥친구  |
