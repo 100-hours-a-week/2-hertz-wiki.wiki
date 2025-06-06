@@ -255,8 +255,8 @@ ESTJ, ESFJ, ENFJ, ENTJ, UNKNOWN
 | STOCKS           | 주식         |
 
 ---
-## 🔷 category (매칭 카테고리)
-### matching category (나이대)
+## 🔷 category 
+### matching category (매칭 카테고리)
 
 | ENUM 값      | 한국어     |
 |--------------|------------|
