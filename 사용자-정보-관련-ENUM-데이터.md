@@ -253,3 +253,15 @@ ESTJ, ESFJ, ENFJ, ENTJ, UNKNOWN
 | SCUBA_DIVING     | 스쿠버다이빙 |
 | COLLECTING       | 수집         |
 | STOCKS           | 주식         |
+
+---
+## 🔷 category (매칭 카테고리)
+### matching category (나이대)
+
+| ENUM 값      | 한국어     |
+|--------------|------------|
+| LOVE      | 커플      |
+| FRIEND      | 친구       |
+| STUDY      | 스터디       |
+| CLUB      | 동아리       |
+| MEAL_FRIEND  | 밥친구  |
