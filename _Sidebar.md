@@ -52,6 +52,7 @@
 * [MCP 활용 설계](https://github.com/100-hours-a-week/2-hertz-wiki/wiki/%5BAI%5D-6%EB%8B%A8%EA%B3%84:-MCP-%ED%99%9C%EC%9A%A9-%EC%84%A4%EA%B3%84)
 * [서비스 인프라 확장성 및 모니터링 설계](https://github.com/100-hours-a-week/2-hertz-wiki/wiki/%5BAI%5D-7%EB%8B%A8%EA%B3%84:-%EC%84%9C%EB%B9%84%EC%8A%A4-%EC%9D%B8%ED%94%84%EB%9D%BC-%ED%99%95%EC%9E%A5%EC%84%B1%EA%B3%BC-%EB%AA%A8%EB%8B%88%ED%84%B0%EB%A7%81-%EC%84%A4%EA%B3%84)
 * [최종 통합 설계 및 회고](https://github.com/100-hours-a-week/2-hertz-wiki/wiki/%5BAI%5D-8%EB%8B%A8%EA%B3%84:-%EC%B5%9C%EC%A2%85-%ED%86%B5%ED%95%A9-%EC%84%A4%EA%B3%84-%EB%B0%8F-%ED%9A%8C%EA%B3%A0)
+* [[참고]환경 테스트를 통한 GPU서버 사용에 대한 근거](https://github.com/100-hours-a-week/2-hertz-wiki/wiki/%5BAI%5D-%EC%B0%B8%EA%B3%A0:-LLM-%EB%AA%A8%EB%8D%B8%EC%9D%98-GPU-%EC%84%9C%EB%B2%84-%EC%82%AC%EC%9A%A9-%EA%B7%BC%EA%B1%B0)
 
 <br>
 
