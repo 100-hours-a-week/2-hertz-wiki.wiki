@@ -180,14 +180,11 @@ GitHub Actions는 CD 자동화를 위한 충분한 유연성과 확장성을 제
 
 ### 4.2 서비스별 배포 전략 요약
 
-|서비스|브랜치|환경|방식|트리거|
-|---|---|---|---|---|
-|Backend|main → production||||
-|develop → staging|GCP Compute Engine SSH 기반 배포|GitHub Actions + SSH (`appleboy/ssh-action`)|CI 완료 후 자동 또는 수동 실행||
-|Frontend|main → production||||
-|develop → staging|GCP Compute Engine SSH 기반 배포|GitHub Actions + SSH|CI 완료 후 자동 또는 수동 실행||
-|AI Server|main → production||||
-|develop → staging|GCP Compute Engine SSH 기반 배포|GitHub Actions + SSH|CI 완료 후 자동 또는 수동 실행||
+| 서비스       | 브랜치             | 환경          | 방식                                                     | 트리거                 |
+| --------- | --------------- | ----------- | ------------------------------------------------------ | ------------------- |
+| Backend   | main<br>develop | PROD<br>DEV | GCP Compute Engine SSH 기반 배포<br>(GitHub Actions + SSH) | CI 완료 후 자동 또는 수동 실행 |
+| Frontend  | main<br>develop | PROD<br>DEV | GCP Compute Engine SSH 기반 배포<br>(GitHub Actions + SSH) | CI 완료 후 자동 또는 수동 실행 |
+| AI Server | main<br>develop | PROD<br>DEV | GCP Compute Engine SSH 기반 배포<br>(GitHub Actions + SSH) | CI 완료 후 자동 또는 수동 실행 |
 
 ### 4.3 공통 배포 흐름
 
