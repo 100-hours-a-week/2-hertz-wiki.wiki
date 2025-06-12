@@ -80,6 +80,7 @@ class TuningMatching(BaseModel):
 
 # 튜닝 리포트 생성 - 유저프로필
 class UserProfile(BaseModel):
+    gender: String
     MBTI: str
     religion: str
     smoking: str
@@ -187,7 +188,7 @@ class ErrorResponse(BaseModel):
 - _**`/api/v1/tuning?userId={userId}` 버전**: 카테고리 분류 미적용된 사용자 매칭 프로세스_
 
 
-### 4. Censoring API (`/api/v3/cleanbot`)
+### 4. Censoring API (`/api/v3/chatreport`)
 - **주요 기능**: 대화 내용 필터링
 - **핵심 역할**:
   - 부적절한 언어 자동 검열
@@ -283,12 +284,14 @@ _참조 : [사용자 정보 관련 ENUM 데이터](https://github.com/100-hours-
 ```
 {
    "category":"FRIEND",
+   "chatCounts": 100,
    "userA" : {  
+      "gender":"MALE",
        "MBTI" : "ISTJ",
        "religion": "NON_RELIGIOUS",
        "smoking": "NO_SMOKING",
        "drinking": "SOMETIMES",
-       "personality": [ "KIND", "INTROVERTED" ],
+      "personality": ["NICE"],
        "preferredPeople": [ "NICE_VOICE", "DOESNT_SWEAR", "PASSIONATE" ],
        "currentInterests": [ "BAKING", "DRAWING", "PLANT_PARENTING"],
        "favoriteFoods": [ "FRUIT", "WESTERN", "STREET_FOOD" ],
@@ -298,11 +301,12 @@ _참조 : [사용자 정보 관련 ENUM 데이터](https://github.com/100-hours-
        "hobbies": [ "GAMING", "MUSIC" ]
    },
    "userB" : {  
+      "gender":"MALE",  
        "MBTI" : "ENFP",
        "religion": "CHRISTIANITY",
        "smoking": "SOMETIMES",
        "drinking": "SOMETIMES",
-       "personality": [ "NICE", "CALM" ],
+      "personality": ["POSITIVE","KIND"],
        "preferredPeople": [ "CUTE", "PASSIONATE" ],
        "currentInterests": [ "NETFLIX", "DRAWING" ],
        "favoriteFoods": [ "TTEOKBOKKI", "WESTERN", "BAKERY" ],
@@ -314,6 +318,7 @@ _참조 : [사용자 정보 관련 ENUM 데이터](https://github.com/100-hours-
 }
 ```
 * `category` : 매칭 유형 
+* `chatCount` : 대화 횟수
 * `userA` & `userB` : 매칭된 두 사람(특정 유저를 가리키는 것이 아닌 단순 두 유저 구분)
 
 
@@ -340,8 +345,8 @@ _참조 : [사용자 정보 관련 ENUM 데이터](https://github.com/100-hours-
 }
 ```
 
-### `/api/v3/cleanbot` - POST
-> 대화 내용 입력시 부적절한 내용 감지
+### `/api/v3/chatreport` - POST
+> 대화 내용 신고시 부적절한 내용 감지
 #### Request
 ```
 {
@@ -403,7 +408,7 @@ _참조 : [사용자 정보 관련 ENUM 데이터](https://github.com/100-hours-
 | DELETE | `/api/v2/users/{userId}` | EMBEDDING_DELETE
 | POST | `/api/v2/report`  | TUNING_REPORT
 | GET | `/api/v3/tuning?userId={userId}&category={category}` | TUNING
-| POST | `/api/v3/cleanbot` | CENSORED
+| POST | `/api/v3/chatreport` | CENSORED
 | PUT | `/api/v3/users` | EMBEDDING_MODIFY
 
 
