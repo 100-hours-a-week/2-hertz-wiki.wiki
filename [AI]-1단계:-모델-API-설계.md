@@ -155,7 +155,7 @@ class ErrorResponse(BaseModel):
 
 > API 역할 및 연동 관계 다이어그램
 
-<img width="733" alt="스크린샷 2025-05-19 22 47 48" src="https://github.com/user-attachments/assets/0dffc7df-e750-435f-b3f4-88aa06e0001b" />
+<img width="714" alt="스크린샷 2025-06-17 09 59 44" src="https://github.com/user-attachments/assets/4c46f83d-9016-4e79-9fa8-9b72f1a7ec8d" />
 
 
 ### 1. Embedding API (`/api/v1/users`)
