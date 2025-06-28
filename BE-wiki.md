@@ -47,7 +47,7 @@
 <br />
  
 ## 테크스펙 설계
-> 관련 구성 및 파이프라인 설명 작성
+- [채팅 도메인 ‐ SSE 도입 테크스펙](https://github.com/100-hours-a-week/2-hertz-wiki/wiki/%EC%B1%84%ED%8C%85-%EB%8F%84%EB%A9%94%EC%9D%B8-%E2%80%90-SSE-%EB%8F%84%EC%9E%85-%ED%85%8C%ED%81%AC%EC%8A%A4%ED%8E%99)
 
 <br />
 
