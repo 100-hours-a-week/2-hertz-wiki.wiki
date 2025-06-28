@@ -39,6 +39,7 @@
 * [API Spreadsheet](https://docs.google.com/spreadsheets/d/19OiUmoIrlbFr20BKg5lpO1wkBBeqZ8rd7ZEcPmRCkho/edit?gid=0#gid=0)
 * [사용자 정보 관련 ENUM 데이터](https://github.com/100-hours-a-week/2-hertz-wiki/wiki/%EC%82%AC%EC%9A%A9%EC%9E%90-%EC%A0%95%EB%B3%B4-%EA%B4%80%EB%A0%A8-ENUM-%EB%8D%B0%EC%9D%B4%ED%84%B0)
 * [Git 브랜치 전략](https://github.com/100-hours-a-week/2-hertz-wiki/wiki/Git-%EB%B8%8C%EB%9E%9C%EC%B9%98-%EC%A0%84%EB%9E%B5)
+* [채팅 도메인 ‐ SSE 도입 테크스펙](https://github.com/100-hours-a-week/2-hertz-wiki/wiki/%EC%B1%84%ED%8C%85-%EB%8F%84%EB%A9%94%EC%9D%B8-%E2%80%90-SSE-%EB%8F%84%EC%9E%85-%ED%85%8C%ED%81%AC%EC%8A%A4%ED%8E%99)
 
 
 <br>
