@@ -55,12 +55,14 @@ cuDNN | cudnn-8.9.7+cuda12 | CUDA 버전에 맞춤 | 버전 불일치 주의
         - 컨테이너 실행 시 `v /home/deploy/app-pylibs:/app/extlibs` 로 마운트
     - **모델 캐시 디렉터리**
         - 호스트에 `/home/deploy/models` 에 모델 다운로드(스크립트로 관리)
-        - 컨테이너에 `v /home/deploy/models:/app/model-cache` 로 마운트
-```
-volumes:
-  - /home/deploy/app-pylibs:/app/extlibs
-  - /home/deploy/models:/app/model-cache
-```
+        - 컨테이너에 `v /home/deploy/models:/app/model-cache` 로 마운트    
+   
+   ```
+   volumes:
+     - /home/deploy/app-pylibs:/app/extlibs
+     - /home/deploy/models:/app/model-cache
+   ```
+
 - **이미지 경량화**: 미사용 의존성 제거, Python Slim 베이스 이미지 사용
     
     AI CPU 모델 서버의 경우 모델과 라이브러리가 무거워 이미지를 경량화 화는 것이 중요했습니다. 따라서 모델과 핵심 라이브러리를 제외한 나머지를 CI에서 ECR에 푸시하고, CD 시 모델과 핵심 라이브러리를 mount 하거나 설치하도록 구성하였습니다.
@@ -80,126 +82,6 @@ volumes:
     - 추론 모델과 llm을 돌릴 vllm 서버와 fastapi 서버로 구성
         - vllm 서버가 켜지는데 시간이 오래 걸리기 때문에 충분히 기다린 후 fastapi 서버가 실행될 수 있도록 설정 sleep 설정
 
-### 배포 스크립트
-```
-#!/bin/bash
-
-set -e
-
-echo "🚀 [AI 서버 배포 시작] $(date)"
-
-### ✅ 설정
-APP_NAME_AI="tuning-report"
-APP_DIR="/home/deploy/2-hertz-ai"
-VENV_DIR="/home/deploy/2-hertz-ai/.venv"
-ENV="${ENV:-dev}"
-
-# 커밋 해시 관련
-COMMIT_DIR="/home/deploy/commit-hashes"
-CURRENT_COMMIT_FILE="$COMMIT_DIR/ai-current-commit.txt"
-DEPLOYED_COMMIT_FILE="$COMMIT_DIR/ai-deployed-commit.txt"
-
-# --- 인자 파싱 (브랜치/롤백)
-GIT_BRANCH="develop"  # 기본값
-for i in "$@"; do
-  case $i in
-    --branch)
-      GIT_BRANCH="$2"
-      shift 2
-      ;;
-    --branch=*)
-      GIT_BRANCH="${i#*=}"
-      shift
-      ;;
-    --rollback)
-      ROLLBACK=1
-      shift
-      ;;
-    *)
-      ;;
-  esac
-done
-
-# 디렉토리 준비
-mkdir -p "$COMMIT_DIR"
-cd "$APP_DIR"
-git config --global --add safe.directory "$APP_DIR"
-
-# 롤백 분기
-if [[ "$ROLLBACK" == "1" ]]; then
-  if [ -f "$DEPLOYED_COMMIT_FILE" ]; then
-    ROLLBACK_COMMIT=$(cat "$DEPLOYED_COMMIT_FILE")
-    echo "🔙 롤백 실행: $ROLLBACK_COMMIT"
-    git switch --detach "$ROLLBACK_COMMIT" || {
-      echo "❌ git switch 실패"
-      exit 1
-    }
-  else
-    echo "❌ 롤백 실패: $DEPLOYED_COMMIT_FILE 없음"
-    exit 1
-  fi
-else
-  echo "📦 최신 코드 pull (브랜치: $GIT_BRANCH)"
-  git fetch origin
-  git checkout "$GIT_BRANCH"
-  git pull origin "$GIT_BRANCH" || exit 1
-fi
-
-# 현재 커밋 해시 저장
-CURRENT_COMMIT=$(git rev-parse HEAD)
-echo "$CURRENT_COMMIT" > "$CURRENT_COMMIT_FILE"
-echo "📌 현재 커밋 기록됨: $CURRENT_COMMIT"
-
-
-
-
-export PATH=$PATH:/home/deploy/.local/bin
-
-### 🐍 가상환경 확인 및 활성화
-echo "🐍 가상환경 확인 및 활성화..."
-if [ ! -d "$VENV_DIR" ]; then
-  echo "가상환경이 존재하지 않음, 생성 중..."
- uv venv
-fi
-
-source "$VENV_DIR/bin/activate"
-
-if [[ -z "$VIRTUAL_ENV" ]]; then
-  echo "❌ 가상환경 활성화 실패"
-  exit 1
-fi
-
-echo "✅ 가상환경 활성화 완료: $VIRTUAL_ENV"
-uv pip install vllm --torch-backend=auto
-uv pip install -r /home/deploy/2-hertz-ai/app-report/requirements.txt || echo "📦 requirements.txt 없음, 건너뜀"
-
-### ♻️ PM2 재시작
-
-if pm2 describe "$APP_NAME_AI" > /dev/null; then
-  echo "♻️ PM2 프로세스 재시작 중..."
-  pm2 stop /home/deploy/ecosystem.config.js
-  # pm2 restart /home/deploy/ecosystem.config.js --only vllm-server || exit 1
-  pm2 restart /home/deploy/ecosystem.config.js
-else
-  echo "🚀 PM2 프로세스 새로 시작..."
-  pm2 start /home/deploy/ecosystem.config.js || exit 1
-  echo "⏱️ pm2 start 후 30초 대기 ..."
-  sleep 30
-  pm2 stop /home/deploy/ecosystem.config.js
-  pm2 restart /home/deploy/ecosystem.config.js || exit 1
-fi
-
-# pm2 restart /home/deploy/ecosystem.config.js --only tuning-report
-
-
-### 배포 성공 시 커밋 저장
-if [[ "$ROLLBACK" != "1" ]]; then
-  echo "$CURRENT_COMMIT" > "$DEPLOYED_COMMIT_FILE"
-  echo "📝 배포 성공 커밋 저장됨: $CURRENT_COMMIT"
-fi
-
-echo "✅ AI 서버 배포 완료!"~
-```
 #### PM2 프로세스 관리 파일
 ```
 module.exports = {
@@ -240,9 +122,6 @@ module.exports = {
 };
 ```
 > 배포 성공 여부는 각 애플리케이션의 Health Check API를 통해서 확인 후, Discord Webhook을 통한 알림으로 처리됨
-> 
-
----
 
 ## 4. AI CI/CD
 
@@ -259,8 +138,8 @@ GitHub Actions를 사용하여 main/develop 브랜치의 PR이 Merge 될 때 자
 1. **Build:** Docker 이미지를 빌드하는 단계
     
     1.1 환경변수를 SSM을 통해 가져오고 민감한 정보는 마스킹 처리 하도록 구현하였습니다.
-```
- #### 4. SSM에서 환경 변수/시크릿 불러오기
+    ```
+     #### 4. SSM에서 환경 변수/시크릿 불러오기
       - name: Set environment variables from SSM
         id: ssm
         run: |
@@ -274,10 +153,10 @@ GitHub Actions를 사용하여 main/develop 브랜치의 PR이 Merge 될 때 자
             echo "$VALUE" | while IFS= read -r line; do echo "::add-mask::$line"; done
             echo "$VALUE" > "$2"
           } 
-```
-1.2 Docker 이미지 생성
+     ```
+   1.2 Docker 이미지 생성
 
-1.3 branch-SHA` 기반 태그(`develop-<SHA>`) 생성
+   1.3 branch-SHA` 기반 태그(`develop-<SHA>`) 생성
 
 2. **Push**: ECR에 환경에 맞는 태그와 SHA 태그로 이미시 푸시
     - 환경 별 태그는 다음과 같습니다.
@@ -318,3 +197,109 @@ docker compose -f docker-compose-tuning.yml up -d tuning
 ```
 4. 헬스체크
 - 서버를 가동 시키고 헬스체크 수행하며 실패하면 롤백 스크립트 작동
+```
+# ================== Health Check + 태그 기록 + 롤백 (Prod만) ==================
+             # 최초 롤백 대비: 파일이 없으면 빈 파일 생성(최초 배포, 또는 수동 복구 대비)
+            [ -f last-successful-tag.txt ] || touch last-successful-tag.txt
+            echo "🔍 API 서비스 헬스체크 중..."
+            for i in {1..5}; do
+             if curl -sf http://localhost:8000/api/v1/health; then
+                echo "✅ API 서비스가 정상적으로 시작되었습니다."
+                echo "$IMAGE_TAG" > last-successful-tag.txt
+                # ChromaDB 연결 확인(경고만)
+                echo "🔍 ChromaDB 연결 상태 확인 중..."
+                if curl -sf http://localhost:8000/api/v1/health/chromadb; then
+                  echo "✅ ChromaDB가 정상적으로 작동 중입니다."
+                else
+                  echo "⚠️ 경고: ChromaDB 연결을 확인할 수 없습니다."
+                fi
+                exit 0
+              fi
+              echo "⏱️ API 서비스 준비 대기 중... ($i/5)"
+              sleep 10
+            done
+```
+5. Notify
+- 성공 시 Slack/Webhook 알림 ( 이미지 태그 , 성공 여부)
+
+### **4.3 GPU(tuning-report) CD 전략**
+
+- **플랫폼**: GitHub Actions 기반
+- **트리거**:
+    - PR이 develop/main 브랜치에 merge될 때
+    - workflow_dispatch로 수동 실행 가능
+- **핵심 기능**:
+    - SSM으로부터 환경변수·시크릿을 불러와 민감정보 마스킹
+        
+        ```bash
+        load_param() {
+          VALUE=$(aws ssm get-parameter --name "$1" --with-decryption --query "Parameter.Value" --output text)
+          echo "::add-mask::$VALUE"
+          echo "$2=$VALUE" >> $GITHUB_ENV
+        }
+        ```
+        
+    - **배포 타겟 인스턴스 상태 확인**
+        - GCP(Google Cloud) CLI를 사용해 대상 VM이 Running 상태인지 확인
+        - 실행 중이 아니면 중단/Slack 알림(불필요한 배포 방지)
+        
+        ```bash
+        STATUS=$(gcloud compute instances describe "$INSTANCE" --zone="$ZONE" --format='get(status)')
+        if [[ "$STATUS" != "RUNNING" ]]; then exit 1; fi
+        ```
+        
+    - **SSH로 배포 대상(GPU 서버) 접속 후 배포 스크립트(ai_deploy.sh) 실행**
+    - **헬스체크(/ping, /docs) 결과로 성공/실패 판단**
+        - vllm 서버가 실행되는데 오래 걸리기 때문에 헬스체크 시간을 여유롭게 설정
+        
+        ```bash
+        - name: Health check with retries vllm
+                run: |
+                  echo "🔍 AI 서버 헬스체크 시작 ... 최대 3회 시도합니다."
+                  for i in {1..5}; do
+                    echo "⏱️ 시도 $i: http://${{ env.HOST }}:8001/ping"
+                    if curl -sf http://${{ env.HOST }}:8001/ping; then
+                      echo "✅ 헬스체크 성공 🎉"
+                      exit 0
+                    else
+                      echo "⚠️ 헬스체크 실패. 60초 후 재시도..."
+                      sleep 60
+                    fi
+                  done
+        ```
+        
+    - **실패 시 자동 롤백 수행**
+        - 롤백 스크립트를 수행하여 이전에 정상적으로 빌드된 버전의 commit 해쉬를 기반으로 롤백
+        
+        ```bash
+        - name: SSH into server and rollback
+                uses: appleboy/ssh-action@master
+                with:
+                  host: ${{ env.HOST }}
+                  username: ${{ needs.ai-cd.outputs.SSH_USERNAME }}
+                  key: ${{ secrets.SSH_PRIVATE_KEY }}
+                  script: |
+                    cd /home/deploy
+                    **./ai_deploy.sh --rollback** || exit 1
+        ```
+        
+    - **결과(성공/실패/롤백)를 Discord Webhook으로 즉시 알림**
+
+---
+
+## 5. 운영 및 보안 고려사항
+
+- `.env` 기반 환경 변수 관리 (SSM으로 암호화 저장)
+- 각 인스턴스는 내부 IP 기반 통신
+- 외부 접속은 Load Balancer 또는 OpenVPN을 통해 제어
+
+---
+
+## 6. 향후 계획 및 개선점
+
+- GPU 서버도 Docker로 통합할 수 있도록 테스트 환경 구성 예정
+- CPU 서버 서버 리스 도입
+- 모델 서빙에 TensorRT, ONNXRuntime 등 성능 최적화 프레임워크 도입 검토
+- Redis 기반 캐싱 전략 추가 검토
+
+---
