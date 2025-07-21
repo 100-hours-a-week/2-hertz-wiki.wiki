@@ -57,10 +57,11 @@
 * [LLM 프레임워크 비교 테스트](https://github.com/100-hours-a-week/2-hertz-wiki/wiki/%5BAI%5D-LLM-%ED%94%84%EB%A0%88%EC%9E%84%EC%9B%8C%ED%81%AC-%EB%B9%84%EA%B5%90-%ED%85%8C%EC%8A%A4%ED%8A%B8)
 * [vLLM vs. Ollama 성능 비교 테스트](https://github.com/100-hours-a-week/2-hertz-wiki/wiki/%5BAI%5D-vLLM-vs.-Ollama-%EC%84%B1%EB%8A%A5-%EB%B9%84%EA%B5%90-%ED%85%8C%EC%8A%A4%ED%8A%B8)
 * [LLM 품질 개선 - 프롬프트 버전관리](https://github.com/100-hours-a-week/2-hertz-wiki/wiki/%5BAI%5D-%ED%94%84%EB%A1%AC%ED%94%84%ED%8A%B8-%EB%B2%84%EC%A0%84%EA%B4%80%EB%A6%AC)
-* [[참고]환경 테스트를 통한 GPU서버 사용 근거](https://github.com/100-hours-a-week/2-hertz-wiki/wiki/%5BAI%5D-%EC%B0%B8%EA%B3%A0:-LLM-%EB%AA%A8%EB%8D%B8%EC%9D%98-GPU-%EC%84%9C%EB%B2%84-%EC%82%AC%EC%9A%A9-%EA%B7%BC%EA%B1%B0)
 * [LLM을 통한 SLM 튜닝 리포트 생성 품질 평가 계획](https://github.com/100-hours-a-week/2-hertz-wiki/wiki/%5BAI%5D-LLM%EC%9D%84-%ED%86%B5%ED%95%9C-SLM-%ED%8A%9C%EB%8B%9D-%EB%A6%AC%ED%8F%AC%ED%8A%B8-%EC%83%9D%EC%84%B1-%ED%92%88%EC%A7%88-%ED%8F%89%EA%B0%80-%EA%B3%84%ED%9A%8D)
 * [LLM 평가 프롬프트 개선](https://github.com/100-hours-a-week/2-hertz-wiki/wiki/%5BAI%5D-LLM-%ED%8F%89%EA%B0%80-%ED%94%84%EB%A1%AC%ED%94%84%ED%8A%B8-%EA%B0%9C%EC%84%A0)
 * [임베딩 방식 변경](https://github.com/100-hours-a-week/2-hertz-wiki/wiki/%5BAI%5D-%EC%9E%84%EB%B2%A0%EB%94%A9-%EB%B0%A9%EC%8B%9D-%EB%B3%80%EA%B2%BD:-%EB%AC%B8%EC%9E%A5%ED%98%95-%ED%86%B5%ED%95%A9-%EC%9E%84%EB%B2%A0%EB%94%A9-%EC%A0%81%EC%9A%A9)
+* [임베딩 모델 변경 근거 및 성능 테스트 보고서](https://github.com/100-hours-a-week/2-hertz-wiki/wiki/%5BAI%5D-%EC%9E%84%EB%B2%A0%EB%94%A9-%EB%AA%A8%EB%8D%B8-%EB%B3%80%EA%B2%BD-%EA%B7%BC%EA%B1%B0-%EB%B0%8F-%EC%84%B1%EB%8A%A5-%ED%85%8C%EC%8A%A4%ED%8A%B8-%EB%B3%B4%EA%B3%A0%EC%84%9C)
+* [[참고]환경 테스트를 통한 GPU서버 사용 근거](https://github.com/100-hours-a-week/2-hertz-wiki/wiki/%5BAI%5D-%EC%B0%B8%EA%B3%A0:-LLM-%EB%AA%A8%EB%8D%B8%EC%9D%98-GPU-%EC%84%9C%EB%B2%84-%EC%82%AC%EC%9A%A9-%EA%B7%BC%EA%B1%B0)
 
 <br>
 
