@@ -24,16 +24,19 @@
 
 ### 훈련 데이터와 학습 목적의 차이
 
-ko-sbert-nli는 KorNLI 데이터셋( [GitHub](https://github.com/jhgan00/ko-sentence-transformers)942,854개 학습 샘플)으로 훈련되어 논리적 추론 중심의 구조화된 관계 데이터를 학습합니다.[arXiv](https://ar5iv.labs.arxiv.org/html/2204.04541) 1 epoch의 효율적 학습으로도 강력한 성능을 달성하며, [Medium](https://anirbansen2709.medium.com/sbert-how-to-use-sentence-embeddings-to-solve-real-world-problems-f950aa300c72) 배치 크기 64로 [huggingface](https://huggingface.co/jhgan/ko-sbert-nli) 대조 학습 효과를 극대화합니다. [Hugging Face](https://huggingface.co/jhgan/ko-sbert-sts)[Hugging Face](https://huggingface.co/jhgan/ko-sbert-nli)
+ko-sbert-nli는 KorNLI 데이터셋( [GitHub](https://github.com/jhgan00/ko-sentence-transformers)942,854개 학습 샘플)으로 훈련되어 논리적 추론 중심의 구조화된 관계 데이터를 학습합니다. 1 epoch의 효율적 학습으로도 강력한 성능을 달성하며, 배치 크기 64로 대조 학습 효과를 극대화합니다. 
 
 <img width="715" height="391" alt="스크린샷 2025-07-21 10 10 11" src="https://github.com/user-attachments/assets/97e53fa6-db6e-48db-93e0-64b409d8b46a" />
 
 
-ko-sbert-sts는 KorSTS 데이터셋( [GitHub](https://github.com/jhgan00/ko-sentence-transformers)5,749개 학습 샘플)으로 5 epoch 훈련되며, 배치 크기 8로 [huggingface](https://huggingface.co/jhgan/ko-sbert-sts) 더 정교한 회귀 학습을 수행합니다. STS-B 데이터셋 기반의 연속적 유사도 점수를 통해 세밀한 의미 차이를 모델링하지만, 상대적으로 작은 데이터셋 규모가 성능 제약으로 작용합니다.
+ko-sbert-sts는 KorSTS 데이터셋( [GitHub](https://github.com/jhgan00/ko-sentence-transformers) - 5,749개 학습 샘플)으로 5 epoch 훈련되며, 배치 크기 8로 [huggingface](https://huggingface.co/jhgan/ko-sbert-sts) 더 정교한 회귀 학습을 수행합니다. STS-B 데이터셋 기반의 연속적 유사도 점수를 통해 세밀한 의미 차이를 모델링하지만, 상대적으로 작은 데이터셋 규모가 성능 제약으로 작용합니다.
 
 <img width="755" height="376" alt="스크린샷 2025-07-21 10 12 33" src="https://github.com/user-attachments/assets/d6669ac3-2308-4c9d-b5d2-cf98e9479a46" />
 
-> 참조:  [KorNLI and KorSTS New Benchmark Datasets for Korean Natural Language Understanding](https://arxiv.org/abs/2004.03289)
+> 참조
+- [KorNLI and KorSTS New Benchmark Datasets for Korean Natural Language Understanding](https://arxiv.org/abs/2004.03289)
+- [arXiv](https://ar5iv.labs.arxiv.org/html/2204.04541) 
+- [Medium](https://anirbansen2709.medium.com/sbert-how-to-use-sentence-embeddings-to-solve-real-world-problems-f950aa300c72) 
 
 
 ### 추천 시스템에서의 모델 적합성
@@ -51,7 +54,7 @@ ko-sbert-sts는 KorSTS 데이터셋( [GitHub](https://github.com/jhgan00/ko-sent
 | 관계의 대칭성 | 비대칭적 (Directional)<br> A가 B를 함의: neq B가 A를 함의   |  대칭적 (Symmetric): Sim(A, B) = Sim(B, A) | 
 
 
-참고: **Textual entailment: Wikipedia** [Textual_entailment](https://en.wikipedia.org/wiki/Textual_entailment)
+참고: [**Textual entailment: Wikipedia** ](https://en.wikipedia.org/wiki/Textual_entailment)
 
 
 
