@@ -12,13 +12,28 @@
 ### NLI와 STS 접근법의 근본적 차이
 
 두 모델은 동일한 BERT 아키텍처를 공유하지만, 학습 패러다임에서 근본적으로 다릅니다. [ko-sbert-nli](https://huggingface.co/jhgan/ko-sbert-nli)는 MultipleNegativesRankingLoss를 사용하여 논리적 함의 관계를 대조 학습으로 모델링합니다. 이 과정에서 entailment 쌍을 positive pair로, 배치 내 다른 모든 쌍을 negative로 취급하여 관계 기반 임베딩을 학습합니다. 
-반면 [ko-sbert-nli](https://huggingface.co/jhgan/ko-sbert-nli)는 CosineSimilarityLoss를 통해 문장 임베딩 간 코사인 유사도와 골드 스탠다드 점수 간 MSE를 최소화하는 회귀 기반 학습을 수행합니다. 이는 연속적 레이블을 통한 세밀한 유사도 구분을 가능하게 하지만, NLI의 판별적 특징 학습보다는 제한적입니다.
+
+
+반면 [ko-sbert-sts](https://huggingface.co/jhgan/ko-sbert-sts)는 CosineSimilarityLoss를 통해 문장 임베딩 간 코사인 유사도와 골드 스탠다드 점수 간 MSE를 최소화하는 회귀 기반 학습을 수행합니다. 이는 연속적 레이블을 통한 세밀한 유사도 구분을 가능하게 하지만, NLI의 판별적 특징 학습보다는 제한적입니다.
+
+
+
 흥미롭게도, NLI 모델이 STS 평가에서도 더 우수한 성능을 보이는데, 이는 대조 학습의 효과와 더 큰 훈련 데이터셋(942K vs 5.7K)의 영향으로 분석됩니다.
 
 
+
 ### 훈련 데이터와 학습 목적의 차이
-ko-sbert-nli는 KorNLI 데이터셋( [GitHub](https://github.com/jhgan00/ko-sentence-transformers)942,854개 학습 샘플)으로 훈련되어 논리적 추론 중심의 구조화된 관계 데이터를 학습합니다. [ResearchGate](https://www.researchgate.net/publication/340499823_KorNLI_and_KorSTS_New_Benchmark_Datasets_for_Korean_Natural_Language_Understanding)[arXiv](https://ar5iv.labs.arxiv.org/html/2204.04541) 1 epoch의 효율적 학습으로도 강력한 성능을 달성하며, [Medium](https://anirbansen2709.medium.com/sbert-how-to-use-sentence-embeddings-to-solve-real-world-problems-f950aa300c72) 배치 크기 64로 [huggingface](https://huggingface.co/jhgan/ko-sbert-nli) 대조 학습 효과를 극대화합니다. [Hugging Face](https://huggingface.co/jhgan/ko-sbert-sts)[Hugging Face](https://huggingface.co/jhgan/ko-sbert-nli)
-ko-sbert-sts는 KorSTS 데이터셋( [GitHub](https://github.com/jhgan00/ko-sentence-transformers)5,749개 학습 샘플)으로 [ResearchGate](https://www.researchgate.net/publication/340499823_KorNLI_and_KorSTS_New_Benchmark_Datasets_for_Korean_Natural_Language_Understanding) 5 epoch 훈련되며, 배치 크기 8로 [huggingface](https://huggingface.co/jhgan/ko-sbert-sts) 더 정교한 회귀 학습을 수행합니다. [ResearchGate +3](https://www.researchgate.net/publication/340499823_KorNLI_and_KorSTS_New_Benchmark_Datasets_for_Korean_Natural_Language_Understanding) STS-B 데이터셋 기반의 연속적 유사도 점수를 통해 세밀한 의미 차이를 모델링하지만, 상대적으로 작은 데이터셋 규모가 성능 제약으로 작용합니다.
+
+ko-sbert-nli는 KorNLI 데이터셋( [GitHub](https://github.com/jhgan00/ko-sentence-transformers)942,854개 학습 샘플)으로 훈련되어 논리적 추론 중심의 구조화된 관계 데이터를 학습합니다.[arXiv](https://ar5iv.labs.arxiv.org/html/2204.04541) 1 epoch의 효율적 학습으로도 강력한 성능을 달성하며, [Medium](https://anirbansen2709.medium.com/sbert-how-to-use-sentence-embeddings-to-solve-real-world-problems-f950aa300c72) 배치 크기 64로 [huggingface](https://huggingface.co/jhgan/ko-sbert-nli) 대조 학습 효과를 극대화합니다. [Hugging Face](https://huggingface.co/jhgan/ko-sbert-sts)[Hugging Face](https://huggingface.co/jhgan/ko-sbert-nli)
+
+<img width="715" height="391" alt="스크린샷 2025-07-21 10 10 11" src="https://github.com/user-attachments/assets/97e53fa6-db6e-48db-93e0-64b409d8b46a" />
+
+
+ko-sbert-sts는 KorSTS 데이터셋( [GitHub](https://github.com/jhgan00/ko-sentence-transformers)5,749개 학습 샘플)으로 5 epoch 훈련되며, 배치 크기 8로 [huggingface](https://huggingface.co/jhgan/ko-sbert-sts) 더 정교한 회귀 학습을 수행합니다. STS-B 데이터셋 기반의 연속적 유사도 점수를 통해 세밀한 의미 차이를 모델링하지만, 상대적으로 작은 데이터셋 규모가 성능 제약으로 작용합니다.
+
+<img width="755" height="376" alt="스크린샷 2025-07-21 10 12 33" src="https://github.com/user-attachments/assets/d6669ac3-2308-4c9d-b5d2-cf98e9479a46" />
+
+> 참조:  [KorNLI and KorSTS New Benchmark Datasets for Korean Natural Language Understanding](https://arxiv.org/abs/2004.03289)
 
 
 ### 추천 시스템에서의 모델 적합성
