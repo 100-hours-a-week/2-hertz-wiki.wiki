@@ -154,8 +154,7 @@ class ErrorResponse(BaseModel):
 ## API 역할 및 연동 관계
 
 > API 역할 및 연동 관계 다이어그램
-
-<img width="714" alt="스크린샷 2025-06-17 09 59 44" src="https://github.com/user-attachments/assets/4c46f83d-9016-4e79-9fa8-9b72f1a7ec8d" />
+<img width="589" height="558" alt="스크린샷 2025-07-21 10 39 22" src="https://github.com/user-attachments/assets/25c99934-c281-4e94-8f4d-33008d28bc56" />
 
 
 ### 1. Embedding API (`/api/v1/users`)
@@ -188,7 +187,7 @@ class ErrorResponse(BaseModel):
 - _**`/api/v1/tuning?userId={userId}` 버전**: 카테고리 분류 미적용된 사용자 매칭 프로세스_
 
 
-### 4. Censoring API (`/api/v3/chatreport`)
+### 4. Censoring API (`/api/v3/chat/report`)
 - **주요 기능**: 대화 내용 필터링
 - **핵심 역할**:
   - 부적절한 언어 자동 검열
@@ -329,6 +328,7 @@ _참조 : [사용자 정보 관련 ENUM 데이터](https://github.com/100-hours-
   "data" : {
     "title": "📢 [속보] 누가 누구랑? 이번 주 새롭게 연결된 인연 공개!",
     "content": "이번 주, 새로운 연결이 성사되었습니다!\n\n하지만… 누군지 바로 알려드릴 순 없죠😉\n\n지금부터 공개되는 힌트 3가지, 눈 크게 뜨고 확인하세요!\n\n## 🧩 힌트 #1 – MBTI 궁합이 심상치 않다?!\n**이번 커플의 MBTI 조합은 바로…INTJ와 ENFP!**\n과묵한 전략가와 자유로운 영혼의 만남이라니…완벽한 상극 속 케미, 기대해도 좋겠죠?\n\n## 🎯 힌트 #2 – 공통 interests 발견!\n두 사람 모두 \"디지털 드로잉\"과 \"넷플릭스 심야 감상\"을 즐긴다고 해요.\n새벽에 그림 그리며 나누는 대화…혹시 예술혼이 불타오르는 중?\n\n## 💬 힌트 #3 – 대화가 끊이질 않았다\n* 서로 나눈 대화만 **17회**!\n* 이쯤 되면 '그냥 친구'는 아닌 듯?\n* 매일매일, 새로운 이야기를 쌓아가는 중이라는 소문입니다.\n\n> 📡 **Stay Tuned!** \"다음 소식을 기대해 주세요!\""
+
    }
 }
 ```
@@ -345,7 +345,7 @@ _참조 : [사용자 정보 관련 ENUM 데이터](https://github.com/100-hours-
 }
 ```
 
-### `/api/v3/chatreport` - POST
+### `/api/v3/chat/report` - POST
 > 대화 내용 신고시 부적절한 내용 감지
 #### Request
 ```
@@ -408,7 +408,7 @@ _참조 : [사용자 정보 관련 ENUM 데이터](https://github.com/100-hours-
 | DELETE | `/api/v2/users/{userId}` | EMBEDDING_DELETE
 | POST | `/api/v2/report`  | TUNING_REPORT
 | GET | `/api/v3/tuning?userId={userId}&category={category}` | TUNING
-| POST | `/api/v3/chatreport` | CENSORED
+| POST | `/api/v3/chat/report` | CENSORED
 | PUT | `/api/v3/users` | EMBEDDING_MODIFY
 
 
