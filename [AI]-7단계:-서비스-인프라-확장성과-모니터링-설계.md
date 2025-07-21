@@ -10,7 +10,12 @@
 
 ## 확장성을 고려한 배포 아키텍처 다이어그램
 
+**설계**
 ![hertz-아키텍쳐 다이어그램](https://github.com/user-attachments/assets/1062dc6b-a341-4de5-9487-b34054f46919)
+
+**최종 아키텍처**
+<img width="627" height="664" alt="스크린샷 2025-07-21 13 18 23" src="https://github.com/user-attachments/assets/3277f9d7-7f89-49a3-9bd4-98ff1e03293c" />
+
 
 기능 | 모델 | 인프라 | 서빙 방식
 -- | -- | -- | --
