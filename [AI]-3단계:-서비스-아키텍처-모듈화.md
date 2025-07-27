@@ -60,8 +60,6 @@ tuning/
 │   ├── main.py
 │   ├── models
 │   │   └── sbert_loader.py
-│   ├── requirements-dev.txt
-│   ├── requirements.txt
 │   ├── schemas
 │   │   ├── embedding_schema.py
 │   │   ├── tuning_schema.py
@@ -69,38 +67,39 @@ tuning/
 │   ├── services
 │   │   ├── tuning_service.py
 │   │   └── user_service.py
-│   └── utils
-│       ├── error_handler.py
-│       └── logger.py
+│   ├── utils
+│   │   ├── error_handler.py
+│   │   └── logger.py
+│   │  
+│   ├── requirements-base.txt
+│   ├── requirements-dev.txt
+│   ├── requirements-prod.txt
+│   └── requirements.txt
 │
-└── app-moderation     # 채팅클린봇
+└── app-chat-report     # 채팅 모더레이션
     ├── api
     │   ├── controllers
-    │   │   ├── report_router.py
-    │   │   └── moderation_controller.py
+    │   │   └── chat_report_controller.py
     │   └── endpoints
-    │       ├── health_router.py
-    │       ├── monitoring_router.py
-    │       ├── report_router.py
-    │       └── moderation_router.py
-    ├── core
-    │   ├── report.py
-    │   ├── moderation.py
-    │   └── validation.py
+    │       └── chat_report_router.py
+    ├── db
+    │   └── mongodb.py
     ├── main.py
     ├── models
-    │   └── koelectra_loader.py
+    │   └── koelectra_base_loader.py
     ├── requirements-dev.txt
     ├── requirements.txt
     ├── schemas
-    │   ├── report_schema.py
-    │   └── moderation_schema.py
+    │   └── chat_report_schema.py
+    ├── scripts
+    │   ├── populate_filters.py
+    │   └── download_model.py
     ├── services
-    │   ├── report_service.py
-    │   └── moderation_service.py
+    │   └── chat_report_service.py
     └── utils
-        ├── error_handler.py
-        └── logger.py
+    │   ├── error_handler.py
+    │   └── logger.py
+    └── main.py
 ```
 
 <br>
