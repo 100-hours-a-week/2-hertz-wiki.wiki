@@ -9,7 +9,7 @@
 
 **Embeding Model**
 
-- 모델명: `jhgan/ko-sbert-nli`
+- 모델명: `jhgan/ko-sbert-sts`
 - 기반: [Sentence-BERT](https://www.sbert.net/)
 - 특화: 한국어 문장 의미 간 유사도(Semantic Textual Similarity, STS)
 
@@ -90,8 +90,7 @@ FastAPI | Uvicorn Worker 구조 | 병렬 요청 처리로 지연 시간 감소
 ## 채팅 클린봇
 
 **Moderation Model**
-
-- 모델명: `beomi/KcELECTRA-small-v2022` 
+- 모델명: [beomi/kcELECTRA-base-v2022](https://huggingface.co/beomi/kcELECTRA-base-v2022)
 - 기반: ELECTRA-small (Google의 Efficient BERT 대체 모델)
 - 특화: 한국어 문장 의미 간 유사도(Semantic Textual Similarity, STS)
 
@@ -140,6 +139,10 @@ FastAPI | Uvicorn Worker 구조 | 병렬 요청 처리로 지연 시간 감소
 <br>
 
 ### 3. 최적화 기법 및 적용 계획
+ 
+- 최종 모델 명: [jinkyeongk/kcELECTRA-toxic-detector](https://huggingface.co/jinkyeongk/kcELECTRA-toxic-detector)
+- 사전 학습 모델명: [beomi/kcELECTRA-base-v2022](https://huggingface.co/beomi/kcELECTRA-base-v2022)
+- 파인튜닝 데이터셋:[jeanlee/kmhas_korean_hate_speech](https://huggingface.co/datasets/jeanlee/kmhas_korean_hate_speech)
 
 **① 모델 fine-tuning**
   - 혐오/욕설 탐지에 특화된 데이터(`Korean Hate Speech`)로 fine-tune
