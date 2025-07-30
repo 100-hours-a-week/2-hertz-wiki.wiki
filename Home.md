@@ -54,7 +54,7 @@ TUNING은 단순한 사용자 소개를 넘어 지속 가능한 관계 형성과
 | 분류             | 기술                                                                                                                  |
 | -------------- | ------------------------------------------------------------------------------------------------------------------- |
 | **Frontend**   | Next.js, TypeScript, TailwindCSS, Zustand, Tanstack Query, Axios, Shadcn/ui, Turbopack, Webpack, Next.js App Router |
-| **Backend**    | Spring Boot(Java), Socket.io, Fast API                                                                              |
+| **Backend**    | Spring Boot(Java), Socket.io, Kafak, Redis, MySQL, JPA, SSE                                                                             |
 | **AI/ML**      | Python, Numpy, scikit-learn                                                                                         |
 | **Database**   | VectorDB, MySQL, Redis                                                                                              |
 | **DevOps**     | GitHub Actions, ArgoCD, Docker, k8s, Nginx, AWS, GCP                                                                |
