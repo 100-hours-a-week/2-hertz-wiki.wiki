@@ -51,14 +51,5 @@
 
 <br />
 
-## 코드 품질 관리 도구
-> 예시
 
-| 도구 | 역할 | 목적 |
-|------|-------------|-------------|
-| .editorconfig |  |  |
-| Checkstyle |  |  |
-| JaCoCo |  |  |
-| Java Test Fixtures |  |  |
-| SonarQube |  |  |
 
