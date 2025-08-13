@@ -3,19 +3,12 @@
 
 
 ## 목차
-> - [개발 일정](#개발-일정)   
 > - [개발 표준](#개발-표준)   
 > - [트러블 슈팅](#트러블-슈팅)   
 > - [문서](#문서)   
-> - [테크스펙 설계](#테크스펙-설계)   
-> - [코드 품질 관리 도구](#코드-품질-관리-도구)   
+> - [테크스펙 설계](#테크스펙-설계)     
 
 ---
-
-## 개발 일정
-| 기간 | 주요 작업 |
-|------|-------------|
-| 25.04.28 ~ 25.05.11 | 개발 환경 세팅, 인증 로직 구축, 1차 API 개발을 포함한 1차 MVP 개발 및 첫 프로덕트 릴리즈 |
 
 <br />
 
@@ -27,8 +20,14 @@
 
 <br />
 
-## 트러블 슈팅
-- [트러블 슈팅 제목](링크)
+## 트러블 슈팅(이윤빈)
+- ["05.25"SSE 연결 끊김, 권한 문제](https://creative-asparagus-222.notion.site/05-25-SSE-210f102f607d80b49cbee8b78bca1c75?pvs=74)
+- ["06.06" 클라이언트-서버 환경에서 SSE Pending 현상](https://creative-asparagus-222.notion.site/06-06-SSE-Pending-210f102f607d802db8a6f439ce993385?pvs=74)
+- ["06.12" HikariCP 커넥션 수 부족 문제](https://creative-asparagus-222.notion.site/06-12-HikariCP-210f102f607d808ab893f4e4f6754b13)
+- ["07.09"(게시글)튜닝레포트 반응 토글 데드락](https://creative-asparagus-222.notion.site/07-09-21df102f607d808d8856d6a9ce708765)
+- ["07.11" Redis 캐시 키 설계: 사용자 domain 정보 처리 전략](https://creative-asparagus-222.notion.site/07-11-Redis-domain-22df102f607d80259471fb3b618d4dc5?pvs=74)
+- ["07.28" N + 1 쿼리 문제 해결 (채팅 목록 조회 API)](https://creative-asparagus-222.notion.site/07-28-N-1-API-238f102f607d803a9e21e3ef90c0b517?pvs=74)
+
 
 <br />
 
