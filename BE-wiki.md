@@ -48,6 +48,10 @@
  
 ## 테크스펙 설계
 - [채팅 도메인 ‐ SSE 도입 테크스펙](https://github.com/100-hours-a-week/2-hertz-wiki/wiki/%EC%B1%84%ED%8C%85-%EB%8F%84%EB%A9%94%EC%9D%B8-%E2%80%90-SSE-%EB%8F%84%EC%9E%85-%ED%85%8C%ED%81%AC%EC%8A%A4%ED%8E%99)
+- [“Polling → SSE” 전환 후, 성능 비교](https://creative-asparagus-222.notion.site/Polling-SSE-Git-Wiki-232f102f607d80debab7d5899f4440d2)
+- [Redis를 통한 캐시 전략 적용](https://creative-asparagus-222.notion.site/Redis-Git-Wiki-232f102f607d8052b98dc1ba7146c72e)
+- [SSE System - Kafka 도입](https://creative-asparagus-222.notion.site/SSE-System-Kafka-Git-Wiki-223f102f607d8045be16f459c4041f22?pvs=74)
+
 
 <br />
 
